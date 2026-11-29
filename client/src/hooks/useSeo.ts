@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 
 const SITE_URL = 'https://www.typeoye.com';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/favicon.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface UseSeoInput {
   title: string;
   description: string;
   keywords?: string;
   canonicalPath?: string;
-  /** Absolute URL used for og:image / twitter:image (defaults to the site favicon). */
+  /** Absolute URL used for og:image / twitter:image (defaults to the site share image). */
   image?: string;
   /** og:type value (defaults to 'website'). */
   type?: string;
