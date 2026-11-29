@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Gamepad2, Swords, Globe, ChevronDown, Lock } from 'lucide-react';
+import { Gamepad2, Swords, ChevronDown, Lock } from 'lucide-react';
 
 function supportsHover(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -92,13 +92,6 @@ export function GamesDropdown() {
               <Swords size={15} style={{ color: 'var(--color-accent-text)' }} /> Typing Challenge
               {challengeActive && <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-accent-text)' }} />}
             </Link>
-            <button
-              disabled
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 cursor-not-allowed opacity-50 w-full text-left"
-            >
-              <Globe size={15} style={{ color: 'var(--color-accent-text)' }} /> Random Match
-              <span className="ml-auto text-[0.6rem] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">Soon</span>
-            </button>
           </div>
         </>
       )}
