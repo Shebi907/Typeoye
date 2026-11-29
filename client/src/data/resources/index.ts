@@ -1,5 +1,3 @@
-export const KEYBOARD_SHORTCUTS_ENABLED = false;
-
 export type ResourcePageLink = { label: string; href: string; locked?: boolean; statusMessage?: string };
 
 export const RESOURCE_PAGE_LINKS: ResourcePageLink[] = [
@@ -21,15 +19,3 @@ export const AVAILABLE_LAYOUTS = [
 ] as const;
 
 export const LAYOUTS_COMING_SOON = ['Urdu Standard', 'Arabic 101', 'Persian Standard', 'Hindi InScript', 'Punjabi Gurmukhi', 'Punjabi Shahmukhi', 'Bengali', 'Pashto', 'Sindhi', 'Turkish', 'Russian'];
-
-export const KEYBOARD_SHORTCUTS = [
-  { category: 'Windows', name: 'Switch input language or keyboard layout', keys: 'Windows + Space', platforms: 'Windows 10 and 11', detail: 'Cycle through the keyboard layouts installed on your PC.', source: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows' },
-  { category: 'Windows', name: 'Open the On-Screen Keyboard', keys: 'Windows + Ctrl + O', platforms: 'Windows', detail: 'Show or hide the Windows On-Screen Keyboard.', source: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/accessibility/use-the-on-screen-keyboard-osk-to-type' },
-  { category: 'Windows', name: 'Copy', keys: 'Ctrl + C', platforms: 'Windows', detail: 'Copy selected text or an item.', source: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec' },
-  { category: 'Windows', name: 'Paste', keys: 'Ctrl + V', platforms: 'Windows', detail: 'Paste copied or cut text or an item.', source: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec' },
-  { category: 'macOS', name: 'Switch input source', keys: 'Control + Space', platforms: 'macOS', detail: 'Switch to the next input source configured in Keyboard settings.', source: 'Apple Support', url: 'https://support.apple.com/en-ie/guide/mac-help/mchlp1406/27/mac/27' },
-  { category: 'macOS', name: 'Copy', keys: 'Command + C', platforms: 'macOS', detail: 'Copy selected text or an item.', source: 'Apple Support', url: 'https://support.apple.com/en-us/102650' },
-  { category: 'macOS', name: 'Paste', keys: 'Command + V', platforms: 'macOS', detail: 'Paste copied or cut text or an item.', source: 'Apple Support', url: 'https://support.apple.com/en-us/102650' },
-  { category: 'Browser', name: 'Find on page', keys: 'Ctrl + F / Command + F', platforms: 'Most desktop browsers', detail: 'Find text on the current page. The modifier depends on your operating system.', source: 'Chrome Help', url: 'https://support.google.com/chrome/answer/157179?hl=en' },
-  { category: 'Text editing', name: 'Undo', keys: 'Ctrl + Z / Command + Z', platforms: 'Windows / macOS', detail: 'Undo the most recent editing action in apps that support it.', source: 'Microsoft Support', url: 'https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec' },
-] as const;
