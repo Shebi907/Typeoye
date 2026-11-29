@@ -413,6 +413,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.typeoye.com/blog/css-preparation-for-beginners</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.typeoye.com/support/create-account</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
