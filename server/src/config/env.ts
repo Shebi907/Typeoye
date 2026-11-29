@@ -21,8 +21,6 @@ const envSchema = z.object({
   EMAIL_TO: z.string().default('contact.typeoye@gmail.com'),
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM_EMAIL: z.string().default('onboarding@resend.dev'),
-  KEYBOARD_SHORTCUTS_STORAGE_DIR: z.string().trim().min(1).optional(),
-  KEYBOARD_SHORTCUT_PDF_MAX_BYTES: z.coerce.number().int().min(1024).max(100 * 1024 * 1024).default(20 * 1024 * 1024),
 });
 
 export const googleOAuth = {
