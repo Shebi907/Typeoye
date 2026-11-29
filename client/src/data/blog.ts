@@ -59,15 +59,6 @@ export const CATEGORY_BADGE: Record<BlogCategory, string> = {
   'News & Updates': 'bg-[#c026d3]/10 text-[#a855f7]',
 };
 
-/** Sidebar category post counts (keep in sync with POSTS). */
-export const CATEGORY_COUNTS: Record<BlogCategory, number> = {
-  'Typing Tips': 6,
-  'Guides': 47,
-  'Practice': 3,
-  'Productivity': 4,
-  'News & Updates': 1,
-};
-
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
     month: 'short',
@@ -3229,3 +3220,11 @@ export const POSTS: BlogPost[] = [
   ...EARNING_FREELANCING_POSTS,
   ...PILLAR_GUIDE_POSTS,
 ];
+
+/** Sidebar category post counts — computed from POSTS so they always stay in sync. */
+export const CATEGORY_COUNTS: Record<BlogCategory, number> = Object.fromEntries(
+  CATEGORIES.filter((c): c is BlogCategory => c !== 'All Posts').map((c) => [
+    c,
+    POSTS.filter((p) => p.category === c).length,
+  ]),
+) as Record<BlogCategory, number>;
