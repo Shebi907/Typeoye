@@ -303,7 +303,7 @@ export default function UrduTypingTest() {
                 </div>
               )}
 
-              <div dir="rtl" className="mt-4 font-urdu">
+              <div dir="rtl" className="mt-4 hidden font-urdu sm:block">
                 <UrduVirtualKeyboard activeKey={activeKey} shiftActive={shiftActive || shiftHeld} />
               </div>
             </div>
