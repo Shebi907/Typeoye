@@ -132,7 +132,10 @@ api.interceptors.response.use(
 export default api;
 
 interface ApiErrorShape {
-  response?: { status?: number; data?: { error?: string; retryAfterSeconds?: number } };
+  response?: {
+    status?: number;
+    data?: { error?: string; retryAfterSeconds?: number; details?: Record<string, string[]> };
+  };
   message?: string;
   code?: string;
 }
@@ -164,10 +167,27 @@ export function getApiErrorKind(err: unknown): ApiFailureKind {
 
 /** Structured error info for a failed API call, including machine-readable
  *  recovery-lock data (retryAfterSeconds) the UI uses to show a countdown. */
-export function getApiErrorDetails(err: unknown, fallback = 'Something went wrong'): { message: string; retryAfterSeconds?: number } {
+export function getApiErrorDetails(
+  err: unknown,
+  fallback = 'Something went wrong',
+): { message: string; retryAfterSeconds?: number; fieldErrors?: Record<string, string> } {
   const e = err as ApiErrorShape;
   const serverError = e?.response?.data?.error;
   const retryAfterSeconds = e?.response?.data?.retryAfterSeconds;
+  // Validation failures carry per-field reasons in `details` (e.g.
+  // { username: ['Username can only contain letters, numbers, and underscores'] }).
+  // Surface them: the generic top-level error ("Validation failed") alone
+  // leaves the user guessing which field is wrong and why.
+  const rawDetails = e?.response?.data?.details;
+  let fieldErrors: Record<string, string> | undefined;
+  if (rawDetails && typeof rawDetails === 'object') {
+    const parsed: Record<string, string> = {};
+    for (const [field, messages] of Object.entries(rawDetails)) {
+      const first = Array.isArray(messages) ? messages[0] : undefined;
+      if (first) parsed[field] = first;
+    }
+    if (Object.keys(parsed).length > 0) fieldErrors = parsed;
+  }
   const kind = getApiErrorKind(err);
   let message: string;
   if (kind === 'server-message') message = serverError as string;
@@ -175,7 +195,12 @@ export function getApiErrorDetails(err: unknown, fallback = 'Something went wron
   else if (kind === 'network') message = 'Cannot reach the server. Please try again in a moment.';
   else if (kind === 'server-error') message = 'The server hit an error. Please try again.';
   else message = e?.message || fallback;
-  return retryAfterSeconds != null ? { message, retryAfterSeconds } : { message };
+  if (fieldErrors) message = Object.values(fieldErrors).join(' ');
+  return {
+    message,
+    ...(retryAfterSeconds != null ? { retryAfterSeconds } : {}),
+    ...(fieldErrors ? { fieldErrors } : {}),
+  };
 }
 
 /** Human-friendly error text for a failed API call. Prefers the server's own
