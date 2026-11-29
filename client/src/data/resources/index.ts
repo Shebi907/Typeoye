@@ -5,7 +5,6 @@ export type ResourcePageLink = { label: string; href: string; locked?: boolean; 
 export const RESOURCE_PAGE_LINKS: ResourcePageLink[] = [
   { label: 'Keyboard Downloads', href: '/resources/keyboard-downloads' },
   { label: 'Keyboard Layouts', href: '/resources/keyboard-layouts' },
-  { label: 'Keyboard Shortcuts', href: '/resources/keyboard-shortcuts', locked: !KEYBOARD_SHORTCUTS_ENABLED, statusMessage: 'Coming Soon' },
 ];
 
 export const KEYBOARD_DOWNLOADS = [
