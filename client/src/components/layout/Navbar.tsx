@@ -1,7 +1,7 @@
 ﻿import React, { useLayoutEffect, useEffect, useState } from 'react';
 import { NavDropdown } from './NavDropdown';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Sun, Monitor, LogOut, User, ShieldCheck, Menu, X, Lock } from 'lucide-react';
+import { Sun, Monitor, LogOut, User, ShieldCheck, Menu, X, Lock, Settings } from 'lucide-react';
 import { Logo } from './Logo';
 import { ProgressDropdown } from './ProgressDropdown';
 import { GamesDropdown } from './GamesDropdown';
@@ -240,6 +240,13 @@ export function Navbar() {
                         <ShieldCheck size={15} style={{ color: 'var(--color-accent-text)' }} /> Admin Panel
                       </Link>
                     )}
+                    <Link
+                      to="/settings"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors hover:bg-[var(--color-accent-light)]"
+                    >
+                      <Settings size={15} style={{ color: 'var(--color-accent-text)' }} /> Settings
+                    </Link>
                     <hr className="my-1 border-[var(--color-border)]" />
                     <button
                       data-testid="signout-btn"
@@ -372,6 +379,13 @@ export function Navbar() {
                     className={`navbar-mobile-link${location.pathname.startsWith('/progress/achievements') ? ' navbar-mobile-link-active' : ''}`}
                   >
                     Achievements
+                    <span aria-hidden="true">›</span>
+                  </Link>
+                  <Link
+                    to="/settings"
+                    className={`navbar-mobile-link${location.pathname === '/settings' ? ' navbar-mobile-link-active' : ''}`}
+                  >
+                    Settings
                     <span aria-hidden="true">›</span>
                   </Link>
                 </>
