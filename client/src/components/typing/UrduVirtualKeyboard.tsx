@@ -80,7 +80,7 @@ export function UrduVirtualKeyboard({ activeKey, shiftActive = false, urduDigits
     <div
       dir="ltr"
       data-shift-active={shiftActive ? 'true' : undefined}
-      className="mx-auto w-full max-w-[54rem] overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/80 p-2 dark:border-slate-700 dark:bg-slate-800/60 sm:p-3"
+      className="mx-auto hidden w-full max-w-[54rem] overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/80 p-2 dark:border-slate-700 dark:bg-slate-800/60 sm:block sm:p-3"
     >
       <div className="flex min-w-[38rem] flex-col gap-1 pb-1 sm:min-w-0 sm:gap-1.5">
         {ROWS.map((keys, rowIndex) => (
