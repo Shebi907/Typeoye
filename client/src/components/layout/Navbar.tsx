@@ -358,10 +358,6 @@ export function Navbar() {
                   </Link>
                 ))}
               </div>
-              <span className="navbar-mobile-link navbar-mobile-link-soon" aria-disabled="true">
-                Random Match
-                <span className="text-[0.6rem] font-bold px-1.5 py-0.5 rounded bg-white/15">Soon</span>
-              </span>
               {isAuthenticated && (
                 <>
                   <Link
