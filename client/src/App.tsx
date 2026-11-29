@@ -13,6 +13,7 @@ import VerifyEmail from './pages/auth/VerifyEmail';
 import OAuthCallback from './pages/OAuthCallback';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import NotFound from './pages/NotFound';
 import TestMode from './pages/TestMode';
 import Practice from './pages/Practice';
 import PracticeSetup from './pages/PracticeSetup';
@@ -188,11 +189,17 @@ export default function App() {
             <Route path="certificate-paragraphs" element={<AdminCertificateParagraphs />} />
             <Route path="urdu-content" element={<AdminUrduContent />} />
             <Route path="settings" element={<AdminSettings />} />
+            {/* Unknown admin sub-paths go back to the admin dashboard */}
+            <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
-
-          {/* Redirect unknown protected paths to My Progress */}
-          <Route path="*" element={<Navigate to="/progress" replace />} />
         </Route>
+
+        {/* 404 — any URL that matched nothing above (typos, old bookmarks,
+            removed pages) shows the Not Found page inside the shared shell.
+            Defined routes (including the RequireAuth ones above) always win
+            over this splat, so signed-out visits to real account pages still
+            redirect to /login as before. */}
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
