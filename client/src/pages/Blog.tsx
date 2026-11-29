@@ -19,7 +19,7 @@ export default function Blog() {
     description:
       'Practical typing tips and guides on touch typing, improving WPM, accuracy, practice routines, and typing tools, from the Typeoye team.',
     canonicalPath: '/blog',
-    image: `${SITE_URL}/favicon.png`,
+    image: `${SITE_URL}/og-image.jpg`,
   });
 
   useJsonLd({
