@@ -57,11 +57,6 @@ const STATIC_ROUTES: Record<string, RouteSeoMeta> = {
     description: 'Explore accurate Windows English US, English UK and Typeoye Urdu Phonetic keyboard layouts. View complete key mappings and download printable charts.',
     keywords: 'keyboard layouts, English US keyboard, English UK keyboard, Urdu phonetic keyboard, keyboard chart',
   },
-  '/resources/keyboard-shortcuts': {
-    title: 'Keyboard Shortcuts PDF Library | Typeoye',
-    description: 'Explore keyboard shortcut guides for popular applications. View shortcut PDFs online or download them for quick reference.',
-    keywords: 'keyboard shortcuts PDF, Microsoft Word shortcuts, Excel shortcuts, PowerPoint shortcuts',
-  },
   '/how-it-works': {
     title: 'How It Works | Typeoye',
     description: 'Learn how Typeoye works - take a typing test, follow guided lessons, practice your weak keys, play typing games, and earn a typing certificate.',
