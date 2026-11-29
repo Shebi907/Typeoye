@@ -6,7 +6,7 @@ import { Input } from '../../components/ui/Input';
 import { GoogleSignInButton, GoogleDivider } from '../../components/auth/GoogleSignInButton';
 import { useAuth } from '../../hooks/useAuth';
 import { useNoindex } from '../../hooks/useNoindex';
-import { getApiErrorMessage } from '../../services/api';
+import { getApiErrorDetails } from '../../services/api';
 
 const SECURITY_QUESTIONS = [
   'What is your favorite color?',
@@ -29,13 +29,34 @@ export default function Register() {
   const [securityAnswer, setSecurityAnswer] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const clearFieldError = (field: string) =>
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setFieldErrors({});
     try {
       await register(username, email, password, securityQuestion, securityAnswer);
     } catch (err: unknown) {
-      setError(getApiErrorMessage(err, 'Registration failed'));
+      const details = getApiErrorDetails(err, 'Registration failed');
+      if (details.fieldErrors) {
+        setFieldErrors(details.fieldErrors);
+        // Fields this form cannot show inline (none expected today) still
+        // surface in the banner so no server reason is ever swallowed.
+        const shown = ['username', 'email', 'password', 'securityAnswer'];
+        const unshown = Object.entries(details.fieldErrors)
+          .filter(([field]) => !shown.includes(field))
+          .map(([, message]) => message);
+        setError(unshown.join(' '));
+      } else {
+        setError(details.message);
+      }
     }
   };
 
@@ -65,9 +86,14 @@ export default function Register() {
           label="Username"
           type="text"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={(e) => {
+            setUsername(e.target.value);
+            clearFieldError('username');
+          }}
           placeholder="typist123"
           prefixIcon={<UserIcon size={16} />}
+          error={fieldErrors.username}
+          hint="3–20 characters — letters, numbers and underscores only, no spaces"
           required
           autoComplete="username"
         />
@@ -75,9 +101,13 @@ export default function Register() {
           label="Email"
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            clearFieldError('email');
+          }}
           placeholder="you@example.com"
           prefixIcon={<Mail size={16} />}
+          error={fieldErrors.email}
           required
           autoComplete="email"
         />
@@ -85,7 +115,12 @@ export default function Register() {
           label="Password"
           type={showPass ? 'text' : 'password'}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          error={fieldErrors.password}
+          hint="At least 8 characters"
+          onChange={(e) => {
+            setPassword(e.target.value);
+            clearFieldError('password');
+          }}
           placeholder="••••••••"
           prefixIcon={<Lock size={16} />}
           suffixIcon={
@@ -135,9 +170,13 @@ export default function Register() {
           label="Security Answer"
           type="text"
           value={securityAnswer}
-          onChange={(e) => setSecurityAnswer(e.target.value)}
+          onChange={(e) => {
+            setSecurityAnswer(e.target.value);
+            clearFieldError('securityAnswer');
+          }}
           placeholder="Your answer"
           prefixIcon={<ShieldCheck size={16} />}
+          error={fieldErrors.securityAnswer}
           autoComplete="off"
           required
         />
