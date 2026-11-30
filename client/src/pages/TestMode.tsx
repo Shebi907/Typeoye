@@ -6,6 +6,7 @@ import { ProseSection } from '../components/content/ProseSection';
 import { LiveStatsCard } from '../components/typing/LiveStatsCard';
 import { useTypingEngine } from '../hooks/useTypingEngine';
 import { TypingDisplay } from '../components/typing/TypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { StartTypingHint } from '../components/typing/StartTypingHint';
 import { VirtualKeyboard } from '../components/typing/VirtualKeyboard';
 import { generateTestChunk } from '../data/testContent';
@@ -299,6 +300,17 @@ const response = await typingService.submitSession({
 
   // Lock page scroll while the blurred result modal is open.
   useScrollLock(engine.phase === 'finished' && !!summary);
+
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; its characters reach the engine via pressKey.
+  // Desktop is untouched — the focus only happens on coarse-pointer devices
+  // and mouse clicks never trigger it.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const isCoarsePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+  const focusCapture = useCallback(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => { if (engine.phase === 'finished') captureRef.current?.blur(); }, [engine.phase]);
 
 const restart = useCallback(() => {
     if (startRequestInFlight.current) return;
@@ -655,16 +667,25 @@ const certEarned =
               </div>
 
               {/* Typing text area */}
-              <div className="tt-text-shell relative">
+              <div
+                className="tt-text-shell relative"
+                onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+                onClick={focusCapture}
+              >
                 {loading ? (
                   <div className="h-24 flex items-center justify-center text-muted">Loading test…</div>
                 ) : text ? (
                   <div className="relative pt-1">
-                    {engine.phase === 'idle' && <StartTypingHint className="-top-1 left-0" />}
+                    {engine.phase === 'idle' && <StartTypingHint className="-top-1 left-0" label={isCoarsePointer ? 'Tap here & start typing!' : undefined} />}
                     <TypingDisplay
                       wordStates={engine.wordStates}
                       currentWordIndex={engine.currentWordIndex}
                       fontSize={settings?.fontSize || 22}
+                    />
+                    <TypingCaptureInput
+                      ref={captureRef}
+                      typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                      onKey={engine.pressKey}
                     />
                   </div>
                 ) : loadError ? (
