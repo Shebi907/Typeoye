@@ -153,7 +153,7 @@ const SUPPORT_ARTICLE_ROUTES: Record<string, RouteSeoMeta> = {
     description: 'Find out why a certificate test attempt didn\'t result in you earning a certificate.',
   },
   '/support/site-not-loading': {
-    title: 'The site is not loading properly - what should I do? | Typeoye Support',
+    title: 'Site not loading properly? What to do | Typeoye Support',
     description: 'Basic troubleshooting steps when Typeoye does not load or behaves unexpectedly in your browser.',
   },
   '/support/change-email-address': {
@@ -173,7 +173,7 @@ const SUPPORT_ARTICLE_ROUTES: Record<string, RouteSeoMeta> = {
     description: 'How Typeoye calculates words per minute and why your result may look different from other sites.',
   },
   '/support/difference-practice-and-learn': {
-    title: 'What is the difference between Practice and the Learn course? | Typeoye Support',
+    title: 'Practice or Learn: which should I use? | Typeoye Support',
     description: 'Understand how free-form drills in Practice compare to the structured 16-lesson Learn course.',
   },
   '/support/how-to-appear-on-leaderboard': {
@@ -185,7 +185,7 @@ const SUPPORT_ARTICLE_ROUTES: Record<string, RouteSeoMeta> = {
     description: 'Common reasons a qualifying score doesn\'t appear and how to check.',
   },
   '/support/retake-certificate-test': {
-    title: 'Can I retake the certificate test for a better score? | Typeoye Support',
+    title: 'Can I retake the certificate test? | Typeoye Support',
     description: 'Yes — you can retry as many times as you like to improve your certificate.',
   },
   '/support/test-not-detecting-keystrokes': {
