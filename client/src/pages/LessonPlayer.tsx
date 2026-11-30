@@ -8,6 +8,7 @@ import {
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Modal } from '../components/ui/Modal';
 import { TypingDisplay } from '../components/typing/TypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { StartTypingHint } from '../components/typing/StartTypingHint';
 import { VirtualKeyboard } from '../components/typing/VirtualKeyboard';
 import { useScrollLock } from '../hooks/useScrollLock';
@@ -165,6 +166,17 @@ export default function LessonPlayer() {
   }, [lesson, currentExercise, isAuthenticated]);
 
   const engine = useTypingEngine({ text: currentExercise?.content ?? '', durationSeconds: 999999, onComplete, extendContent: false });
+
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; its characters reach the engine via pressKey.
+  // Desktop is untouched — focus only happens on coarse-pointer devices,
+  // and never while the lesson is paused.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const focusCapture = useCallback(() => {
+    if (isPaused) return;
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, [isPaused]);
+  useEffect(() => { if (engine.phase === 'finished' || isPaused) captureRef.current?.blur(); }, [engine.phase, isPaused]);
 
   const handleRestart = useCallback(() => {
     setFeedback(null);
@@ -381,14 +393,23 @@ export default function LessonPlayer() {
               )}
 
               {/* Typing text area */}
-              <div className="tt-text-shell relative">
+              <div
+                className="tt-text-shell relative"
+                onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+                onClick={focusCapture}
+              >
                 {currentExercise ? (
                   <div className="relative pt-1">
-                    {engine.phase === 'idle' && !isPaused && <StartTypingHint className="-top-1 left-0" />}
+                    {engine.phase === 'idle' && !isPaused && <StartTypingHint className="-top-1 left-0" label={window.matchMedia('(pointer: coarse)').matches ? 'Tap here & start typing!' : undefined} />}
                     <TypingDisplay
                       wordStates={engine.wordStates}
                       currentWordIndex={engine.currentWordIndex}
                       fontSize={settings?.fontSize || 22}
+                    />
+                    <TypingCaptureInput
+                      ref={captureRef}
+                      typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                      onKey={engine.pressKey}
                     />
                   </div>
                 ) : (
