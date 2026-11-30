@@ -1,63 +1,64 @@
-﻿import React, { useEffect } from 'react';
+﻿import React, { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppLayout } from './layouts/AppLayout';
 import { AuthLayout } from './layouts/AuthLayout';
 import { RequireAuth } from './components/auth/RequireAuth';
 import { ensureUrduContentLoaded } from './utils/urduContentSync';
+import { PageLoader } from './components/ui/PageLoader';
 
-import Landing from './pages/Landing';
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
-import ForgotPassword from './pages/auth/ForgotPassword';
-import VerifyEmail from './pages/auth/VerifyEmail';
-import OAuthCallback from './pages/OAuthCallback';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import NotFound from './pages/NotFound';
-import TestMode from './pages/TestMode';
-import Practice from './pages/Practice';
-import PracticeSetup from './pages/PracticeSetup';
-import PracticeSession from './pages/PracticeSession';
-import Analytics from './pages/Analytics';
-import Leaderboard from './pages/Leaderboard';
-import Games from './pages/Games';
-import Challenge from './pages/Challenge';
-import UrduTypingTestSetup from './pages/UrduTypingTestSetup';
-import UrduTypingTest from './pages/UrduTypingTest';
-import UrduPractice from './pages/UrduPractice';
-import UrduPracticeSetup from './pages/UrduPracticeSetup';
-import UrduPracticeSession from './pages/UrduPracticeSession';
+const Landing = lazy(() => import('./pages/Landing'));
+const Login = lazy(() => import('./pages/auth/Login'));
+const Register = lazy(() => import('./pages/auth/Register'));
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
+const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail'));
+const OAuthCallback = lazy(() => import('./pages/OAuthCallback'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const TestMode = lazy(() => import('./pages/TestMode'));
+const Practice = lazy(() => import('./pages/Practice'));
+const PracticeSetup = lazy(() => import('./pages/PracticeSetup'));
+const PracticeSession = lazy(() => import('./pages/PracticeSession'));
+const Analytics = lazy(() => import('./pages/Analytics'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const Games = lazy(() => import('./pages/Games'));
+const Challenge = lazy(() => import('./pages/Challenge'));
+const UrduTypingTestSetup = lazy(() => import('./pages/UrduTypingTestSetup'));
+const UrduTypingTest = lazy(() => import('./pages/UrduTypingTest'));
+const UrduPractice = lazy(() => import('./pages/UrduPractice'));
+const UrduPracticeSetup = lazy(() => import('./pages/UrduPracticeSetup'));
+const UrduPracticeSession = lazy(() => import('./pages/UrduPracticeSession'));
 
-import Learn from './pages/Learn';
-import LessonPlayer from './pages/LessonPlayer';
-import UrduLearn from './pages/UrduLearn';
-import UrduLessonPlayer from './pages/UrduLessonPlayer';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import HowItWorks from './pages/HowItWorks';
-import Faq from './pages/Faq';
-import SupportCenter from './pages/SupportCenter';
-import SupportArticle from './pages/SupportArticle';
-import AboutUs from './pages/AboutUs';
-import Contact from './pages/Contact';
-import ProgressPage from './pages/Progress';
-import UrduProgressPage from './pages/UrduProgress';
-import AchievementsPage from './pages/AchievementsPage';
-import CertificatePage from './pages/CertificatePage';
-import Settings from './pages/Settings';
-import MyCertificates from './pages/MyCertificates';
-import ProfilePage from './pages/Profile';
-import AdminLayout from './pages/admin/AdminLayout';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminUsers from './pages/admin/AdminUsers';
-import AdminLessons from './pages/admin/AdminLessons';
-import AdminContent from './pages/admin/AdminContent';
-import AdminAchievements from './pages/admin/AdminAchievements';
-import AdminSettings from './pages/admin/AdminSettings';
-import AdminCertificateParagraphs from './pages/admin/AdminCertificateParagraphs';
-import AdminUrduContent from './pages/admin/AdminUrduContent';
-import AdminUrduLessons from './pages/admin/AdminUrduLessons';
-import Resources from './pages/Resources';
+const Learn = lazy(() => import('./pages/Learn'));
+const LessonPlayer = lazy(() => import('./pages/LessonPlayer'));
+const UrduLearn = lazy(() => import('./pages/UrduLearn'));
+const UrduLessonPlayer = lazy(() => import('./pages/UrduLessonPlayer'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const HowItWorks = lazy(() => import('./pages/HowItWorks'));
+const Faq = lazy(() => import('./pages/Faq'));
+const SupportCenter = lazy(() => import('./pages/SupportCenter'));
+const SupportArticle = lazy(() => import('./pages/SupportArticle'));
+const AboutUs = lazy(() => import('./pages/AboutUs'));
+const Contact = lazy(() => import('./pages/Contact'));
+const ProgressPage = lazy(() => import('./pages/Progress'));
+const UrduProgressPage = lazy(() => import('./pages/UrduProgress'));
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
+const CertificatePage = lazy(() => import('./pages/CertificatePage'));
+const Settings = lazy(() => import('./pages/Settings'));
+const MyCertificates = lazy(() => import('./pages/MyCertificates'));
+const ProfilePage = lazy(() => import('./pages/Profile'));
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
+const AdminLessons = lazy(() => import('./pages/admin/AdminLessons'));
+const AdminContent = lazy(() => import('./pages/admin/AdminContent'));
+const AdminAchievements = lazy(() => import('./pages/admin/AdminAchievements'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const AdminCertificateParagraphs = lazy(() => import('./pages/admin/AdminCertificateParagraphs'));
+const AdminUrduContent = lazy(() => import('./pages/admin/AdminUrduContent'));
+const AdminUrduLessons = lazy(() => import('./pages/admin/AdminUrduLessons'));
+const Resources = lazy(() => import('./pages/Resources'));
 
 /**
  * The Test page doubles as the certificate timed-test flow, distinguished only
@@ -104,7 +105,7 @@ export default function App() {
       </Route>
 
       {/* Google OAuth round-trip ΓÇö standalone (no login layout, no app shell). */}
-      <Route path="/oauth/callback" element={<OAuthCallback />} />
+      <Route path="/oauth/callback" element={<Suspense fallback={<PageLoader />}><OAuthCallback /></Suspense>} />
 
       {/* Website shell ΓÇö ONE persistent AppLayout for the entire app (navbar,
           background sheet, footer). Sign-in-independent pages live directly in
