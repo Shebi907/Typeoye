@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, RefreshCw, Target, Lightbulb } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { TypingDisplay } from '../components/typing/TypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { StartTypingHint } from '../components/typing/StartTypingHint';
 import { VirtualKeyboard } from '../components/typing/VirtualKeyboard';
 import { LiveStatsCard } from '../components/typing/LiveStatsCard';
@@ -139,6 +140,15 @@ export default function PracticeSession() {
     onComplete,
     extendContent: true,
   });
+
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; its characters reach the engine via pressKey.
+  // Desktop is untouched — focus only happens on coarse-pointer devices.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const focusCapture = useCallback(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => { if (engine.phase === 'finished') captureRef.current?.blur(); }, [engine.phase]);
 
   useEffect(() => {
     if (!exercise || engine.phase !== 'running' || engine.wordStates.length - engine.currentWordIndex >= 60 || appending.current) return;
@@ -506,13 +516,22 @@ export default function PracticeSession() {
               </div>
 
               {/* Typing text area */}
-              <div className="tt-text-shell relative">
+              <div
+                className="tt-text-shell relative"
+                onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+                onClick={focusCapture}
+              >
                 <div className="relative pt-1">
-                  {engine.phase === 'idle' && <StartTypingHint className="-top-1 left-0" />}
+                  {engine.phase === 'idle' && <StartTypingHint className="-top-1 left-0" label={window.matchMedia('(pointer: coarse)').matches ? 'Tap here & start typing!' : undefined} />}
                   <TypingDisplay
                     wordStates={engine.wordStates}
                     currentWordIndex={engine.currentWordIndex}
                     fontSize={settings?.fontSize || 22}
+                  />
+                  <TypingCaptureInput
+                    ref={captureRef}
+                    typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                    onKey={engine.pressKey}
                   />
                 </div>
               </div>
