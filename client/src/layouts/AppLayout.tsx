@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
+import { PageLoader } from '../components/ui/PageLoader';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { AchievementToast } from '../components/gamification/AchievementToast';
@@ -53,7 +55,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       >
         <Navbar />
         <div className="flex-1 min-w-0 flex flex-col">
-          {children ?? <Outlet />}
+          <Suspense fallback={<PageLoader />}>{children ?? <Outlet />}</Suspense>
           <Footer />
         </div>
 
