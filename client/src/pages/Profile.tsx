@@ -95,9 +95,29 @@ export default function ProfilePage() {
   const [secBusy, setSecBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // The stats row otherwise flashes skeletons on every visit: the layout is
+  // cached (auth store) but the progress stats are not. Remember the last
+  // fetched progress for the signed-in user's own profile and show it
+  // instantly; the fresh copy replaces it as soon as load() returns.
+  const progressCacheKey = `typeoye:profile-progress:${id}`;
+  const readProgressCache = (): ProfileProgress | null => {
+    try {
+      const raw = localStorage.getItem(progressCacheKey);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as ProfileProgress;
+      return typeof parsed?.totalSessions === 'number' ? parsed : null;
+    } catch { return null; }
+  };
+  const writeProgressCache = (progress: ProfileProgress) => {
+    try { localStorage.setItem(progressCacheKey, JSON.stringify(progress)); } catch { /* storage unavailable — non-fatal */ }
+  };
+
   const load = () =>
     (isOwner ? userService.getMyProfile() : userService.getProfile(id))
-      .then((result) => setData(result))
+      .then((result) => {
+        setData(result);
+        if (isOwner && result.progress) writeProgressCache(result.progress);
+      })
       .catch(() => {
         // For the signed-in user's own profile we already hold a live copy in
         // the auth store — keep it on screen instead of an error/blank page.
@@ -222,7 +242,7 @@ export default function ProfilePage() {
   // Reuse the authenticated user's profile already in the auth store when this
   // is their own page, so the layout renders instantly while the server copy
   // (with fresh progress stats) loads in — no blank frame, no full-page flash.
-  const cachedOwn = isOwner && myProfile ? { profile: myProfile, progress: null } : null;
+  const cachedOwn = isOwner && myProfile ? { profile: myProfile, progress: readProgressCache() } : null;
   // `data` is only shown for the id it was fetched for — stale data from a
   // previously viewed profile never flashes on screen during navigation.
   const fresh = data && data.profile.userId === id ? data : null;
