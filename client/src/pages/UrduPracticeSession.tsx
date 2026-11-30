@@ -4,6 +4,7 @@ import { ArrowLeft, Lightbulb, RefreshCw, SlidersHorizontal, Timer } from 'lucid
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { LiveStatsCard } from '../components/typing/LiveStatsCard';
 import { UrduTypingDisplay } from '../components/typing/UrduTypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { UrduTypingHeader } from '../components/typing/UrduTypingHeader';
 import { UrduStartHint } from '../components/typing/UrduStartHint';
 import { UrduVirtualKeyboard } from '../components/typing/UrduVirtualKeyboard';
@@ -118,6 +119,16 @@ export default function UrduPracticeSession() {
     extendContent: true,
     mapKey: urduKeyFromEvent,
   });
+
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; a phone Urdu keyboard produces Urdu characters
+  // directly, and they reach the engine via pressKey (no key mapping).
+  // Desktop is untouched — focus only happens on coarse-pointer devices.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const focusCapture = useCallback(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => { if (engine.phase === 'finished') captureRef.current?.blur(); }, [engine.phase]);
 
   // Freeze the final result exactly once when the timer reaches zero.
   useEffect(() => {
@@ -293,6 +304,8 @@ export default function UrduPracticeSession() {
                 onPaste={(event) => event.preventDefault()}
                 onCut={(event) => event.preventDefault()}
                 onDrop={(event) => event.preventDefault()}
+                onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+                onClick={focusCapture}
                 className="relative"
               >
                 <div className="relative pt-12">
@@ -302,6 +315,12 @@ export default function UrduPracticeSession() {
                     currentWordIndex={engine.currentWordIndex}
                     fontSize={30}
                     lineHeight={2.8}
+                  />
+                  <TypingCaptureInput
+                    ref={captureRef}
+                    typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                    onKey={engine.pressKey}
+                    dir="rtl"
                   />
                 </div>
               </div>
