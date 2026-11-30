@@ -18,7 +18,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Learn how to start freelancing in Pakistan: choose a service, build a portfolio, find clients, set expectations, and use compliant payment options.',
     metaKeywords: ['freelancing in Pakistan', 'how to start freelancing', 'freelancing for beginners Pakistan', 'freelance skills'],
     intro: 'Freelancing can let you offer a skill to clients locally or abroad, but it is not a quick or guaranteed source of income. Beginners need time to learn, create samples, communicate clearly, and earn trust. This guide maps out a practical start for students, job seekers, and new freelancers in Pakistan—without promises of instant clients or fixed earnings.',
-    readTime: 9, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-start-freelancing-in-pakistan.png', imageAlt: 'Beginner freelancer in Pakistan planning a service, portfolio, and client outreach.',
+    readTime: 9, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-start-freelancing-in-pakistan.webp', imageAlt: 'Beginner freelancer in Pakistan planning a service, portfolio, and client outreach.',
     moreTools: [...baseTools, { label: 'Typing skills for jobs and freelancing', to: '/blog/typing-speed-and-career' }, { label: 'Remote work resources', to: '/blog/typing-jobs-pakistan-worldwide' }], cta: typingCta,
     faqs: [
       faq('How do I start freelancing in Pakistan with no experience?', 'Choose one service, learn its basic workflow, create a few honest sample projects, and apply to suitable work with a clear explanation of your approach. Do not claim client experience you do not have.'),
@@ -44,7 +44,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'A realistic Fiverr for beginners guide to choosing a service, optimizing a profile and Gig, making samples, and avoiding common mistakes.',
     metaKeywords: ['how to get first order on Fiverr', 'Fiverr for beginners', 'Fiverr Gig description', 'Fiverr profile optimization'],
     intro: 'Getting a first Fiverr order can take time: a new Gig competes with established sellers, and a polished profile cannot guarantee a buyer. Your best starting point is a narrowly defined service, clear original samples, and an offer that explains exactly what the buyer receives. Use this step-by-step guide to make a credible Fiverr presence and learn from results without breaking platform rules.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-get-first-order-on-fiverr.png', imageAlt: 'Fiverr beginner improving a service profile, Gig gallery, and clear package description.',
+    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-get-first-order-on-fiverr.webp', imageAlt: 'Fiverr beginner improving a service profile, Gig gallery, and clear package description.',
     moreTools: [...baseTools, { label: 'Freelancing and typing skills', to: '/blog/typing-speed-and-career' }], cta: typingCta,
     faqs: [
       faq('How long does it take to get a first Fiverr order?', 'There is no standard timeline. It depends on the service, competition, search visibility, portfolio quality, pricing, responsiveness, and buyer demand.'),
@@ -70,7 +70,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Learn how to optimize an Upwork profile, build relevant portfolio samples, and write focused proposals without exaggerating your experience.',
     metaKeywords: ['Upwork profile', 'create winning Upwork profile', 'Upwork profile optimization', 'Upwork for beginners Pakistan'],
     intro: 'A strong Upwork profile helps clients understand what you do and see evidence that you can do it. It cannot promise invitations or a contract—especially in a competitive marketplace. This guide helps beginners in Pakistan choose a focused service, build an honest profile and portfolio, and write tailored proposals while following Upwork’s current identity and communication rules.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-create-winning-upwork-profile.png', imageAlt: 'Freelancer building a focused Upwork profile and portfolio for clients.',
+    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-create-winning-upwork-profile.webp', imageAlt: 'Freelancer building a focused Upwork profile and portfolio for clients.',
     moreTools: [...baseTools, { label: 'Typing and remote-work skills', to: '/blog/typing-jobs-pakistan-worldwide' }], cta: typingCta,
     faqs: [
       faq('What should I write in an Upwork profile title?', 'Use a concise title that names a focused service and the client outcome you can support. Avoid stuffing unrelated skills or claiming expertise you do not have.'),
@@ -96,7 +96,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Find legitimate data entry jobs online with practical skill preparation, careful job checks, and warning signs for fake remote work offers.',
     metaKeywords: ['data entry jobs online', 'legitimate data entry jobs', 'data entry jobs Pakistan', 'online jobs for beginners'],
     intro: 'Data entry can involve transferring, checking, or organising information, but many “easy online job” adverts are misleading or fraudulent. Legitimate roles still require care, accuracy, confidentiality, and clear instructions. This guide explains what to practise, how to evaluate a listing, and what to do before sharing documents or accepting work from a remote employer.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-find-legitimate-data-entry-jobs-online.png', imageAlt: 'Job seeker reviewing a spreadsheet task and checking an online job listing for legitimacy.',
+    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-find-legitimate-data-entry-jobs-online.webp', imageAlt: 'Job seeker reviewing a spreadsheet task and checking an online job listing for legitimacy.',
     moreTools: [...baseTools, { label: 'Typing jobs and remote work', to: '/blog/typing-jobs-pakistan-worldwide' }, { label: 'Typing speed for careers', to: '/blog/typing-speed-and-career' }], cta: typingCta,
     faqs: [
       faq('Do legitimate data entry jobs require a fee?', 'Be highly cautious if a supposed employer asks you to pay a registration, training, security, or equipment fee to get work. Verify the employer independently and do not pay to unlock a promised job.'),

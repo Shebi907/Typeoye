@@ -168,7 +168,7 @@ export const POSTS: BlogPost[] = [
     readTime: 12,
     publishedAt: '2026-10-29',
     popular: false,
-    image: '/assets/blog/pitman-shorthand-alphabet-complete-stroke-guide.png',
+    image: '/assets/blog/pitman-shorthand-alphabet-complete-stroke-guide.webp',
     imageAlt: 'Pitman shorthand alphabet complete stroke guide infographic',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -256,7 +256,7 @@ export const POSTS: BlogPost[] = [
     readTime: 12,
     publishedAt: '2026-10-29',
     popular: false,
-    image: '/assets/blog/improve-english-typing-speed-stenotypist-jobs.png',
+    image: '/assets/blog/improve-english-typing-speed-stenotypist-jobs.webp',
     imageAlt: 'Improve English typing speed for stenotypist job preparation',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -339,7 +339,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-29',
     popular: false,
-    image: '/assets/blog/required-typing-speed-stenotypist-pakistan.png',
+    image: '/assets/blog/required-typing-speed-stenotypist-pakistan.webp',
     imageAlt: 'Required typing speed for stenotypist jobs in Pakistan',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -419,7 +419,7 @@ export const POSTS: BlogPost[] = [
     readTime: 11,
     publishedAt: '2026-10-29',
     popular: false,
-    image: '/assets/blog/stenotypist-test-preparation-pakistan.png',
+    image: '/assets/blog/stenotypist-test-preparation-pakistan.webp',
     imageAlt: 'Stenotypist test preparation guide for government jobs in Pakistan',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -502,7 +502,7 @@ export const POSTS: BlogPost[] = [
     readTime: 10,
     publishedAt: '2026-10-27',
     popular: false,
-    image: '/assets/blog/download-install-urdu-keyboard-windows.png',
+    image: '/assets/blog/download-install-urdu-keyboard-windows.webp',
     imageAlt: 'Computer keyboard with Urdu letters beside Windows 10 and Windows 11 language settings',
     moreTools: [
       { label: 'Urdu Typing Practice', to: '/urdu-practice' },
@@ -552,7 +552,7 @@ export const POSTS: BlogPost[] = [
     readTime: 12,
     publishedAt: '2026-10-27',
     popular: false,
-    image: '/assets/blog/typing-jobs-pakistan-worldwide.png',
+    image: '/assets/blog/typing-jobs-pakistan-worldwide.webp',
     imageAlt: 'Typeoye graphic illustrating typing jobs in Pakistan and worldwide, including data entry, transcription, content writing, and customer support',
     moreTools: [
       { label: 'Typing Test', to: '/test' },
@@ -602,7 +602,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-27',
     popular: false,
-    image: '/assets/blog/practice-typing-with-your-own-text.png',
+    image: '/assets/blog/practice-typing-with-your-own-text.webp',
     imageAlt: 'Typeoye illustration of a custom typing practice passage moving from the user’s own text into a typing exercise',
     moreTools: [
       { label: 'Custom Typing Practice', to: '/practice/custom' },
@@ -653,7 +653,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-27',
     popular: false,
-    image: '/assets/blog/google-docs-urdu-typing.png',
+    image: '/assets/blog/google-docs-urdu-typing.webp',
     imageAlt: 'Typeoye Google Docs Urdu typing guide banner showing a laptop with an Urdu document and keyboard setup tips',
     moreTools: [
       { label: 'Urdu Learn', to: '/urdu-lessons' },
@@ -703,7 +703,7 @@ export const POSTS: BlogPost[] = [
     readTime: 8,
     publishedAt: '2026-10-27',
     popular: false,
-    image: '/assets/blog/roman-urdu-to-urdu-typing.png',
+    image: '/assets/blog/roman-urdu-to-urdu-typing.webp',
     imageAlt: 'Typeoye guide illustration showing the Roman Urdu phrase “aap kaise hain?” converting to “آپ کیسے ہیں؟” in Urdu script',
     moreTools: [
       { label: 'Urdu Learn', to: '/urdu-lessons' },
@@ -749,7 +749,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-26',
     popular: false,
-    image: '/assets/blog/benefits-urdu-english-typing.png',
+    image: '/assets/blog/benefits-urdu-english-typing.webp',
     imageAlt: '10 benefits of Urdu and English typing for jobs, freelancing, and daily use',
     moreTools: [
       { label: 'English Typing Practice', to: '/practice' },
@@ -826,7 +826,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-26',
     popular: false,
-    image: '/assets/blog/how-long-to-learn-urdu-typing.png',
+    image: '/assets/blog/how-long-to-learn-urdu-typing.webp',
     imageAlt: 'How long it takes to learn Urdu typing with regular practice',
     moreTools: [
       { label: 'Urdu Learn', to: '/urdu-lessons' },
@@ -907,7 +907,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-26',
     popular: false,
-    image: '/assets/blog/best-urdu-typing-test-paragraphs.png',
+    image: '/assets/blog/best-urdu-typing-test-paragraphs.webp',
     imageAlt: 'Best Urdu typing test paragraphs and practice text for beginners and advanced learners',
     moreTools: [
       { label: 'Urdu Typing Practice', to: '/urdu-practice' },
@@ -986,7 +986,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-24',
     popular: false,
-    image: '/assets/blog/english-keyboard-urdu-typing-examples.png',
+    image: '/assets/blog/english-keyboard-urdu-typing-examples.webp',
     imageAlt: 'English keyboard input converting into Urdu script with common Roman Urdu word examples',
     moreTools: [
       { label: 'Urdu Typing Practice', to: '/urdu-practice' },
@@ -1055,7 +1055,7 @@ export const POSTS: BlogPost[] = [
     readTime: 6,
     publishedAt: '2026-10-24',
     popular: false,
-    image: '/assets/blog/one-minute-typing-challenge-tips.png',
+    image: '/assets/blog/one-minute-typing-challenge-tips.webp',
     imageAlt: 'English typing challenge preparation with a one-minute timer, typing speed, and accuracy indicators',
     moreTools: [
       { label: 'Typing Test', to: '/test' },
@@ -1126,7 +1126,7 @@ export const POSTS: BlogPost[] = [
     readTime: 8,
     publishedAt: '2026-10-24',
     popular: false,
-    image: '/assets/blog/urdu-typing-test-government-jobs-pakistan.png',
+    image: '/assets/blog/urdu-typing-test-government-jobs-pakistan.webp',
     imageAlt: 'Urdu typing practice for government job test preparation in Pakistan',
     moreTools: [
       { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
@@ -1203,7 +1203,7 @@ export const POSTS: BlogPost[] = [
     readTime: 10,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/urdu-typing-test-practice-ppsc-fpsc-pakistan.png',
+    image: '/assets/blog/urdu-typing-test-practice-ppsc-fpsc-pakistan.webp',
     imageAlt: 'Pakistani job candidate practising Urdu typing at a computer, with Urdu text displayed on the screen',
     moreTools: [
       { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
@@ -1286,7 +1286,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/how-to-type-urdu-in-ms-word.png',
+    image: '/assets/blog/how-to-type-urdu-in-ms-word.webp',
     imageAlt: 'Urdu text in a right-to-left Word document as a learner types at a desktop keyboard',
     moreTools: [
       { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
@@ -1368,7 +1368,7 @@ export const POSTS: BlogPost[] = [
     readTime: 9,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/how-to-type-urdu-mobile-pc-guide.png',
+    image: '/assets/blog/how-to-type-urdu-mobile-pc-guide.webp',
     imageAlt: 'Urdu keyboard on a smartphone and Urdu text in a PC word processor',
     moreTools: [
       { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
@@ -1450,7 +1450,7 @@ export const POSTS: BlogPost[] = [
     readTime: 6,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/typeoye-urdu-typing-banner.png',
+    image: '/assets/blog/typeoye-urdu-typing-banner.webp',
     imageAlt: 'Typeoye Urdu typing website shown on a laptop with Urdu typing practice, speed, and accuracy test',
     moreTools: [
       { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
@@ -1519,7 +1519,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/free-typing-certificate-online.png',
+    image: '/assets/blog/free-typing-certificate-online.webp',
     imageAlt: 'Typeoye online typing certificate guide showing a timed typing test with WPM, accuracy, and a certificate download button',
     moreTools: [
       { label: 'Free Typing Test', to: '/test' },
@@ -1588,7 +1588,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/typing-certificate-validity-for-jobs.png',
+    image: '/assets/blog/typing-certificate-validity-for-jobs.webp',
     imageAlt: 'Online typing certificate with WPM and accuracy shown beside a job application, illustrating employer acceptance checks',
     moreTools: [
       { label: 'Free Typing Test', to: '/test' },
@@ -1656,7 +1656,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/typing-certificate-wpm-requirements.png',
+    image: '/assets/blog/typing-certificate-wpm-requirements.webp',
     imageAlt: 'Typeoye graphic asking what is a good WPM score for a typing certificate, with a speedometer scale from 0 to 160 WPM',
     moreTools: [
       { label: 'Free Typing Test', to: '/test' },
@@ -1795,7 +1795,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-22',
     popular: false,
-    image: '/assets/blog/how-to-type-urdu-online-english-keyboard.png',
+    image: '/assets/blog/how-to-type-urdu-online-english-keyboard.webp',
     imageAlt: 'How to type Urdu online using an English keyboard with Roman Urdu converted into Urdu script',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -2156,7 +2156,7 @@ export const POSTS: BlogPost[] = [
     readTime: 8,
     publishedAt: '2026-10-25',
     popular: false,
-    image: '/assets/blog/improve-typing-accuracy-without-looking-at-keyboard.png',
+    image: '/assets/blog/improve-typing-accuracy-without-looking-at-keyboard.webp',
     imageAlt: 'Learner practicing touch typing with eyes on a computer screen and fingers positioned on the home row',
     moreTools: [
       { label: 'English Typing Test', to: '/test' },
@@ -2832,7 +2832,7 @@ export const POSTS: BlogPost[] = [
     readTime: 7,
     publishedAt: '2026-10-28',
     popular: false,
-    image: '/assets/blog/online-typing-challenge-friends.png',
+    image: '/assets/blog/online-typing-challenge-friends.webp',
     imageAlt: 'Typeoye online typing challenge graphic showing a live race with friends competing in real time',
     pullQuote: 'A friendly typing race is a chance to practise focus, not just chase a number.',
     cta: {
@@ -2873,7 +2873,7 @@ export const POSTS: BlogPost[] = [
     readTime: 8,
     publishedAt: '2026-10-28',
     popular: false,
-    image: '/assets/blog/how-to-win-online-typing-challenge.png',
+    image: '/assets/blog/how-to-win-online-typing-challenge.webp',
     imageAlt: 'Typeoye typing challenge strategy graphic with a trophy, winner podium, and the words tips and strategies',
     moreTools: [
       { label: 'Typing Practice', to: '/practice' },
