@@ -1,5 +1,6 @@
-﻿import React from 'react';
+﻿import React, { Suspense } from 'react';
 import { Navigate, Outlet, Link, useLocation } from 'react-router-dom';
+import { PageLoader } from '../components/ui/PageLoader';
 import { useAuthStore } from '../store/authStore';
 import { Logo } from '../components/layout/Logo';
 import { Target, LineChart, Award } from 'lucide-react';
@@ -125,7 +126,7 @@ export function AuthLayout() {
           <Link to="/" className="inline-flex rounded-xl px-3 py-2 mb-6 lg:hidden" style={{ backgroundColor: '#0B1740' }}>
             <Logo size={22} />
           </Link>
-          <Outlet />
+          <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
         </div>
       </div>
     </div>
