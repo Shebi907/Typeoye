@@ -27,11 +27,11 @@ export function UrduTypingHeader({
   return (
     <div
       data-testid="urdu-header-row"
-      className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+      className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
     >
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+          <h1 className="text-2xl font-bold max-sm:w-full" style={{ color: 'var(--color-text-primary)' }}>
             {englishTitle}
           </h1>
           {badges}
