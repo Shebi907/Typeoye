@@ -7,6 +7,7 @@ import {
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { Modal } from '../components/ui/Modal';
 import { UrduTypingDisplay } from '../components/typing/UrduTypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { UrduTypingHeader } from '../components/typing/UrduTypingHeader';
 import { UrduStartHint } from '../components/typing/UrduStartHint';
 import { UrduVirtualKeyboard } from '../components/typing/UrduVirtualKeyboard';
@@ -188,6 +189,18 @@ export default function UrduLessonPlayer() {
     extendContent: false,
     mapKey: (event: KeyboardEvent) => urduKeyFromEvent(event, { urduNumerals: true }),
   });
+
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; a phone Urdu keyboard produces Urdu characters
+  // directly, and they reach the engine via pressKey (no key mapping).
+  // Desktop is untouched — focus only happens on coarse-pointer devices,
+  // and never while the lesson is paused.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const focusCapture = useCallback(() => {
+    if (isPaused) return;
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, [isPaused]);
+  useEffect(() => { if (engine.phase === 'finished' || isPaused) captureRef.current?.blur(); }, [engine.phase, isPaused]);
 
   const mistakeCount = engine.wordStates.filter((w) => w.status === 'error').length;
 
@@ -442,6 +455,8 @@ export default function UrduLessonPlayer() {
                 onPaste={(event) => event.preventDefault()}
                 onCut={(event) => event.preventDefault()}
                 onDrop={(event) => event.preventDefault()}
+                onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+                onClick={focusCapture}
                 className="tt-text-shell relative"
               >
                 {currentExercise ? (
@@ -452,6 +467,12 @@ export default function UrduLessonPlayer() {
                       currentWordIndex={engine.currentWordIndex}
                       fontSize={30}
                       lineHeight={2.8}
+                    />
+                    <TypingCaptureInput
+                      ref={captureRef}
+                      typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                      onKey={engine.pressKey}
+                      dir="rtl"
                     />
                   </div>
                 ) : (
