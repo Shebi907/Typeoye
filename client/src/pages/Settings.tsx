@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Settings as SettingsIcon, Check } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
@@ -17,6 +17,22 @@ export default function Settings() {
   const [soundEnabled, setSoundEnabled] = useState(settings?.soundEnabled ?? false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  // The auth store's settings can arrive AFTER this page mounts (hard load or
+  // refresh straight onto /settings). The useState initializers above only run
+  // once, so without this sync the form would keep showing the defaults — and
+  // pressing Save would overwrite the user's real settings with them. Sync the
+  // fields exactly once, the first time the real settings show up.
+  const syncedRef = useRef(false);
+  useEffect(() => {
+    if (settings && !syncedRef.current) {
+      syncedRef.current = true;
+      setFontSize(settings.fontSize ?? 22);
+      setIncludeNumbers(settings.includeNumbers ?? false);
+      setIncludePunctuation(settings.includePunctuation ?? false);
+      setSoundEnabled(settings.soundEnabled ?? false);
+    }
+  }, [settings]);
 
   const save = async () => {
     if (!settings) return;
@@ -39,7 +55,7 @@ export default function Settings() {
   ];
 
   return (
-    <PageWrapper title="Settings" description="Tune your typing experience." icon={SettingsIcon}>
+    <PageWrapper title="Settings" description="Tune your typing experience." icon={SettingsIcon} descriptionAlignLeft>
       <div className="max-w-2xl mx-auto flex flex-col gap-4">
         <div className="card p-6">
           <h2 className="font-bold mb-4">Typing preferences</h2>
