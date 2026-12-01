@@ -25,6 +25,7 @@ import '../styles/challenge-results.css';
 import '../styles/challenge-waiting.css';
 import '../styles/challenge-rematch-overlay.css';
 import { TypingDisplay } from '../components/typing/TypingDisplay';
+import { TypingCaptureInput } from '../components/typing/TypingCaptureInput';
 import { VirtualKeyboard } from '../components/typing/VirtualKeyboard';
 import type { ChallengePublic, ChallengePlayerView, ChallengeStatus } from '../types/challenge';
 import type { TypedWord } from '../types';
@@ -2247,6 +2248,17 @@ function DuelArea({ round, text, duration, startAtMs, opponentName, opponentProg
   });
   engineRef.current = engine;
 
+  // Mobile typing: tapping the text area focuses a hidden capture input so
+  // the phone keyboard opens; its characters reach the engine via pressKey,
+  // which honours the same race lock as physical keys (no typing before the
+  // start or after the end). Desktop is untouched — focus only happens on
+  // coarse-pointer devices.
+  const captureRef = useRef<HTMLInputElement>(null);
+  const focusCapture = useCallback(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) captureRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => { if (engine.phase === 'finished') captureRef.current?.blur(); }, [engine.phase]);
+
   const syncRemaining = Math.max(0, Math.ceil((endAtMs - now) / 1000));
   const myProgress = engine.wordStates.length ? Math.min(100, Math.round((engine.currentWordIndex / engine.wordStates.length) * 100)) : 0;
 
@@ -2394,11 +2406,20 @@ function DuelArea({ round, text, duration, startAtMs, opponentName, opponentProg
       <div className="mt-6 flex flex-col lg:flex-row gap-5 w-full items-stretch">
         <div className="flex-1 min-w-0 w-full">
           <div className="card p-4 sm:p-6 lg:p-7 w-full duel-typing-card" data-testid="typing-card" style={{ borderRadius: '1.5rem', borderColor: 'rgba(99, 102, 241, 0.16)', boxShadow: '0 24px 60px -28px rgba(67, 97, 238, 0.28)' }}>
-            <div className="tt-text-shell relative duel-text-shell">
+            <div
+              className="tt-text-shell relative duel-text-shell"
+              onPointerDown={(e) => { if (e.pointerType !== 'mouse') focusCapture(); }}
+              onClick={focusCapture}
+            >
               <TypingDisplay
                 wordStates={engine.wordStates}
                 currentWordIndex={engine.currentWordIndex}
                 fontSize={22}
+              />
+              <TypingCaptureInput
+                ref={captureRef}
+                typed={engine.wordStates[engine.currentWordIndex]?.typed ?? ''}
+                onKey={engine.pressKey}
               />
             </div>
 
