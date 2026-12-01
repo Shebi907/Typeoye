@@ -69,7 +69,7 @@ export default function SupportCenter() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for articles, guides, or questions..."
+            placeholder="Search articles or questions..."
             data-testid="support-search"
             className="w-full rounded-2xl border bg-[var(--color-card)] py-3.5 pl-12 pr-4 text-sm outline-none transition-all duration-200 placeholder:text-[var(--color-text-muted)] focus:border-transparent focus:ring-2 sm:text-base"
             style={{ borderColor: 'var(--color-border)', boxShadow: '0 4px 14px -8px rgba(23, 23, 31, 0.12)', ['--tw-ring-color' as string]: 'rgba(67, 97, 238, 0.45)' }}
