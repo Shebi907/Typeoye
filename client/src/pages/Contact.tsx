@@ -155,11 +155,11 @@ export default function Contact() {
 
       {/* Main two-column layout */}
       <section
-        className="mx-auto grid max-w-[106.25rem] items-start gap-8 md:grid-cols-2"
+        className="mx-auto grid grid-cols-1 max-w-[106.25rem] items-start gap-8 md:grid-cols-2"
         data-testid="contact-layout"
       >
         {/* Left — Get in Touch */}
-        <div className="card rounded-[1.5rem] p-6 sm:p-8" data-testid="contact-info-panel">
+        <div className="card min-w-0 rounded-[1.5rem] p-6 sm:p-8" data-testid="contact-info-panel">
           <h2 className="text-2xl font-extrabold tracking-tight" style={{ color: 'var(--color-text-primary)' }}>
             Get in Touch
           </h2>
@@ -219,7 +219,7 @@ export default function Contact() {
 
         {/* Right — Send Us a Message */}
           <div
-            className="card rounded-[1.5rem] p-6 sm:p-8"
+            className="card min-w-0 rounded-[1.5rem] p-6 sm:p-8"
             style={{ boxShadow: '0 16px 40px -18px rgba(23, 23, 31, 0.28)' }}
             data-testid="contact-form-card"
           >
