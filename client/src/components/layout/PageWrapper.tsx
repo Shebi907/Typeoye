@@ -57,7 +57,7 @@ export function PageWrapper({
       )}
     >
       {(title || description) && !noHeader && (
-        <div className={cn('relative flex items-start gap-3 sm:gap-4', compactHeader ? 'mb-5 sm:mb-6' : 'mb-8')}>
+        <div className={cn('relative flex flex-wrap items-start gap-3 sm:gap-4', compactHeader ? 'mb-5 sm:mb-6' : 'mb-8')}>
           {dotGrid && <span className="dot-grid dot-grid-tr" aria-hidden="true" />}
           {Icon && <IconBadge icon={Icon} size={44} className="mt-0.5 shrink-0" />}
           <div className="flex min-w-0 flex-1 flex-col items-start">
@@ -84,7 +84,7 @@ export function PageWrapper({
               dir="rtl"
               lang="ur"
               data-testid="page-title-urdu"
-              className="font-urdu text-2xl font-bold leading-[1.9] text-right sm:shrink-0"
+              className="font-urdu text-2xl font-bold leading-[1.9] text-right max-sm:w-full sm:shrink-0"
               style={{ color: 'var(--color-text-primary)' }}
             >
               {titleUrdu}
