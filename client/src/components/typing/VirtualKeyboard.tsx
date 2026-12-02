@@ -57,7 +57,7 @@ export function VirtualKeyboard({ currentKey, errorKey, highlightKeys = [], vari
 
   return (
     <div
-      className={`w-full mx-auto mt-4 px-2 ${premium ? 'kbd-premium' : ''}`}
+      className={`hidden w-full mx-auto mt-4 px-2 sm:block ${premium ? 'kbd-premium' : ''}`}
       aria-label="Virtual keyboard"
       aria-hidden="true"
     >
