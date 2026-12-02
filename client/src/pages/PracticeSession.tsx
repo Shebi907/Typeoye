@@ -416,7 +416,7 @@ export default function PracticeSession() {
                   </div>
                 </div>
                 {/* Keyboard placeholder — same sizing as VirtualKeyboard 'premium' */}
-                <div className="w-full mx-auto mt-4 px-2" aria-hidden="true">
+                <div className="hidden w-full mx-auto mt-4 px-2 sm:block" aria-hidden="true">
                   {[13, 13, 11, 10].map((count, rowIdx) => (
                     <div key={rowIdx} className="flex justify-center gap-[0.3125rem] mb-[0.3125rem]" style={{ paddingLeft: `${rowIdx * 0.875}rem` }}>
                       {Array.from({ length: count }).map((_, i) => (
