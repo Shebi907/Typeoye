@@ -457,6 +457,83 @@ export default function UrduLearn() {
           <div className="card p-6 text-center text-sm text-secondary">No levels are currently available in this stage.</div>
         )}
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            The Urdu keyboard, learned properly from the first lesson
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              Most people who "can't type Urdu" actually have a simpler problem: nobody ever showed
+              them where the letters live. They open a document, hunt for each key, and give up within
+              a paragraph. The Urdu Learn course fixes the root cause. Across 16 lessons in four
+              stages, it teaches the phonetic Urdu keyboard in a fixed order — the most-used letters
+              first, then the reaches, the shifted characters and the joins — until your fingers know
+              the layout the way they know a route you walk every day.
+            </p>
+            <p>
+              <strong>Built on the phonetic layout.</strong> On the phonetic keyboard, Urdu letters sit
+              on keys that sound like them, which makes the layout far easier to learn than it first
+              looks. The course exploits that: early lessons anchor the home-row letters by sound, and
+              each new stage adds a small, related group of keys. Because the groups are small, you are
+              never memorising the whole keyboard at once — you are adding three or four letters to a
+              map that already makes sense.
+            </p>
+            <p>
+              <strong>Why the order is fixed.</strong> Lessons unlock in sequence, and that is a
+              feature, not a restriction. Urdu typing depends on foundations: if the basic letters are
+              not yet automatic, joined forms and shifted characters will be learned as guesses, and
+              guesses become permanent habits. Finish each lesson at high accuracy before moving on,
+              and the later stages — where real words and sentences arrive — will feel surprisingly
+              manageable.
+            </p>
+            <p>
+              <strong>What you will be able to do.</strong> By the final stage, you will type complete
+              Urdu sentences right-to-left in Nastaliq without searching for keys. From there, the Urdu
+              practice drills build speed, and the Urdu typing test measures it — the same combination
+              that prepares you for the typing tests used in government job recruitment across
+              Pakistan, where Urdu typing is a scored, required skill.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Learning habits that work for Urdu
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Say the sound of each letter as you press it in the early lessons — the phonetic layout rewards the connection.</li>
+            <li>Keep your eyes on the Nastaliq text; looking down at the keyboard breaks the habit you are building.</li>
+            <li>Repeat each lesson until the letters feel easy, not just passable — ease is what carries into speed.</li>
+            <li>Practise a little daily; fifteen regular minutes teach your hands more than a long weekly session.</li>
+            <li>After each stage, try a short Urdu practice drill to feel the lessons working on real text.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Urdu course questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>Do I need to know English typing first?</strong> No. The course assumes nothing
+              except a keyboard. Knowing the English layout helps you find keys at the very start, but
+              the lessons teach the Urdu positions from zero.
+            </p>
+            <p>
+              <strong>How long does the course take?</strong> At fifteen minutes a day, most learners
+              finish in three to five weeks. Your speed afterwards depends on practice, but the layout
+              itself — the part that frustrates beginners — will be settled for good.
+            </p>
+            <p>
+              <strong>Is the Urdu course free?</strong> Yes, completely. A free account saves your
+              progress so you can leave and return to the exact lesson you were on.
+            </p>
+          </div>
+        </section>
+
         <ProseSection title="About the Urdu Learn course" learnMoreLabel="Learn more about the Urdu Learn course" icon={GraduationCap}>
           <p>
             The Urdu Learn course is a structured path to Urdu touch typing — 16 lessons organized into four
