@@ -135,6 +135,83 @@ export default function UrduTypingTestSetup() {
           </aside>
         </div>
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Urdu typing, measured properly — and why it matters in Pakistan
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              Urdu typing is a tested skill in Pakistan. Government departments, courts, newspapers and
+              universities all rely on people who can type accurate Urdu at speed, and recruitment tests
+              for posts such as junior clerk and stenotypist routinely include an Urdu typing test with a
+              minimum speed requirement. This page measures exactly that: how many correct Urdu words
+              you can type per minute, and how accurately, on a standard phonetic keyboard.
+            </p>
+            <p>
+              <strong>The phonetic layout.</strong> Typeoye uses the Urdu phonetic keyboard, the layout
+              most widely taught and used in Pakistan. On a phonetic layout, Urdu letters sit on the
+              keys of their nearest English sounds — ب on B, پ on P, ت on T — so anyone who knows the
+              English keyboard can find letters by sound instead of memorising a completely new map.
+              If you have typed Urdu in InPage or with a phonetic keyboard before, this will feel
+              familiar within minutes.
+            </p>
+            <p>
+              <strong>Reading Nastaliq while you type.</strong> Urdu test passages are shown in the
+              Nastaliq script, reading right to left. New typists often lose more speed to reading than
+              to typing itself: the eye has to travel back along the line and hold the next word ready
+              while the hands finish the current one. This is a trainable skill, and it improves quickly
+              — most learners find their reading pace, and with it their WPM, jumps within the first
+              week of regular practice.
+            </p>
+            <p>
+              <strong>How scoring works.</strong> As with the English test, a word counts only when it
+              is typed completely and correctly, and your score is the number of fully correct words
+              divided by the minutes taken. Joined letters, hamza forms and punctuation all have to be
+              right. That strictness is deliberate: it matches how official tests are marked, so the
+              number you see here is a number you can rely on when a real test matters.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Preparing for a real Urdu typing test
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Learn the phonetic layout first with the Urdu Learn course — guessing key positions will cap your speed.</li>
+            <li>Practise ten minutes daily rather than cramming before the test day; Urdu letter joins need repetition.</li>
+            <li>Read one word ahead of your hands so your fingers never wait for your eyes.</li>
+            <li>Take the test at the same duration your exam uses, so your practice score predicts your exam score.</li>
+            <li>Watch accuracy before speed — official tests penalise errors, and a clean 25 WPM beats a messy 35.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Urdu test questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>What speed do government jobs require?</strong> Requirements vary by post and
+              department, but many clerk-level tests ask for around 25–30 correct Urdu words per minute,
+              and stenotypist posts demand considerably more. Always check the advertisement for the
+              post you are applying to.
+            </p>
+            <p>
+              <strong>I only know the English keyboard. Can I learn Urdu typing?</strong> Yes — the
+              phonetic layout is designed for exactly that. Most English typists can find the main Urdu
+              letters within a few sessions, because each key sounds like the letter it produces.
+            </p>
+            <p>
+              <strong>Is the Urdu test free?</strong> Yes, completely. You can test as often as you like,
+              and creating a free account saves your results so you can watch your speed grow.
+            </p>
+          </div>
+        </section>
+
         <ProseSection
           title="About the Urdu typing test"
           learnMoreLabel="Learn more about the Urdu typing test"
