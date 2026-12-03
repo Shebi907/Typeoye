@@ -388,6 +388,82 @@ export default function Games() {
           </div>
         )}
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Typing games: practice that does not feel like practice
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              The hardest part of learning to type faster is not talent or technique — it is doing the
+              repetitions. Drills work, but drills are easy to postpone. Games solve the motivation
+              problem by hiding the repetitions inside something you actually want to finish: a race
+              you want to win, a score you want to beat, a friend you want to stay ahead of. Every game
+              on this page is a typing exercise in disguise, and the disguise is the point.
+            </p>
+            <p>
+              <strong>What games train that drills do not.</strong> A drill lets you type at your own
+              pace; a race does not. When an opponent's progress bar is moving next to yours, you learn
+              to keep typing through small mistakes instead of stopping to correct them, to read further
+              ahead of your hands, and to hold your pace when your heart is beating faster. Those are
+              exactly the skills that collapse in a real exam or a timed job test — and games are the
+              safest place to build them, because here, losing costs nothing.
+            </p>
+            <p>
+              <strong>Speed with a leash.</strong> Games reward accuracy more than they appear to. In a
+              race, every mistyped word is time handed to your opponent: you cannot advance on a wrong
+              word, so the fastest strategy is clean typing at a pace you can sustain. Players who
+              thrash at the keyboard in the first ten seconds usually lose to players who type smoothly
+              — which is the same lesson every typing teacher gives, delivered by the scoreboard
+              instead.
+            </p>
+            <p>
+              <strong>How to use games well.</strong> Treat games as the enjoyable third of a balanced
+              routine. Learn the keys in the Learn course, sharpen weak spots in Practice, and then come
+              here to test those skills under pressure and have fun doing it. A few races at the end of
+              a study session also make an honest measure of progress: when your race speed starts
+              matching your calm practice speed, the skill has truly settled.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Getting better at typing races
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Start typing the moment the text appears — races are often won in the first five seconds.</li>
+            <li>Read two or three words ahead so your fingers never wait for your eyes.</li>
+            <li>If a word goes wrong, fix it immediately and briefly; skating past errors only delays them.</li>
+            <li>Keep a steady rhythm instead of bursting — smooth typists beat frantic ones over a full race.</li>
+            <li>Race people slightly faster than you; chasing a stronger opponent pulls your pace up.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Games questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>Are the games really free?</strong> Yes — you can race and play without paying
+              anything. A free account saves your results and lets you appear on the leaderboard.
+            </p>
+            <p>
+              <strong>Can I play against my friends?</strong> Yes. The Challenge mode lets you create a
+              private 1v1 race and share the link, so you compete against a friend on the exact same
+              text at the exact same time.
+            </p>
+            <p>
+              <strong>Will games alone make me a fast typist?</strong> They will make you faster under
+              pressure, but the biggest gains come from combining them with lessons for technique and
+              drills for weak keys. Think of games as the match, and practice as the training.
+            </p>
+          </div>
+        </section>
+
         <ProseSection title="About these games" learnMoreLabel="Learn more about typing games" icon={Gamepad2}>
           <p>
             Each game trains a different side of typing.
