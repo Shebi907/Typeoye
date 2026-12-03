@@ -564,6 +564,83 @@ export default function Learn() {
           <div className="card p-6 text-center text-sm text-secondary">No levels are currently available in this stage.</div>
         )}
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Learning touch typing, one lesson at a time
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              Touch typing — typing with all ten fingers, without looking at the keyboard — is the
+              single skill underneath every fast typing score. It is also a skill with a correct order
+              of learning: home row first, then the reaches above and below it, then capitals, numbers
+              and punctuation. The Learn course follows that order across 16 lessons in four stages,
+              so each new key is introduced only when the keys beneath it are already comfortable.
+            </p>
+            <p>
+              <strong>Why the lessons unlock in order.</strong> It can be tempting to skip ahead, but
+              touch typing is built like a wall: every layer rests on the one below. If your home-row
+              fingers still wander, lessons on the top row will teach you to hunt and peck with better
+              scenery. The course unlocks lessons in sequence so the foundation is real — and most
+              learners find the early lessons quick, because the order does the hard work of deciding
+              what to practise next.
+            </p>
+            <p>
+              <strong>Accuracy is the gate, not speed.</strong> Each lesson asks you to type its keys
+              cleanly, not quickly. That is deliberate. A finger that reaches the right key slowly can
+              be sped up in a week of practice; a finger that has learned the wrong reach has to be
+              retrained, which takes far longer. Type each exercise at whatever pace keeps your
+              accuracy high, and let the course's structure — not your impatience — set the tempo.
+            </p>
+            <p>
+              <strong>How long the course takes.</strong> At fifteen minutes a day, most beginners
+              finish the course in three to five weeks and come out typing whole sentences without
+              looking down. You will feel the change before you finish: somewhere around the second
+              stage, your eyes stay on the screen by themselves, and typing starts to feel like
+              speaking rather than searching. After the course, the Practice drills and weekly typing
+              tests turn that technique into speed.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Getting the most from every lesson
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Rest your fingers on A S D F and J K L ; between every exercise — home is a habit, not a place you visit.</li>
+            <li>Never look down mid-exercise; if you lose a key, find it by touch using the bumps on F and J.</li>
+            <li>Repeat a lesson until it feels boring — boring means the movement has become automatic.</li>
+            <li>Stop for the day when your accuracy collapses; tired fingers practise errors.</li>
+            <li>After each stage, take a typing test to see the lessons turning into real speed.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Course questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>I already type with two fingers. Is it worth relearning?</strong> Almost always,
+              yes. Two-finger typing typically plateaus around 30–40 WPM with your eyes tied to the
+              keyboard. The course feels slower for the first week, then overtakes your old speed —
+              and keeps climbing past the point where hunting and pecking stops improving.
+            </p>
+            <p>
+              <strong>Is the course free?</strong> Yes, the full Learn course is free. Creating a free
+              account saves your progress so you can stop and resume exactly where you left off.
+            </p>
+            <p>
+              <strong>What should I do after finishing?</strong> Move to the Practice page for daily
+              drills, and take a weekly typing test to track your WPM. Most graduates keep improving
+              for months as the technique beds in.
+            </p>
+          </div>
+        </section>
+
         <ProseSection title="About the Learn course" learnMoreLabel="Learn more about the Learn course" icon={GraduationCap}>
           <p>
             The Learn course is Typeoye's structured path to touch typing — 16 lessons organized into four
