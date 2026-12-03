@@ -1,7 +1,6 @@
-import { ArrowRight, Dumbbell, Languages, Target } from 'lucide-react';
+import { ArrowRight, Languages, Target } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { PageWrapper } from '../components/layout/PageWrapper';
-import { ProseSection } from '../components/content/ProseSection';
 import { URDU_PRACTICE_CATEGORIES } from '../data/urduPracticeTypes';
 import { useSeo } from '../hooks/useSeo';
 
@@ -154,25 +153,6 @@ export default function UrduPractice() {
           </div>
         </section>
 
-        <ProseSection title="About Urdu practice" learnMoreLabel="Learn more about Urdu practice" icon={Dumbbell}>
-          <p>
-            Urdu practice focuses on a single skill at a time, in Urdu-only content. Characters drills the
-            individual letters; Combinations works the everyday letter pairs and the two-part aspirated
-            letters that make Urdu joins tricky; Words builds speed on common vocabulary; Sentences uses real
-            sentences for natural rhythm; Paragraphs pushes stamina with longer prose; and Custom Text lets
-            you paste anything you want to type faster.
-          </p>
-          <p>
-            Every session uses the on-screen Urdu phonetic keyboard: type on your normal English keyboard and
-            the matching Urdu letter appears, so you never need a Pakistani keyboard layout. Each session draws
-            fresh content for the duration and difficulty you choose, and remembers what it has shown so
-            repeats are kept to a minimum.
-          </p>
-          <p>
-            Pick a duration of one, two or four minutes and a difficulty, then start typing. Results are shown
-            at the end of every session — sign in to keep practising and track your improvement over time.
-          </p>
-        </ProseSection>
       </div>
     </PageWrapper>
   );

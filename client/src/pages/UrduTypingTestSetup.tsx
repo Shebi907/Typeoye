@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Keyboard, Lightbulb, Timer } from 'lucide-react';
+import { Keyboard, Lightbulb } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
-import { ProseSection } from '../components/content/ProseSection';
 import { ensureUrduContentLoaded } from '../utils/urduContentSync';
 import { useSeo } from '../hooks/useSeo';
 import {
@@ -212,32 +211,6 @@ export default function UrduTypingTestSetup() {
           </div>
         </section>
 
-        <ProseSection
-          title="About the Urdu typing test"
-          learnMoreLabel="Learn more about the Urdu typing test"
-          icon={Timer}
-        >
-          <p>
-            This Urdu typing test measures two things: your speed, expressed in words per minute (WPM),
-            and your accuracy, expressed as a percentage. Both are calculated from what you actually
-            type using the on-screen Urdu phonetic keyboard mapping.
-          </p>
-          <p>
-            <strong>How WPM is calculated.</strong> A word counts as correct only if you type it exactly —
-            every character in the right order. At the end, the number of fully correct words is divided
-            by the elapsed time in minutes. Accuracy is the share of attempted words you got right.
-          </p>
-          <p>
-            <strong>Duration and difficulty.</strong> You can run the test for 1, 2, or 5 minutes. A short
-            test is a quick snapshot; a longer test gives a more representative reading of your sustained
-            pace. Difficulty — Easy, Medium, or Hard — changes the complexity of the Urdu text you type.
-          </p>
-          <p>
-            <strong>Typing in Urdu.</strong> Type Urdu through the Latin keyboard using the phonetic
-            mapping shown on screen. Start slowly and focus on accuracy — speed follows naturally as your
-            fingers learn the key positions.
-          </p>
-        </ProseSection>
       </div>
     </PageWrapper>
   );

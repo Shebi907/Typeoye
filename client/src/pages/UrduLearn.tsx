@@ -5,7 +5,6 @@ import {
   Keyboard, Blocks, Waves, Rocket, ArrowRight, Lightbulb, RefreshCw, AlertCircle,
 } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
-import { ProseSection } from '../components/content/ProseSection';
 import { useSeo } from '../hooks/useSeo';
 import { Modal } from '../components/ui/Modal';
 import { Skeleton } from '../components/ui/Skeleton';
@@ -534,25 +533,6 @@ export default function UrduLearn() {
           </div>
         </section>
 
-        <ProseSection title="About the Urdu Learn course" learnMoreLabel="Learn more about the Urdu Learn course" icon={GraduationCap}>
-          <p>
-            The Urdu Learn course is a structured path to Urdu touch typing — 16 lessons organized into four
-            stages that build on each other. Like the English course, levels unlock in order: finish a lesson
-            and the next one opens, so your skills accumulate in a deliberate sequence.
-          </p>
-          <p>
-            <strong>The four stages.</strong> Foundation (Levels 1–5) covers the home row, top row, bottom row,
-            shift-layer letters and the number/punctuation keys. Building Blocks (Levels 6–10) moves into letter
-            combinations and everyday vocabulary. Flow &amp; Rhythm (Levels 11–14) introduces sentences,
-            punctuation and paragraphs. Advanced (Levels 15–16) finishes with numbers, symbols and longer
-            real-world text.
-          </p>
-          <p>
-            Typing uses the same phonetic Urdu keyboard layout as the Urdu Typing Test and Urdu Practice, so
-            what you learn here carries over directly. Your Urdu progress is tracked separately from the English
-            course and saves when you're signed in; as a guest, Level 1 is free to try.
-          </p>
-        </ProseSection>
 
         {!isAuthenticated && (
           <Modal isOpen={lockedPrompt !== null} onClose={() => setLockedPrompt(null)} title={lockedPrompt ? `Level ${lockedPrompt.order} is locked` : 'Level locked'} size="sm">
