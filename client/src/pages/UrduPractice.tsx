@@ -79,6 +79,81 @@ export default function UrduPractice() {
           </div>
         </section>
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            How Urdu practice turns slow typing into second nature
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              Nobody learns Urdu typing by taking tests alone. A test shows you a number; practice is
+              where the number is earned. The drills on this page break Urdu typing into its smallest
+              parts — single characters, common combinations, words, sentences and full paragraphs — so
+              you can strengthen exactly the layer that is slowing you down, instead of retyping whole
+              passages and repeating the same mistakes inside them.
+            </p>
+            <p>
+              <strong>Start with the letters that slow you down.</strong> Every Urdu learner has a few
+              problem keys: the several forms of ھ and ہ, the difference between ی and ے, or letters that
+              sit on shifted keys. Character drills put those letters in front of you again and again
+              until your fingers stop hesitating. Ten focused minutes on your three worst letters will
+              do more for your test score than an hour of general typing.
+            </p>
+            <p>
+              <strong>Then build joins and rhythm.</strong> Urdu letters change shape as they join, and
+              smooth typing means your hands learn the joins as single movements rather than separate
+              letters. Combination and word drills train exactly that. When words start to flow without
+              conscious spelling, move to sentences and paragraphs, where the challenge becomes reading
+              ahead in Nastaliq while your hands keep pace — the skill that separates a careful typist
+              from a fast one.
+            </p>
+            <p>
+              <strong>A routine that works.</strong> Practise a little every day: five minutes of
+              character or combination drills on your weak keys, then five minutes of sentences at a
+              pace where your accuracy stays high. Once a week, take the Urdu typing test to measure
+              the result. Most learners who follow this pattern see clear gains within two to three
+              weeks, because each session builds on fingers that still remember the last one.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Making each session count
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Keep your eyes on the Urdu text, not the keyboard — the phonetic layout rewards trust in sound.</li>
+            <li>Slow down the moment errors multiply; speed built on mistakes has to be unlearned later.</li>
+            <li>Repeat yesterday's hardest drill first, while the lesson from it is still fresh.</li>
+            <li>Finish with one drill you are good at, so every session ends with your hands moving well.</li>
+            <li>Sign in so your practice history is saved and your weak keys are tracked for you.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Urdu practice questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>I am a complete beginner. Where do I start?</strong> If you do not know where the
+              Urdu letters are yet, begin with the Urdu Learn course, which teaches the layout in order.
+              Come back to these drills once you can find the main letters without searching.
+            </p>
+            <p>
+              <strong>How long until I can type Urdu comfortably?</strong> With ten minutes of daily
+              practice, most learners read and type simple Urdu text comfortably within a few weeks.
+              Exam-level speed takes longer, but it comes from the same daily habit.
+            </p>
+            <p>
+              <strong>Is Urdu practice free?</strong> Yes — every drill is free, with or without an
+              account. An account simply saves your results and progress.
+            </p>
+          </div>
+        </section>
+
         <ProseSection title="About Urdu practice" learnMoreLabel="Learn more about Urdu practice" icon={Dumbbell}>
           <p>
             Urdu practice focuses on a single skill at a time, in Urdu-only content. Characters drills the
