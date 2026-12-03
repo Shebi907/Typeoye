@@ -546,6 +546,82 @@ function ChallengeHome() {
           <Trophy size={13} /> Every race records WPM, accuracy, and correct words for both players.
         </p>
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+        <section
+          className="mt-10 sm:mt-12 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6 text-left"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            How 1v1 typing challenges work — and why they make you faster
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              A typing challenge is the simplest competition on the internet: two people, the same
+              passage, the same start signal — and the first to type it correctly wins. On Typeoye you
+              can create a challenge and share its link with a friend, or join one that was shared with
+              you. Both players race on identical text under identical rules, and the result records
+              each player's words per minute, accuracy and correct words, so the win is never in doubt.
+            </p>
+            <p>
+              <strong>Why racing works.</strong> Solo practice lets you relax the moment a passage gets
+              hard. A live opponent removes that option: their progress bar keeps moving whether yours
+              does or not. That gentle pressure trains the exact abilities that timed tests demand —
+              starting instantly, reading ahead of your hands, recovering from an error without losing
+              rhythm, and holding your pace to the final word. Typists are often surprised to find
+              their race speed is higher than their practice speed; competition focuses attention in a
+              way a quiet drill cannot.
+            </p>
+            <p>
+              <strong>Fair by design.</strong> Both players type the same text, start on the same
+              signal, and are scored by the same rule — a word only counts when it is typed completely
+              and correctly. There is no advantage to a faster keyboard, a shorter passage, or a lucky
+              quote. If you lost, the honest reason is on the results screen, in numbers: their WPM,
+              their accuracy, yours. That honesty is what makes a rematch so tempting.
+            </p>
+            <p>
+              <strong>Using challenges to improve.</strong> Race regularly against someone near your
+              level, and slightly above it when you can. Afterwards, look past who won: if your
+              accuracy fell below 95%, the next practice session should be drills, not races; if your
+              accuracy held but your speed trailed, race more — your hands are ready and only your
+              nerve is behind. Many learners alternate challenge days with practice days and find both
+              improve faster than either alone.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Race-day habits of winning typists
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Warm up with one easy race or a minute of practice before a challenge that matters.</li>
+            <li>Watch the text, not the progress bars — glancing at your opponent costs the time it saves.</li>
+            <li>Correct a wrong word immediately; errors compound when the next words pile up behind them.</li>
+            <li>Type the last ten words as carefully as the first — races are lost at the finish more than anywhere.</li>
+            <li>Ask for the rematch. The second race is where the lessons of the first one turn into speed.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Challenge questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>Do I need an account to challenge a friend?</strong> You can open a shared
+              challenge link and race right away. A free account saves your results and race history so
+              you can track your wins and your speed over time.
+            </p>
+            <p>
+              <strong>Is the text the same for both players?</strong> Yes — identical passage,
+              identical start, identical scoring. The only variable is the typing.
+            </p>
+            <p>
+              <strong>What happens if my opponent leaves mid-race?</strong> The race ends and is not
+              recorded as a win for either side. Simply create a new challenge and share a fresh link.
+            </p>
+          </div>
+        </section>
+
         <ChallengeStructuredData />
       </div>
     </PageWrapper>
