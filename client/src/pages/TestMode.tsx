@@ -537,6 +537,84 @@ const certEarned =
             </aside>
           </div>
 
+          {/* ── Visible guide content (AdSense content-depth preview) ─── */}
+          <section
+            className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+            style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+          >
+            <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+              Guide
+            </p>
+            <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+              How to get a typing score you can actually trust
+            </h2>
+            <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+              <p>
+                A typing test is a measurement, not a performance. The number it gives you — your words
+                per minute, together with your accuracy — is only useful if it reflects how you really
+                type when nobody is watching. That is why the most valuable thing you can do on this
+                page is also the simplest: sit down, choose a duration, and type the passage honestly
+                at your natural pace, mistakes included. The result is your baseline, the starting
+                point every improvement is measured against.
+              </p>
+              <p>
+                <strong>Choosing a duration.</strong> A one-minute test is a sprint: quick, fun, and a
+                little flattering, because anyone can hold focus for sixty seconds. Longer tests — five
+                or ten minutes — measure your sustained pace, including the moments where your hands
+                tire and your attention drifts. If you are preparing for a job or an exam, practise at
+                the duration that job or exam uses, because a score earned over one minute does not
+                guarantee the same speed over fifteen.
+              </p>
+              <p>
+                <strong>Choosing a difficulty.</strong> Easy text uses common words and light
+                punctuation, and it suits beginners and warm-ups. Medium is everyday writing — the
+                closest match to emails, essays and office documents. Hard introduces denser vocabulary
+                and heavier punctuation, and it will expose habits that easy text lets you hide. If you
+                are unsure, start on Medium: it is the fairest picture of general typing ability.
+              </p>
+              <p>
+                <strong>Reading your result.</strong> Look at accuracy first. A score of 60 WPM at 88%
+                accuracy is weaker, in most real work, than 50 WPM at 98% — because errors have to be
+                found and fixed, and that time never shows in the headline number. Then look at speed,
+                and compare it only with your own previous results on the same duration and difficulty.
+                Scores from different websites are not comparable: each site counts words, errors and
+                corrections by its own rules.
+              </p>
+            </div>
+
+            <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+              Before you press start
+            </h3>
+            <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+              <li>Warm up for thirty seconds on familiar text so the first lines are not your slowest.</li>
+              <li>Sit upright with the keyboard at elbow height and your eyes on the passage, not your hands.</li>
+              <li>Type the passage as it is written — capitals, commas and full stops all count.</li>
+              <li>If a word goes wrong, move on; stopping to dwell on one error breaks your rhythm for the next ten.</li>
+              <li>Retake the test after a break rather than five times in a row — fresh attempts give honest numbers.</li>
+            </ul>
+
+            <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+              Test questions, answered
+            </h3>
+            <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+              <p>
+                <strong>What is a good typing speed?</strong> For most office and study tasks, 40–50 WPM
+                with high accuracy is genuinely useful. Data-entry and transcription roles often ask for
+                50–80 WPM. Treat these as landmarks, not verdicts — your own steady progress matters more
+                than any single threshold.
+              </p>
+              <p>
+                <strong>How often should I test myself?</strong> Once a week is plenty while you are
+                practising regularly. Testing every day measures noise; testing weekly measures change.
+              </p>
+              <p>
+                <strong>Can I get a certificate?</strong> Yes — Typeoye offers a certificate test that
+                verifies your speed and accuracy under exam conditions, and issues a certificate you can
+                share with employers.
+              </p>
+            </div>
+          </section>
+
           <ProseSection title="About the typing test" learnMoreLabel="Learn more about the typing test" icon={Timer}>
             <p>
               Typeoye's typing test measures two things: your speed, expressed in words per minute (WPM),
