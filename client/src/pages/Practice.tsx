@@ -144,6 +144,94 @@ export default function Practice() {
           </section>
         )}
 
+        {/* ── Visible guide content (AdSense content-depth preview) ─────── */}
+        <section
+          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
+          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
+        >
+          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
+            Guide
+          </p>
+          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Why typing practice works — and how to do it properly
+          </h2>
+          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              A typing test tells you where you stand; practice is what actually moves the number. Every
+              drill on this page is built around one idea — deliberate repetition. When you type the same
+              keys, pairs and words again and again with your full attention on them, your fingers learn
+              the keyboard map until finding a key no longer requires thought or a glance down. That is
+              when speed rises on its own: not because you are trying to type faster, but because the
+              pauses between keystrokes disappear.
+            </p>
+            <p>
+              <strong>Accuracy before speed.</strong> The most common mistake beginners make is rushing.
+              Fast, sloppy typing trains sloppy habits, and every error costs more time to fix than it
+              saved. Work at a pace where you can type a full drill with very few mistakes, even if that
+              feels slow at first. Once a drill feels easy at high accuracy, your pace will climb
+              naturally — and it will stay climbed, because it is built on correct movements rather than
+              lucky ones.
+            </p>
+            <p>
+              <strong>Short, regular sessions beat long, rare ones.</strong> Ten to fifteen focused
+              minutes a day will improve your typing more than a single exhausting hour once a week.
+              Typing is a motor skill, like playing an instrument: your hands consolidate what they
+              practised between sessions, so daily contact with the keyboard matters more than session
+              length. Pick one drill, repeat it two or three times, note the keys that caused your
+              errors, and stop while you are still typing well.
+            </p>
+            <p>
+              <strong>How a good practice session runs.</strong> Start with the drill that targets your
+              weakest area — Character for individual problem keys, Combination for awkward letter pairs,
+              Words and Sentences for rhythm, Paragraphs for stamina. Set a duration you can complete
+              with full focus, type it through, then read your results honestly: your words per minute
+              matter, but your accuracy and your repeated error keys tell you what to practise next.
+              Signing in saves every session, so your history builds into a clear picture of your
+              progress over days and weeks.
+            </p>
+            <p>
+              <strong>Practice, test, or lessons — which do you need?</strong> If you have never learned
+              where the keys are, begin with the Learn course, which teaches finger placement step by
+              step. If you already type but want to get faster and cleaner, you are in the right place:
+              practice is the training ground. And when you want an official measure of where you stand,
+              take a timed typing test. Most people improve fastest by mixing all three — lessons for
+              technique, practice for training, and a weekly test to prove the training is working.
+            </p>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Five habits that make practice count
+          </h3>
+          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
+            <li>Keep your fingers on the home row — A S D F and J K L ; — and return them there after every key.</li>
+            <li>Look at the screen, not the keyboard; the bumps on F and J exist so your hands can find home by touch.</li>
+            <li>Sit with your back supported, feet flat, and wrists floating rather than resting on the desk edge.</li>
+            <li>Repeat the same drill until it feels smooth before moving on — repetition is where the learning happens.</li>
+            <li>Track accuracy alongside speed, and celebrate small gains: two extra correct words per minute is real progress.</li>
+          </ul>
+
+          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
+            Practice questions, answered
+          </h3>
+          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
+            <p>
+              <strong>How long should I practise each day?</strong> Ten to fifteen minutes of focused
+              practice a day is enough for steady progress. Two shorter sessions are better than one long
+              one, and consistency over weeks matters far more than any single session.
+            </p>
+            <p>
+              <strong>Which drill should a beginner start with?</strong> Start with Character and Words
+              at the beginner difficulty. They build clean key habits without overwhelming you, and you
+              can move to Sentences and Paragraphs as your accuracy settles.
+            </p>
+            <p>
+              <strong>Is typing practice free here?</strong> Yes — every drill on this page is free, with
+              or without an account. Creating a free account simply saves your results so you can track
+              your speed and accuracy over time.
+            </p>
+          </div>
+        </section>
+
         <ProseSection title="About free practice" learnMoreLabel="Learn more about practice drills" icon={Dumbbell}>
           <p>
             Practice lets you pick exactly what you want to work on and repeat it as often as you like.
