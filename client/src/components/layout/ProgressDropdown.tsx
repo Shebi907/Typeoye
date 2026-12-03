@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { preloadRoute } from '../../utils/preloadRoute';
 import { TrendingUp, Languages, ChevronDown } from 'lucide-react';
 
 function supportsHover(): boolean {
@@ -80,6 +81,8 @@ export function ProgressDropdown() {
           >
             <Link
               to="/progress"
+              onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+              onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 transition-colors hover:bg-slate-50"
             >
@@ -87,6 +90,8 @@ export function ProgressDropdown() {
             </Link>
             <Link
               to="/progress/urdu"
+              onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+              onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 transition-colors hover:bg-slate-50"
             >

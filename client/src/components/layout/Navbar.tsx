@@ -11,6 +11,7 @@ import { authService } from '../../services/auth.service';
 import { Avatar } from '../ui/Avatar';
 import { Spinner } from '../ui/Spinner';
 import { RESOURCE_PAGE_LINKS } from '../../data/resources';
+import { preloadRoute } from '../../utils/preloadRoute';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -104,7 +105,7 @@ export function Navbar() {
           <span className="navbar-gradient-circle w-28 h-28 right-[38%] -top-16" style={{ opacity: 0.5 }} />
         </div>
 
-        <Link to={guest ? '/' : isAuthenticated ? '/progress' : '/'} className="navbar-logo-hover relative flex items-center flex-shrink-0">
+        <Link to={guest ? '/' : isAuthenticated ? '/progress' : '/'} onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)} onFocus={(event) => preloadRoute(event.currentTarget.pathname)} className="navbar-logo-hover relative flex items-center flex-shrink-0">
           <Logo size={25} gap={5} />
         </Link>
 
@@ -119,6 +120,8 @@ export function Navbar() {
               <NavLink
                 key={to}
                 to={to}
+                onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                 end={to === '/'}
                 className={({ isActive }) => {
                   const active = forceActive || (isActive && !isCertMode);
@@ -156,6 +159,8 @@ export function Navbar() {
               <NavLink
                 key={to}
                 to={to}
+                onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                 end={to === '/'}
                 className={({ isActive }) => {
                   const active = forceActive || (isActive && !isCertMode);
@@ -292,6 +297,8 @@ export function Navbar() {
                     <React.Fragment key={to}>
                       <Link
                         to="/practice"
+                        onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                        onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                         className={`navbar-mobile-link${englishActive ? ' navbar-mobile-link-active' : ''}`}
                         onClick={() => setMobileOpen(false)}
                       >
@@ -300,6 +307,8 @@ export function Navbar() {
                       </Link>
                       <Link
                         to="/urdu-practice"
+                        onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                        onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                         className={`navbar-mobile-link${location.pathname.startsWith('/urdu-practice') ? ' navbar-mobile-link-active' : ''}`}
                         onClick={() => setMobileOpen(false)}
                       >
@@ -315,6 +324,8 @@ export function Navbar() {
                     <React.Fragment key={to}>
                       <Link
                         to="/lessons"
+                        onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                        onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                         className={`navbar-mobile-link${englishActive ? ' navbar-mobile-link-active' : ''}`}
                         onClick={() => setMobileOpen(false)}
                       >
@@ -323,6 +334,8 @@ export function Navbar() {
                       </Link>
                       <Link
                         to="/urdu-lessons"
+                        onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                        onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                         className={`navbar-mobile-link${location.pathname.startsWith('/urdu-lessons') ? ' navbar-mobile-link-active' : ''}`}
                         onClick={() => setMobileOpen(false)}
                       >
@@ -336,6 +349,8 @@ export function Navbar() {
                   <Link
                     key={to}
                     to={to}
+                    onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                    onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                     className={`navbar-mobile-link${active ? ' navbar-mobile-link-active' : ''}`}
                   >
                     {label}

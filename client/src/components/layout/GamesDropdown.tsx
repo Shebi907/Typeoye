@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { preloadRoute } from '../../utils/preloadRoute';
 import { Gamepad2, Swords, ChevronDown, Lock } from 'lucide-react';
 
 function supportsHover(): boolean {
@@ -79,6 +80,8 @@ export function GamesDropdown() {
           >
             <Link
               to="/games"
+              onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+              onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 transition-colors hover:bg-slate-50"
             >
@@ -86,6 +89,8 @@ export function GamesDropdown() {
             </Link>
             <Link
               to="/challenge"
+              onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+              onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
               onClick={() => setOpen(false)}
               className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors${challengeActive ? ' bg-blue-50 font-bold text-blue-700' : ' text-slate-700 hover:bg-slate-50'}`}
             >

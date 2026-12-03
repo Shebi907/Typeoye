@@ -19,7 +19,7 @@ interface PageWrapperProps {
   manageTitle?: boolean;
   /** Decorative corner dot-grid for prominent header sections (not typing screens). */
   dotGrid?: boolean;
-  /** Left-align the header description to the title instead of centering the capped block. */
+  /** @deprecated Page descriptions now align with their heading by default. */
   descriptionAlignLeft?: boolean;
   /** Use tighter title spacing on compact resource index pages. */
   compactHeader?: boolean;
@@ -36,7 +36,6 @@ export function PageWrapper({
   icon: Icon,
   manageTitle = true,
   dotGrid = false,
-  descriptionAlignLeft = false,
   compactHeader = false,
 }: PageWrapperProps) {
   useEffect(() => {
@@ -69,11 +68,7 @@ export function PageWrapper({
             {description && (
               <p
                 className="readable-text mt-1 text-sm"
-                style={
-                  descriptionAlignLeft
-                    ? { color: 'var(--color-text-secondary)', marginInline: 0 }
-                    : { color: 'var(--color-text-secondary)' }
-                }
+                style={{ color: 'var(--color-text-secondary)', marginInline: 0 }}
               >
                 {description}
               </p>

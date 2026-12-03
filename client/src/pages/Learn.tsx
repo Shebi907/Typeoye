@@ -128,8 +128,9 @@ export default function Learn() {
   });
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isSessionChecked = useAuthStore((state) => state.isSessionChecked);
-  const [lessons, setLessons] = useState<CourseLesson[]>(lessonService.getLessonsCached() ?? []);
-  const [loading, setLoading] = useState(true);
+  const cachedLessons = lessonService.getLessonsCached();
+  const [lessons, setLessons] = useState<CourseLesson[]>(cachedLessons ?? []);
+  const [loading, setLoading] = useState(cachedLessons === null);
   const [loadError, setLoadError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [lockedPrompt, setLockedPrompt] = useState<CourseLesson | null>(null);
@@ -157,16 +158,19 @@ export default function Learn() {
   useEffect(() => {
     if (!isSessionChecked) return;
     let current = true;
-    setLoading(true);
+    const hasCurrentLessons = lessonsRef.current.length > 0;
+    if (!hasCurrentLessons) setLoading(true);
     setLoadError('');
     lessonService.getLessons()
       .then((result) => { if (current) setLessons(result); })
       .catch((err) => {
         if (!current) return;
-        setLessons([]);
-        setLoadError(err?.isAxiosError
-          ? getApiErrorMessage(err, 'Unable to load Learn levels.')
-          : (err instanceof Error ? err.message : 'Unable to load Learn levels.'));
+        if (!hasCurrentLessons) {
+          setLessons([]);
+          setLoadError(err?.isAxiosError
+            ? getApiErrorMessage(err, 'Unable to load Learn levels.')
+            : (err instanceof Error ? err.message : 'Unable to load Learn levels.'));
+        }
       })
       .finally(() => { if (current) setLoading(false); });
     return () => { current = false; };

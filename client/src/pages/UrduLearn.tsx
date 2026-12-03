@@ -87,8 +87,9 @@ export default function UrduLearn() {
   });
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isSessionChecked = useAuthStore((state) => state.isSessionChecked);
-  const [lessons, setLessons] = useState<CourseLesson[]>(urduLessonService.getLessonsCached() ?? []);
-  const [loading, setLoading] = useState(true);
+  const cachedLessons = urduLessonService.getLessonsCached();
+  const [lessons, setLessons] = useState<CourseLesson[]>(cachedLessons ?? []);
+  const [loading, setLoading] = useState(cachedLessons === null);
   const [loadError, setLoadError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [lockedPrompt, setLockedPrompt] = useState<CourseLesson | null>(null);
@@ -114,16 +115,19 @@ export default function UrduLearn() {
   useEffect(() => {
     if (!isSessionChecked) return;
     let current = true;
-    setLoading(true);
+    const hasCurrentLessons = lessonsRef.current.length > 0;
+    if (!hasCurrentLessons) setLoading(true);
     setLoadError('');
     urduLessonService.getLessons()
       .then((result) => { if (current) setLessons(result); })
       .catch((err) => {
         if (!current) return;
-        setLessons([]);
-        setLoadError(err?.isAxiosError
-          ? getApiErrorMessage(err, 'Unable to load Urdu Learn levels.')
-          : (err instanceof Error ? err.message : 'Unable to load Urdu Learn levels.'));
+        if (!hasCurrentLessons) {
+          setLessons([]);
+          setLoadError(err?.isAxiosError
+            ? getApiErrorMessage(err, 'Unable to load Urdu Learn levels.')
+            : (err instanceof Error ? err.message : 'Unable to load Urdu Learn levels.'));
+        }
       })
       .finally(() => { if (current) setLoading(false); });
     return () => { current = false; };

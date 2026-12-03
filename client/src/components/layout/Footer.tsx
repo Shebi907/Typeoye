@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, ShieldCheck } from 'lucide-react';
 import { Logo } from './Logo';
+import { preloadRoute } from '../../utils/preloadRoute';
 
 interface FooterLinkItem {
   to?: string;
@@ -61,7 +62,7 @@ function FooterLink({ item }: { item: FooterLinkItem }) {
   if (item.to?.startsWith('mailto:')) {
     return <a href={item.to} className={baseClass}>{item.label}</a>;
   }
-  return <Link to={item.to!} className={baseClass} aria-current={isActive ? 'page' : undefined}>{item.label}</Link>;
+  return <Link to={item.to!} onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)} onFocus={(event) => preloadRoute(event.currentTarget.pathname)} className={baseClass} aria-current={isActive ? 'page' : undefined}>{item.label}</Link>;
 }
 
 function FooterNav({ title, items }: { title: string; items: FooterLinkItem[] }) {

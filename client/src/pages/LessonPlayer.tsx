@@ -232,7 +232,6 @@ export default function LessonPlayer() {
   }, [activeExerciseIndex, exercises.length, navigate]);
 
   const displayElapsed = isPaused ? pausedElapsedRef.current : engine.elapsed;
-  const displayRemaining = Math.max(0, 999999 - displayElapsed);
 
   // The completion result is rendered as a full-viewport overlay so the card is
   // always fully visible WITHOUT moving the page: we never scroll the document,
@@ -605,10 +604,11 @@ export default function LessonPlayer() {
             <LiveStatsCard
               wpm={engine.liveWpm}
               accuracy={engine.liveAccuracy}
-              remaining={displayRemaining}
+              remaining={0}
               elapsed={displayElapsed}
               phase={isPaused ? 'idle' : engine.phase}
               duration={999999}
+              mode="elapsed"
             />
 
             {/* Quick Tips card */}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { preloadRoute } from "../../utils/preloadRoute";
 import { ChevronDown, Lock } from "lucide-react";
 
 interface Option { label: string; href: string; locked?: boolean; statusMessage?: string; }
@@ -114,6 +115,8 @@ export function NavDropdown({ label, options }: NavDropdownProps) {
                 <Link
                   key={opt.href}
                   to={opt.href}
+                  onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+                  onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
                   onClick={() => setOpen(false)}
                   role="menuitem"
                   className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${active ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-50"}`}
