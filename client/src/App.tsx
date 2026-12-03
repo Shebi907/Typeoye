@@ -94,6 +94,56 @@ export default function App() {
     void ensureUrduContentLoaded();
   }, []);
 
+  // Warm the route chunks for the main tool pages in the background once the
+  // browser is idle, so navigating to them feels instant instead of pausing
+  // on the loading spinner while their code downloads. These are the same
+  // modules the lazy routes load, so the imports land in the module cache.
+  // Skipped entirely on data-saving or 2G connections.
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || (conn?.effectiveType && /(^|-)2g$/.test(conn.effectiveType))) return;
+
+    const warmups: Array<() => Promise<unknown>> = [
+      () => import('./pages/TestMode'),
+      () => import('./pages/Practice'),
+      () => import('./pages/Learn'),
+      () => import('./pages/UrduTypingTestSetup'),
+      () => import('./pages/UrduPractice'),
+      () => import('./pages/UrduLearn'),
+      () => import('./pages/Games'),
+      () => import('./pages/Challenge'),
+      () => import('./pages/Leaderboard'),
+      () => import('./pages/Blog'),
+    ];
+
+    const ric = (window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    }).requestIdleCallback;
+
+    let index = 0;
+    let cancelled = false;
+    const schedule = (fn: () => void, delay: number) => {
+      if (ric) ric(fn, { timeout: 4000 });
+      else window.setTimeout(fn, delay);
+    };
+    const step = () => {
+      if (cancelled) return;
+      warmups.slice(index, index + 3).forEach((load) => {
+        void load().catch(() => undefined);
+      });
+      index += 3;
+      if (index < warmups.length) schedule(step, 1200);
+    };
+    const start = () => schedule(step, 800);
+
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', start);
+    };
+  }, []);
+
   return (
     <Routes>
       {/* Auth Routes */}
