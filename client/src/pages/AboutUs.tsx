@@ -136,6 +136,39 @@ export default function AboutUs() {
         </div>
       </section>
 
+      {/* Founder */}
+      <section className="mx-auto mt-14 max-w-5xl" data-testid="about-founder">
+        <div className="card overflow-hidden p-6 sm:p-9">
+          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[auto_1fr] sm:gap-8">
+            <div
+              className="flex h-20 w-20 items-center justify-center rounded-2xl text-2xl font-extrabold text-white sm:h-24 sm:w-24 sm:text-3xl"
+              style={{ background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)' }}
+              aria-hidden="true"
+            >
+              SA
+            </div>
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#4361EE] dark:text-[#A5B4FF]">
+                Meet the Founder
+              </p>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: 'var(--color-text-primary)' }}>
+                Shahzaib Akbar
+              </h2>
+              <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--color-text-secondary)' }}>
+                Founder of Typeoye
+              </p>
+              <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
+                Shahzaib Akbar created and continues to develop Typeoye around a simple idea: everyone should
+                have an accessible way to build better typing skills. Typeoye was made to help people improve
+                their speed, accuracy, and confidence through free online tools and learning resources. Its
+                typing tests, practice exercises, guided lessons, and other typing tools are designed to make
+                it easier to learn, practise, and keep making progress at your own pace.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why we built this */}
       <section
         className="mx-auto mt-14 max-w-5xl rounded-[1.5rem] bg-[#F5F6FC] px-5 py-12 sm:px-10 sm:py-14 dark:border dark:border-[#333340] dark:bg-[#1C1E2E]"

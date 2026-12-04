@@ -26,7 +26,7 @@ export const PILLAR_GUIDE_POSTS: BlogPost[] = [
     metaDescription: 'A practical guide to freelancing in Pakistan: choose a service, build a portfolio, create Fiverr and Upwork profiles, find clients, and set realistic expectations.',
     metaKeywords: ['freelancing in Pakistan', 'online earning Pakistan', 'Fiverr for beginners', 'Upwork profile', 'data entry jobs', 'online typing jobs', 'freelance skills 2026'],
     intro: 'Freelancing can connect a Pakistani student, job seeker, or professional with local and international clients, but a profile alone does not create steady work. Start with a useful service, show what you can do, and communicate clearly with potential clients. This guide walks through Fiverr, Upwork, remote work, beginner skills, and realistic ways to find a first client—without promising an order, income, or timeline.',
-    readTime: 14, publishedAt: '2026-11-01', popular: false,
+    readTime: 14, publishedAt: '2026-10-24', popular: false,
     image: '/assets/blog/how-to-start-freelancing-in-pakistan-and-get-your-first-client.png',
     imageAlt: 'Pakistani beginner planning freelance skills, client work, and safe online payments.',
     moreTools: [
@@ -83,7 +83,7 @@ export const PILLAR_GUIDE_POSTS: BlogPost[] = [
     metaDescription: 'Compare current freelance payment routes in Pakistan, learn Payoneer registration steps, build practical digital skills, and avoid job and payment scams.',
     metaKeywords: ['freelancer payment options Pakistan', 'PayPal alternatives Pakistan', 'Payoneer account Pakistan', 'freelance skills 2026', 'online earning scams Pakistan'],
     intro: 'A freelance payment method must work for your country, account type, platform, and client—not just appear in an online tutorial. This guide explains how to compare available routes in Pakistan, prepare for Payoneer verification, develop practical freelance skills, and spot fake clients and job offers. Provider terms can change, so confirm eligibility, fees, and requirements on official pages before accepting work.',
-    readTime: 12, publishedAt: '2026-11-01', popular: false,
+    readTime: 12, publishedAt: '2026-10-23', popular: false,
     image: '/assets/blog/freelance-payments-skills-scam-prevention-pakistan.svg',
     imageAlt: 'Freelancer in Pakistan comparing verified payment options and checking a suspicious job request.',
     moreTools: [
@@ -144,7 +144,7 @@ export const PILLAR_GUIDE_POSTS: BlogPost[] = [
   ],
   "intro": "Preparing for the Central Superior Services (CSS) competitive examination in Pakistan can feel overwhelming for beginners. With an extensive 1,200-mark written syllabus, strict eligibility rules, and intense national competition, thousands of university students and fresh graduates ask the same question every year: where and how should I start? This comprehensive guide breaks down the entire CSS journey into practical, manageable steps—grounded in official Federal Public Service Commission (FPSC) rules, verifiable exam structures, realistic study timetables, and proven preparation strategies.",
   "readTime": 18,
-  "publishedAt": "2026-11-07",
+  "publishedAt": "2026-11-06",
   "popular": true,
   "image": "/assets/blog/css-preparation-for-beginners.svg",
   "imageAlt": "CSS Preparation for Beginners in Pakistan showing FPSC syllabus, books, study timetable, and examination guide",

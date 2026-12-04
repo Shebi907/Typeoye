@@ -7,6 +7,7 @@ import { cn } from '../utils/cn';
 import { useSeo } from '../hooks/useSeo';
 
 type BodyLine =
+  | { kind: 'heading'; text: string }
   | { kind: 'step'; number: number; text: string }
   | { kind: 'bullet'; text: string }
   | { kind: 'paragraph'; text: string };
@@ -24,6 +25,11 @@ function buildBody(lines: string[]): (BodyLine | BodyLine[])[] {
     }
   };
   for (const raw of lines) {
+    if (raw.startsWith('## ')) {
+      flush();
+      groups.push({ kind: 'heading', text: raw.slice(3) });
+      continue;
+    }
     const step = raw.match(/^(\d+)\.\s+(.*)$/);
     if (step) {
       if (pendingKind !== 'step') flush();
@@ -57,7 +63,9 @@ function isBulletGroup(group: BodyLine | BodyLine[]): group is BulletLine[] {
 
 /** Converts the data's `**bold**` markers to styled <strong> for rich text. */
 function toHtml(text: string): string {
-  return text.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--color-text-primary)">$1</strong>');
+  return text
+    .replace(/\[([^\]]+)\]\((\/[A-Za-z0-9/_-]+)\)/g, '<a href="$2" style="color:var(--color-accent-text);text-decoration:underline;text-underline-offset:2px">$1</a>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--color-text-primary)">$1</strong>');
 }
 
 /** Related picks: prefer same-category siblings, then fill from other categories. */
@@ -147,6 +155,9 @@ export default function SupportArticle() {
 
         <div className="readable-text mt-8 flex flex-col gap-4 text-[0.9375rem] leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
           {bodyGroups.map((group, gi) => {
+            if (!Array.isArray(group) && group.kind === 'heading') {
+              return <h2 key={gi} className="pt-2 text-lg font-bold" style={{ color: 'var(--color-text-primary)' }}>{group.text}</h2>;
+            }
             if (isStepGroup(group)) {
               return (
                 <ol key={gi} className="flex flex-col gap-1.5">

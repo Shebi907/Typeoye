@@ -44,7 +44,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'A realistic Fiverr for beginners guide to choosing a service, optimizing a profile and Gig, making samples, and avoiding common mistakes.',
     metaKeywords: ['how to get first order on Fiverr', 'Fiverr for beginners', 'Fiverr Gig description', 'Fiverr profile optimization'],
     intro: 'Getting a first Fiverr order can take time: a new Gig competes with established sellers, and a polished profile cannot guarantee a buyer. Your best starting point is a narrowly defined service, clear original samples, and an offer that explains exactly what the buyer receives. Use this step-by-step guide to make a credible Fiverr presence and learn from results without breaking platform rules.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-get-first-order-on-fiverr.webp', imageAlt: 'Fiverr beginner improving a service profile, Gig gallery, and clear package description.',
+    readTime: 8, publishedAt: '2026-10-31', popular: false, image: '/assets/blog/how-to-get-first-order-on-fiverr.webp', imageAlt: 'Fiverr beginner improving a service profile, Gig gallery, and clear package description.',
     moreTools: [...baseTools, { label: 'Freelancing and typing skills', to: '/blog/typing-speed-and-career' }], cta: typingCta,
     faqs: [
       faq('How long does it take to get a first Fiverr order?', 'There is no standard timeline. It depends on the service, competition, search visibility, portfolio quality, pricing, responsiveness, and buyer demand.'),
@@ -70,7 +70,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Learn how to optimize an Upwork profile, build relevant portfolio samples, and write focused proposals without exaggerating your experience.',
     metaKeywords: ['Upwork profile', 'create winning Upwork profile', 'Upwork profile optimization', 'Upwork for beginners Pakistan'],
     intro: 'A strong Upwork profile helps clients understand what you do and see evidence that you can do it. It cannot promise invitations or a contract—especially in a competitive marketplace. This guide helps beginners in Pakistan choose a focused service, build an honest profile and portfolio, and write tailored proposals while following Upwork’s current identity and communication rules.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-create-winning-upwork-profile.webp', imageAlt: 'Freelancer building a focused Upwork profile and portfolio for clients.',
+    readTime: 8, publishedAt: '2026-10-30', popular: false, image: '/assets/blog/how-to-create-winning-upwork-profile.webp', imageAlt: 'Freelancer building a focused Upwork profile and portfolio for clients.',
     moreTools: [...baseTools, { label: 'Typing and remote-work skills', to: '/blog/typing-jobs-pakistan-worldwide' }], cta: typingCta,
     faqs: [
       faq('What should I write in an Upwork profile title?', 'Use a concise title that names a focused service and the client outcome you can support. Avoid stuffing unrelated skills or claiming expertise you do not have.'),
@@ -96,7 +96,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Find legitimate data entry jobs online with practical skill preparation, careful job checks, and warning signs for fake remote work offers.',
     metaKeywords: ['data entry jobs online', 'legitimate data entry jobs', 'data entry jobs Pakistan', 'online jobs for beginners'],
     intro: 'Data entry can involve transferring, checking, or organising information, but many “easy online job” adverts are misleading or fraudulent. Legitimate roles still require care, accuracy, confidentiality, and clear instructions. This guide explains what to practise, how to evaluate a listing, and what to do before sharing documents or accepting work from a remote employer.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-find-legitimate-data-entry-jobs-online.webp', imageAlt: 'Job seeker reviewing a spreadsheet task and checking an online job listing for legitimacy.',
+    readTime: 8, publishedAt: '2026-10-29', popular: false, image: '/assets/blog/how-to-find-legitimate-data-entry-jobs-online.webp', imageAlt: 'Job seeker reviewing a spreadsheet task and checking an online job listing for legitimacy.',
     moreTools: [...baseTools, { label: 'Typing jobs and remote work', to: '/blog/typing-jobs-pakistan-worldwide' }, { label: 'Typing speed for careers', to: '/blog/typing-speed-and-career' }], cta: typingCta,
     faqs: [
       faq('Do legitimate data entry jobs require a fee?', 'Be highly cautious if a supposed employer asks you to pay a registration, training, security, or equipment fee to get work. Verify the employer independently and do not pay to unlock a promised job.'),
@@ -122,7 +122,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Practical online earning ideas for students in Pakistan, with flexible options, realistic planning, skill-building steps, and scam checks.',
     metaKeywords: ['online earning for students', 'online earning ideas for students Pakistan', 'part-time online work students', 'freelancing students Pakistan'],
     intro: 'Students may want to earn part-time without sacrificing classes, exams, or rest. Online options such as tutoring, design, writing, and simple digital services can be flexible, but work is not guaranteed and takes time to learn. This guide compares practical starting points for students in Pakistan and shows how to protect study hours, personal data, and academic integrity.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/online-earning-ideas-for-students-in-pakistan.png', imageAlt: 'Pakistani student balancing study time with flexible online freelance tasks.',
+    readTime: 8, publishedAt: '2026-10-28', popular: false, image: '/assets/blog/online-earning-ideas-for-students-in-pakistan.png', imageAlt: 'Pakistani student balancing study time with flexible online freelance tasks.',
     moreTools: [...baseTools, { label: 'Typing practice for students', to: '/blog/students-improve-english-typing-without-course' }, { label: 'Practice with your own text', to: '/blog/practice-typing-with-your-own-text' }], cta: typingCta,
     faqs: [
       faq('What is the best online earning option for students in Pakistan?', 'There is no best option for everyone. Match a small service to your skills, available time, equipment, language, and current study schedule; test it with a low-risk sample.'),
@@ -148,7 +148,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Review payment options Pakistani freelancers may encounter, including platform bank withdrawals and Payoneer, with important eligibility and Wise restrictions.',
     metaKeywords: ['PayPal alternatives Pakistan', 'freelancer payment options Pakistan', 'receive international payments Pakistan', 'Payoneer Pakistan'],
     intro: 'Getting paid from abroad depends on where the client hired you, your location, and the current rules of each platform and provider. PayPal’s country-specific features are not the same everywhere, and payment options can change. This guide explains practical routes Pakistani freelancers may be able to use, highlights restrictions, and shows how to check eligibility before promising a client a payment method.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/paypal-alternatives-in-pakistan-available-payment-options.png', imageAlt: 'Freelancer comparing a platform payout, a Pakistani bank account, and payment provider options.',
+    readTime: 8, publishedAt: '2026-10-27', popular: false, image: '/assets/blog/paypal-alternatives-in-pakistan-available-payment-options.png', imageAlt: 'Freelancer comparing a platform payout, a Pakistani bank account, and payment provider options.',
     moreTools: [...baseTools, { label: 'Start freelancing in Pakistan', to: '/blog/start-freelancing-in-pakistan-beginners-guide' }], cta: typingCta,
     faqs: [
       faq('Can I open a PayPal account as a Pakistan resident?', 'PayPal services depend on the country and account type. Pakistan is not presented as a standard local consumer market on PayPal’s worldwide offerings page; check PayPal’s current official country-specific options before acting.'),
@@ -174,7 +174,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Learn the general steps to register and verify a Payoneer account in Pakistan. Requirements depend on your account type and current Payoneer checks.',
     metaKeywords: ['create Payoneer account Pakistan', 'Payoneer Pakistan registration', 'Payoneer verification Pakistan', 'freelancer payments'],
     intro: 'Payoneer may be an option for some Pakistani freelancers and businesses, but approval, features, and documents depend on your account type and current checks. This guide covers the general registration flow and preparation steps. Use Payoneer’s own Pakistan guide and your account’s Verification Center for the latest requirements; never submit altered documents or open an account under someone else’s details.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/how-to-create-payoneer-account-in-pakistan.png', imageAlt: 'Pakistani freelancer following a legitimate account registration and identity verification flow.',
+    readTime: 8, publishedAt: '2026-10-26', popular: false, image: '/assets/blog/how-to-create-payoneer-account-in-pakistan.png', imageAlt: 'Pakistani freelancer following a legitimate account registration and identity verification flow.',
     moreTools: [...baseTools, { label: 'Payment options for Pakistani freelancers', to: '/blog/paypal-alternatives-in-pakistan-payment-options' }], cta: typingCta,
     faqs: [
       faq('Can Pakistani residents register for Payoneer?', 'Payoneer provides a Pakistan-specific registration guide. Eligibility, supported features, and approval remain subject to its current terms and verification.'),
@@ -200,7 +200,7 @@ export const EARNING_FREELANCING_POSTS: BlogPost[] = [
     metaDescription: 'Explore practical freelance skill areas to learn in 2026, from writing and design to data and web skills, with a portfolio-first plan for beginners.',
     metaKeywords: ['best freelancing skills to learn in 2026', 'freelance skills', 'freelancing in Pakistan', 'skills for freelancers'],
     intro: 'The best freelance skill is not a guaranteed high-income trend; it is a useful capability you can practise, demonstrate, and deliver to a real standard. In 2026, beginners in Pakistan can explore practical areas such as writing, design, spreadsheets, web work, and digital operations. This guide helps you compare options and create a learning plan based on your interests, equipment, and available time.',
-    readTime: 8, publishedAt: '2026-11-01', popular: false, image: '/assets/blog/best-freelancing-skills-to-learn-in-2026.png', imageAlt: 'Beginner comparing practical freelance skill paths and building a project portfolio.',
+    readTime: 8, publishedAt: '2026-10-25', popular: false, image: '/assets/blog/best-freelancing-skills-to-learn-in-2026.png', imageAlt: 'Beginner comparing practical freelance skill paths and building a project portfolio.',
     moreTools: [...baseTools, { label: 'Typing skills for work', to: '/blog/typing-speed-and-career' }, { label: 'Remote work in Pakistan', to: '/blog/typing-jobs-pakistan-worldwide' }], cta: typingCta,
     faqs: [
       faq('Which freelance skill is best in 2026?', 'There is no universally best skill. Consider your interests, learning time, available tools, language strengths, and whether you can create work samples that match real client tasks.'),
