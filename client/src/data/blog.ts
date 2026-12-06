@@ -3216,6 +3216,93 @@ export const POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'inpage-vs-online-urdu-typing',
+    title: 'InPage vs Online Urdu Typing: Which One Should You Learn?',
+    category: 'Guides',
+    description: 'InPage still runs Pakistan’s printing presses while online Urdu typing runs almost everything else. Compare what each is for, how their text differs, and which one your goal actually needs.',
+    metaTitle: 'InPage vs Online Urdu Typing: Which Should You Learn? | Typeoye',
+    metaDescription: 'InPage vs online Urdu typing compared: print publishing vs Unicode typing for jobs, exams and the web — text standards, keyboards, cost, and which one to learn for your goal.',
+    intro: 'Walk into a composing shop in Urdu Bazaar and you will still find InPage open on the computer. Open a browser anywhere else and Urdu is being typed online, in Unicode, on phonetic keyboards. Both produce Urdu — but they were built for different jobs, and learning the wrong one for your goal can waste weeks. This guide explains what each tool really is, where each is still used in Pakistan, and how to choose between them.',
+    readTime: 9,
+    publishedAt: '2026-12-06',
+    popular: false,
+    image: '/assets/blog/inpage-vs-online-urdu-typing.webp',
+    imageAlt: 'A traditional Urdu composing desk with a printed newspaper page beside a modern laptop and phone used for online Urdu typing',
+    moreTools: [
+      { label: 'Urdu Typing Test', to: '/urdu-typing-test/setup' },
+      { label: 'Urdu Practice', to: '/urdu-practice' },
+      { label: 'Urdu Learn', to: '/urdu-lessons' },
+      { label: 'Urdu Phonetic Keyboard Layout Guide', to: '/blog/urdu-phonetic-keyboard-layout' },
+      { label: 'Urdu Phonetic vs Standard Keyboard', to: '/blog/urdu-phonetic-vs-standard-keyboard' },
+      { label: 'How to Type Urdu in MS Word', to: '/blog/how-to-type-urdu-in-ms-word' },
+    ],
+    pullQuote: 'InPage was built to put Urdu on paper. Online Urdu typing was built to put Urdu everywhere else.',
+    cta: {
+      heading: 'Try online Urdu typing now',
+      blurb: 'Take a free Urdu typing test or start the guided lessons — in your browser, with nothing to install.',
+      label: 'Start Urdu Practice',
+      to: '/urdu-practice',
+    },
+    content: [
+      {
+        heading: 'Why this comparison confuses so many learners',
+        body: 'Both skills get called “Urdu typing”, which is where the confusion starts. InPage is not really a typing method at all — it is desktop publishing software: a program for laying out pages that you happen to type into. Online Urdu typing is the opposite: it is an input skill, typing standard Urdu text into any app or website through a keyboard in your browser or system. One was built to produce printed pages, the other to produce text that works everywhere modern Urdu is read and written. Almost every “which should I learn?” question answers itself once you ask a simpler one: where does my Urdu need to end up — on paper, or everywhere else?',
+      },
+      {
+        heading: 'What InPage is, and how it took over Urdu publishing',
+        body: 'InPage was first developed in 1994 by Concept Software Pvt. Ltd., an Indian software company, at a moment when Urdu publishers desperately needed beautiful Nastaliq type on ordinary computers. It delivered exactly that: high-quality Nastaliq composition with the joined, flowing lines Urdu readers expect, at a price small composing shops could afford. Within a few years it became the default tool of Pakistan’s print industry — daily newspapers, magazines, book publishers, and the composing and printing shops of Urdu Bazaar in Lahore and Karachi. A whole trade grew around it: the “InPage composer” or operator, hired by name in job ads to this day, whose speed is measured in finished pages rather than words per minute.',
+      },
+      {
+        heading: 'What online Urdu typing is',
+        body: 'Online Urdu typing means producing Urdu text with a standard keyboard — usually a phonetic layout, where English keys map to Urdu sounds, or the standard Urdu layout — directly in your browser or in everyday apps. Nothing is installed. The text it produces is Unicode, the universal text standard, so the same sentence pastes cleanly into Word, WhatsApp, email, a website, or an exam portal and stays searchable and readable on every device. Around the typing itself sits a learning system InPage never had: timed tests that measure your speed and accuracy in words per minute, step-by-step lessons that teach the keyboard, and drills for your weak keys. It also works on a phone, which is where a growing share of Pakistan’s Urdu is now written.',
+      },
+      {
+        heading: 'The biggest difference: the text itself is not the same',
+        body: 'This is the difference most people discover the hard way. Classic InPage files store text in the software’s own legacy encoding, tied to its fonts. Inside InPage, on the printed page, it looks perfect — but copy that text into Word, a website, or a phone and it often arrives as meaningless symbols, because the rest of the world does not read that encoding. Moving InPage text into modern tools needs a converter, and results vary. Unicode Urdu typed online has the opposite property: it is boring, standard text. It can be searched, copied, archived, indexed by Google, and read aloud by a screen reader, identically, everywhere. For publishing on paper this hardly matters. For almost every other purpose in 2026, it matters more than anything else in this comparison.',
+      },
+      {
+        heading: 'Typography: the one place InPage still honestly wins',
+        body: 'Fairness requires saying it plainly: for printed Nastaliq, InPage remains the benchmark. Its handling of ligatures, line breaks, and justified newspaper columns produces the polished pages Pakistani readers grew up with, and professional publishers still trust it for books and dailies. Online, Nastaliq quality depends on the font a device happens to have — Noto Nastaliq Urdu and similar Unicode fonts look good and keep improving, but long, dense print documents are still rarely composed in a browser. If your final product is a printed book or newspaper page, InPage (or a composer who uses it) is still the professional route. If your Urdu lives on screens, this advantage never gets a chance to matter.',
+      },
+      {
+        heading: 'Keyboards and the learning curve',
+        body: 'The two skills also feel different under your fingers. InPage uses its own keyboard arrangement, which generations of composers learned by chart and repetition. Online Urdu typing usually uses the phonetic layout — press the English key whose sound matches the Urdu letter — which a QWERTY user can start using within an hour, or the standard layout used in many offices and tests. If you already type Urdu in one system, the good news is that your knowledge of the script transfers completely; only the key positions change, and relearning a layout is a matter of days to a few weeks of short daily practice, not starting from zero. What does not transfer is habit: expect your speed to dip at first, then pass your old level, because phonetic typing rewards the English keyboard skills you already have.',
+      },
+      {
+        heading: 'Where each one is actually used in Pakistan today',
+        body: 'Follow the job ads and the split becomes obvious. InPage is asked for, by name, in newspapers, book publishers, and composing and printing shops — the print trade. Online Unicode typing is what everything else runs on: government offices and their typing tests, banks and courts, schools and universities, news websites and TV channel digital desks, freelancers writing Urdu content for clients, and every Urdu message typed on a phone. Government and institutional typing tests generally measure Unicode typing — speed and accuracy on a standard or phonetic keyboard — not InPage files, though the official notice for a specific test is always the final word. So the “old versus new” framing is wrong: it is not that one replaced the other, it is that print kept InPage while the entire rest of Urdu writing moved to Unicode.',
+      },
+      {
+        heading: 'Cost, devices and getting started',
+        body: 'InPage is commercial Windows software, installed machine by machine; many shops still run older versions they bought years ago, and learning it properly means having the software in front of you. Online Urdu typing costs nothing to start: it runs in the browser on the computer or phone you already own, at home, without installation or a licence, and the tests, lessons and practice tools on a site like Typeoye are free. This difference quietly decides the question for most learners — you can be practising real Urdu typing within a minute of deciding to, while InPage practice usually waits until you have access to a shop or office machine that has it installed.',
+      },
+      {
+        heading: 'Which one should you learn? Decide by your goal',
+        body: 'If your goal is a job in a newspaper, publishing house, or composing shop, learn InPage first — it is the tool those employers name, and your speed on finished pages is what they pay for; add Unicode typing second, because those same workplaces increasingly need both. If your goal is a government job, a typing test, office work, teaching, freelancing, or writing Urdu online, learn online Unicode typing — it is what the tests measure and what the work itself uses, and InPage would not help you pass any of them. If you are an author who wants a printed book, you need neither skill deeply: write in Unicode, and let your publisher’s composer handle InPage. And if you are a student, learn Unicode typing — it is the version of Urdu your whole digital life will use.',
+      },
+      {
+        heading: 'Can you learn both?',
+        body: 'Yes — and in the print trade, more people do every year, as publishers put their archives and editions online and discover their old InPage text cannot follow them. Learn them in the order your goal demands, not both at once: switching layouts mid-learning slows both down. Treat the second one as what it really is — a new keyboard map for a script you already know — and give it the same short daily practice that worked for the first. Composers who add Unicode typing usually find doors opening outside print as well: content writing, data entry, and office work all become available to the same pair of hands.',
+      },
+      {
+        heading: 'Start with the typing your next step actually needs',
+        body: 'The honest summary is that InPage and online Urdu typing are not rivals; they are tools from two eras of Urdu that now live side by side, one for paper and one for everything else. Choose by destination, not by habit. If your next step is a test, a job application, or simply writing Urdu comfortably every day, that step is Unicode — and you can measure exactly where you stand right now with a free Urdu typing test, then build speed with guided Urdu lessons and daily practice, all in your browser.',
+      },
+      {
+        heading: 'Frequently asked questions',
+        body: 'Quick answers about InPage, online Urdu typing, and which one to learn.',
+        guide: 'post-faqs',
+      },
+    ],
+    faqs: [
+      { question: 'Is InPage still used in Pakistan?', answer: 'Yes. InPage remains the standard tool of Pakistan’s print industry — newspapers, book publishers, and composing and printing shops still use it daily, and operators are still hired by name for it. Its dominance is in print; Urdu writing for screens, offices, exams, and the web has moved to Unicode typing.' },
+      { question: 'Is InPage text the same as the Urdu I type online?', answer: 'No. Classic InPage files store text in a legacy, font-dependent encoding, so InPage text often cannot be copied into Word, websites, or phones without a converter — pasted directly, it may appear as meaningless symbols. Urdu typed online is Unicode, the universal standard, which copies, searches, and displays correctly everywhere.' },
+      { question: 'Do government typing tests in Pakistan use InPage?', answer: 'No, generally not. Government and institutional typing tests generally measure Unicode Urdu typing — your speed in words per minute and your accuracy on a standard or phonetic keyboard — so InPage skill does not count toward them. Rules can vary by department, so check the official notice for the exact format, and prepare with online Urdu typing tests and practice in that format.' },
+      { question: 'I already know InPage. How long will online Urdu typing take to learn?', answer: 'Much less than starting from scratch, because your knowledge of the Urdu script transfers completely — only the keyboard positions change. Most InPage users become comfortable with the phonetic layout within days and fluent within a few weeks of short daily practice, though their speed typically dips before it passes the old level.' },
+      { question: 'Is InPage free to use?', answer: 'No. InPage is commercial desktop software for Windows, sold by its makers and installed on a specific computer; many print shops still run older licensed versions. Online Urdu typing, by contrast, runs free in your browser — Typeoye’s Urdu test, lessons, and practice tools need no installation and no payment.' },
+    ],
+  },
   ...AI_TOOL_POSTS,
   ...EARNING_FREELANCING_POSTS,
   ...PILLAR_GUIDE_POSTS,
