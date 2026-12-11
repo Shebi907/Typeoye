@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 
 interface TypingCaptureInputProps {
   /** The active word's typed text from the engine (wordStates[currentWordIndex].typed). */
@@ -33,32 +33,38 @@ export const TypingCaptureInput = forwardRef<HTMLInputElement, TypingCaptureInpu
     // we replay so a single change event carrying several characters (fast
     // typing, swipe keyboards) is applied in order even before React commits.
     const shadow = useRef(typed);
-    useEffect(() => { shadow.current = typed; }, [typed]);
-
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      const value = event.target.value;
+    const [draft, setDraft] = useState(typed);
+    const composing = useRef(false);
+    const processValue = (value: string) => {
       let current = shadow.current;
       if (value === current) return;
       if (value.startsWith(current)) {
-        for (const ch of value.slice(current.length)) {
+        for (const ch of Array.from(value.slice(current.length))) {
           onKey(ch);
           current = ch === ' ' ? '' : current + ch;
         }
       } else if (current.startsWith(value)) {
-        const count = current.length - value.length;
+        const count = Array.from(current).length - Array.from(value).length;
         for (let i = 0; i < count; i++) onKey('Backspace');
         current = value;
       } else {
-        // The value diverged mid-word (shouldn't happen with autocorrect off):
-        // clear the word and retype what the input now holds.
-        for (let i = 0; i < current.length; i++) onKey('Backspace');
+        for (let i = 0; i < Array.from(current).length; i++) onKey('Backspace');
         current = '';
-        for (const ch of value) {
+        for (const ch of Array.from(value)) {
           onKey(ch);
           current = ch === ' ' ? '' : current + ch;
         }
       }
       shadow.current = current;
+    };
+    useEffect(() => {
+      shadow.current = typed;
+      if (!composing.current) setDraft(typed);
+    }, [typed]);
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      setDraft(event.target.value);
+      if (!composing.current) processValue(event.target.value);
     };
 
     return (
@@ -70,8 +76,13 @@ export const TypingCaptureInput = forwardRef<HTMLInputElement, TypingCaptureInpu
         className="absolute bottom-0 left-0 h-px w-px opacity-[0.01] pointer-events-none"
         style={{ fontSize: 16 }}
         dir={dir}
-        value={typed}
+        value={draft}
         onChange={handleChange}
+        onCompositionStart={() => { composing.current = true; }}
+        onCompositionEnd={(event) => {
+          composing.current = false;
+          processValue(event.currentTarget.value);
+        }}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="none"
