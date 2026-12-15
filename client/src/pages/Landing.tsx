@@ -1,70 +1,87 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Keyboard, BookOpen, Pencil, Gamepad2, Zap, Target, Trophy, Award,
-  ArrowRight, ChevronRight,
+  ArrowRight, Award, BookOpen, Check, ChevronDown, HelpCircle, Gamepad2,
+  Keyboard, LineChart, Medal, MousePointer2, Pencil, Rocket,
+  ShieldCheck, Sparkles, Target, Timer, Trophy, Zap,
 } from 'lucide-react';
-import { Button } from '../components/ui/Button';
 import { useSeo } from '../hooks/useSeo';
 import { useJsonLd } from '../hooks/useJsonLd';
+import { Logo } from '../components/layout/Logo';
+import typeoyeLogoReference from '../assets/typeoye_logo.jpg';
 
 const SITE_URL = 'https://www.typeoye.com';
 
-const features = [
+const quickLinks = [
+  { icon: Keyboard, title: 'Typing Test', detail: 'Check your speed', to: '/test', color: '#2563eb', bg: '#e9f1ff' },
+  { icon: Pencil, title: 'Practice', detail: 'Build better habits', to: '/practice', color: '#7c3aed', bg: '#f2eaff' },
+  { icon: BookOpen, title: 'Learn', detail: 'Follow guided lessons', to: '/lessons', color: '#e88712', bg: '#fff3dc' },
+  { icon: Gamepad2, title: 'Game', detail: 'Make practice fun', to: '/games', color: '#0e9d75', bg: '#e4f7ef' },
+  { icon: LineChart, title: 'Progress', detail: 'See how far you’ve come', to: '/progress', color: '#df5474', bg: '#ffedf1' },
+];
+
+const wins = [
+  'English and Urdu typing tools in one place',
+  'Instant feedback on speed and accuracy',
+  'Guided lessons, practice drills, and games',
+  'Optional account to save your results and progress',
+  'Free to start, with no registration required',
+];
+
+const faqItems = [
   {
-    icon: Keyboard,
-    title: 'Typing Test',
-    description: 'Take a free typing test and see your WPM and accuracy instantly.',
-    cta: 'Start Test',
-    to: '/test',
+    q: 'Can I use Typeoye without creating an account?',
+    a: 'Yes. You can start typing tests, practice, lessons, and games as a guest. Sign in to save results and follow your progress over time.',
   },
   {
-    icon: Pencil,
-    title: 'Practice',
-    description: 'Improve your typing speed with custom text and focused drills.',
-    cta: 'Start Practice',
-    to: '/practice',
+    q: 'Does Typeoye support Urdu typing?',
+    a: 'Yes. Typeoye has Urdu typing tests, practice, and guided lessons. On desktop, the Urdu tools support Typeoye’s phonetic keyboard mapping; mobile users can type with a native Urdu keyboard.',
   },
   {
-    icon: BookOpen,
-    title: 'Learn',
-    description: 'Learn touch typing step by step with structured lessons.',
-    cta: 'Start Learning',
-    to: '/lessons',
-  },
-  {
-    icon: Gamepad2,
-    title: 'Games',
-    description: 'Make typing practice fun with engaging typing games.',
-    cta: 'Play Games',
-    to: '/games',
+    q: 'How is typing speed measured?',
+    a: 'Typeoye counts each word you finish completely and correctly as one word. Your WPM is the number of correct words per minute; a word containing a mistake does not add to your WPM.',
   },
 ];
 
-const benefits = [
-  {
-    icon: Zap,
-    title: 'Build Speed',
-    description: 'Quick tests and targeted drills help you type faster, one session at a time.',
-  },
-  {
-    icon: Target,
-    title: 'Improve Accuracy',
-    description: 'Instant feedback highlights your weak keys so you can correct them early.',
-  },
-  {
-    icon: Trophy,
-    title: 'Track Progress',
-    description: 'Watch your WPM and accuracy improve with clear, simple results.',
-  },
-];
+function HeroIllustration() {
+  return (
+    <div className="home-hero-art" aria-label="Illustration of a typing workspace" role="img">
+      <div className="home-art-orbit home-art-orbit-one" />
+      <div className="home-art-orbit home-art-orbit-two" />
+      <div className="home-plant" aria-hidden="true"><span /><i /><b /></div>
+      <div className="home-stopwatch" aria-hidden="true"><Timer size={31} /><span>01:00</span></div>
+      <div className="home-laptop">
+        <div className="home-laptop-screen">
+          <div className="home-screen-brand"><Logo size={21} gap={2} wordmarkSize={14} brandColors markSrc={typeoyeLogoReference} /><span className="home-screen-menu">•••</span></div>
+          <div className="home-screen-copy"><small>YOUR DAILY PRACTICE</small><strong>Type better.<br /><em>Go further.</em></strong><div className="home-screen-progress"><span /></div><small className="home-screen-caption">The quick brown fox jumps over...</small></div>
+          <div className="home-screen-stats"><span><b>72</b><small>WPM</small></span><span><b>96%</b><small>ACCURACY</small></span><span><b>01:00</b><small>TIME</small></span></div>
+          <div className="home-screen-keyboard"><Keyboard size={14} /> Typing test</div>
+        </div>
+        <div className="home-laptop-base"><span /></div>
+      </div>
+      <div className="home-rocket" aria-hidden="true"><Rocket size={31} strokeWidth={1.8} /></div>
+      <span className="home-art-spark home-art-spark-a" aria-hidden="true">✦</span>
+      <span className="home-art-spark home-art-spark-b" aria-hidden="true">✧</span>
+    </div>
+  );
+}
 
-/**
- * Marketing landing — guest Home page. Rendered inside the shared AppLayout
- * shell (navbar + footer), so it must stay a plain content block: no own
- * page wrapper, header, or footer (the shared layout provides those).
- */
+function KeyboardIllustration({ urdu = false }: { urdu?: boolean }) {
+  const keys = urdu
+    ? ['ق', 'و', 'ع', 'ر', 'ت', 'ے', 'ء', 'ی', 'ہ', 'پ', 'ا', 'س', 'د', 'ف', 'گ', 'ح', 'ج', 'ک', 'ل', 'م', 'ن', 'ب', 'ش', 'ز']
+    : ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', 'Z', 'X', 'C', 'V', 'B', 'N', 'M'];
+  return (
+    <div className={`home-keyboard-art${urdu ? ' home-keyboard-art-urdu' : ''}`} aria-hidden="true">
+      <div className="home-keyboard-top"><span /><span /><span /></div>
+      <div className="home-key-grid">{keys.map((key, index) => <span key={`${key}-${index}`}>{key}</span>)}</div>
+      <div className="home-spacebar" />
+    </div>
+  );
+}
+
 export default function Landing() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   useSeo({
     title: 'Free Typing Test – Check Your Typing Speed & Accuracy | Typeoye',
     description: 'Take a free typing test online with Typeoye. Check your typing speed, WPM and accuracy, then practice to improve your typing skills.',
@@ -75,253 +92,88 @@ export default function Landing() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: 'Typeoye',
-        alternateName: 'Typeoye',
-        description:
-          'Free online typing test, structured typing lessons, practice drills, and typing games to help you measure your WPM, improve your typing speed, and learn touch typing.',
+        '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'Typeoye', alternateName: 'Typeoye',
+        description: 'Free online typing test, structured typing lessons, practice drills, and typing games to help you measure your WPM, improve your typing speed, and learn touch typing.',
         inLanguage: 'en',
       },
       {
-        '@type': 'WebApplication',
-        '@id': `${SITE_URL}/#webapp`,
-        url: `${SITE_URL}/`,
-        name: 'Typeoye',
-        description:
-          'A free typing test website that measures your WPM and accuracy and helps you improve your typing speed with touch typing lessons, practice, and games.',
-        applicationCategory: 'EducationalApplication',
-        operatingSystem: 'Any',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        inLanguage: 'en',
+        '@type': 'WebApplication', '@id': `${SITE_URL}/#webapp`, url: `${SITE_URL}/`, name: 'Typeoye',
+        description: 'A free typing test website that measures your WPM and accuracy and helps you improve your typing speed with touch typing lessons, practice, and games.',
+        applicationCategory: 'EducationalApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: 'en',
       },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        url: `${SITE_URL}/`,
-        name: 'Typeoye',
-        logo: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/favicon.png`,
-        },
-      },
+      { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, url: `${SITE_URL}/`, name: 'Typeoye', logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.png` } },
     ],
   });
-  const [demoText] = useState('the quick brown fox jumps over');
-  const [demoTyped] = useState('the quick brown ');
 
   return (
-    <>
-      {/* Hero */}
-      <section className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-16 sm:pb-20 text-center overflow-hidden">
-        <span className="dot-grid dot-grid-tl" aria-hidden="true" />
-        <span className="dot-grid dot-grid-br" aria-hidden="true" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-28 h-96 w-96 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(67, 97, 238, 0.18) 0%, transparent 70%)', filter: 'blur(48px)' }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-32 -right-24 h-80 w-80 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(124, 140, 248, 0.16) 0%, transparent 70%)', filter: 'blur(48px)' }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 h-56 w-full max-w-[36rem] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(67, 97, 238, 0.1) 0%, transparent 70%)', filter: 'blur(48px)' }}
-        />
-        <div className="relative z-10">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-6"
-            style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-          >
-            <Zap size={14} />
-            Test. Practice. Improve.
-          </div>
-
-          <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6"
-            style={{ color: 'var(--color-text-primary)' }}
-          >
-            Test Your Typing Speed
-            <br />
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: 'linear-gradient(135deg, #4361ee 0%, #7c8cf8 55%, #a5b4fc 100%)' }}
-            >
-              Improve Your WPM
-            </span>
-          </h1>
-
-          <p className="readable-text text-base sm:text-lg max-w-2xl mx-auto mb-10 px-2" style={{ color: 'var(--color-text-secondary)' }}>
-            Take a free online typing test, check your typing speed and accuracy, and practice to become a faster, more accurate typist.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16">
-            <Link to="/test">
-              <Button size="lg" variant="primary" icon={<Keyboard size={18} />}>
-                Start Typing Test <ArrowRight size={18} />
-              </Button>
-            </Link>
-            <Link to="/lessons">
-              <Button size="lg" variant="ghost" icon={<ChevronRight size={18} />}>
-                Browse Lessons
-              </Button>
-            </Link>
-          </div>
-
-          {/* Demo typing preview */}
-          <div
-            className="card p-5 sm:p-8 max-w-2xl mx-auto text-left overflow-hidden"
-            style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '1.25rem', lineHeight: 2 }}
-          >
-            <div className="text-xs font-semibold uppercase tracking-widest mb-4"
-              style={{ color: 'var(--color-text-muted)', fontFamily: 'Inter, sans-serif' }}>
-              Live preview
+    <main className="home-page">
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
+            <span className="home-eyebrow"><Sparkles size={15} /> YOUR COMPLETE TYPING COMPANION</span>
+            <h1>Test Your Typing Speed<br />Improve Your <span className="home-wpm">WPM</span></h1>
+            <p>Practice typing, learn new skills and track your progress with Typeoye – your complete typing companion.</p>
+            <div className="home-hero-actions">
+              <Link to="/test" className="home-button home-button-primary">Start Typing Test <ArrowRight size={18} /></Link>
+              <a href="#features" className="home-button home-button-secondary">Explore Features <ChevronDown size={17} /></a>
             </div>
-            <div>
-              {demoText.split('').map((char, i) => {
-                const typedChar = demoTyped[i];
-                const isCurrent = i === demoTyped.length;
-                let cls = 'char-pending';
-                if (isCurrent) cls = 'char-current';
-                else if (typedChar !== undefined) cls = typedChar === char ? 'char-correct' : 'char-error';
-                return (
-                  <span key={i} className="relative">
-                    {isCurrent && <span className="typing-caret" />}
-                    <span className={cls}>{char}</span>
-                  </span>
-                );
-              })}
-            </div>
-            <div className="mt-4 flex gap-6 text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
-              <span style={{ color: 'var(--color-accent-text)' }}>72 WPM</span>
-              <span style={{ color: 'var(--color-correct)' }}>96% accuracy</span>
-              <span style={{ color: 'var(--color-text-muted)' }}>42s remaining</span>
+            <div className="home-trust-points">
+              <span><Check /> Free Forever</span><span><Check /> No Registration Required</span><span><Check /> Track Your Progress</span>
             </div>
           </div>
+          <HeroIllustration />
         </div>
       </section>
 
-      {/* FEATURES */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <h2
-          className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-3"
-          style={{ color: 'var(--color-text-primary)' }}
-        >
-          Everything You Need to Improve
-        </h2>
-        <p className="readable-text text-center max-w-2xl mx-auto mb-12 sm:mb-14" style={{ color: 'var(--color-text-secondary)' }}>
-          Powerful tools and fun games to make typing practice enjoyable and effective.{' '}
-          <Link to="/blog" className="font-semibold" style={{ color: 'var(--color-accent-text)' }}>
-            Need advice? Read our typing tips
-          </Link>{' '}
-          to get started.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {features.map(({ icon: Icon, title, description, cta, to }) => (
-            <div key={title} className="card card-hover p-6 flex flex-col">
-              <div className="land-feature-icon w-11 h-11 rounded-xl flex items-center justify-center mb-4">
-                <Icon size={20} />
-              </div>
-              <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--color-text-primary)' }}>
-                {title}
-              </h3>
-              <p className="text-sm mb-5 flex-1" style={{ color: 'var(--color-text-secondary)' }}>
-                {description}
-              </p>
-              <Link
-                to={to}
-                className="group inline-flex items-center gap-1.5 text-sm font-bold"
-                style={{ color: 'var(--color-accent-text)' }}
-              >
-                {cta}
-                <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+      <section className="home-quick-wrap" id="features" aria-label="Explore Typeoye features">
+        <div className="home-quick-card">
+          {quickLinks.map(({ icon: Icon, title, detail, to, color, bg }) => (
+            <Link to={to} className="home-quick-item" key={title}>
+              <span className="home-quick-icon" style={{ color, backgroundColor: bg }}><Icon size={22} strokeWidth={2.2} /></span>
+              <span className="home-quick-text"><b>{title}</b><small>{detail}</small></span>
+              <ArrowRight className="home-quick-arrow" size={16} />
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* WHY CHOOSE Typeoye */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
-        <div className="rounded-[1.25rem] sm:rounded-[1.75rem] px-4 sm:px-6 py-12 sm:py-16 lg:py-20" style={{ backgroundColor: 'var(--color-accent-light)' }}>
-          <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-2"
-            style={{ color: 'var(--color-text-primary)' }}
-          >
-            Why Choose Typeoye?
-          </h2>
-          <p className="readable-text text-lg text-center mb-12 sm:mb-14" style={{ color: 'var(--color-text-secondary)' }}>
-            Simple. Effective. Free.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
-            {benefits.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="card card-hover p-8 text-center">
-                <div className="land-benefit-icon w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-5"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(67, 97, 238, 0.12) 0%, rgba(139, 92, 246, 0.16) 100%)',
-                  }}
-                >
-                  <Icon size={24} />
-                </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--color-text-primary)' }}>
-                  {title}
-                </h3>
-                <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
+      <section className="home-activities home-section">
+        <div className="home-section-heading">
+          <span className="home-heading-rule" /><div><span className="home-section-kicker">FIND YOUR FLOW</span><h2>Choose Your Typing Activity</h2></div><span className="home-heading-rule" />
+        </div>
+        <div className="home-activity-grid">
+          <article className="home-activity-card home-activity-english">
+            <div className="home-activity-content"><span className="home-activity-tag"><Keyboard size={14} /> ENGLISH</span><h3>English Typing</h3><p>Build speed and accuracy with a quick test, guided lessons, or focused practice.</p><Link to="/test" className="home-small-button">Start Now <ArrowRight size={16} /></Link></div>
+            <KeyboardIllustration />
+          </article>
+          <article className="home-activity-card home-activity-urdu">
+            <div className="home-activity-content"><span className="home-activity-tag"><Keyboard size={14} /> اردو</span><h3>Urdu Typing</h3><p>Practise Urdu with dedicated typing tests, lessons, and focused exercises.</p><Link to="/urdu-typing-test/setup" className="home-small-button">Start Now <ArrowRight size={16} /></Link></div>
+            <div className="home-urdu-layout"><img src="/assets/urdu-phonetic-keyboard.png" alt="Urdu phonetic keyboard layout" loading="lazy" /></div>
+          </article>
         </div>
       </section>
 
-      {/* CERTIFICATE CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div
-          className="cert-cta relative overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem] px-4 sm:px-6 py-12 sm:py-16 lg:py-20 text-center"
-        >
-          <span className="dot-grid dot-grid-tl" aria-hidden="true" />
-          <span className="dot-grid dot-grid-br" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full"
-            style={{ background: 'radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%)', filter: 'blur(40px)' }}
-          />
-
-          <div
-            className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-5"
-            style={{
-              background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)',
-              color: '#ffffff',
-              boxShadow: '0 8px 20px -6px rgba(67, 97, 238, 0.5)',
-            }}
-          >
-            <Award size={26} />
-          </div>
-
-          <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3"
-            style={{ color: 'var(--color-text-primary)' }}
-          >
-            Get Your Typing Certificate
-          </h2>
-          <p className="readable-text text-lg max-w-xl mx-auto mb-8" style={{ color: 'var(--color-text-secondary)' }}>
-            Prove your typing skills with a Typeoye typing certificate.
-          </p>
-          <Link to="/certificate" className="landing-cta">
-            Learn More
-            <ArrowRight size={18} />
-          </Link>
-        </div>
+      <section className="home-why home-section">
+        <div className="home-why-intro"><span className="home-section-kicker">WHY TYPEOYE</span><h2>Your Perfect Typing Learning Partner</h2><p>Everything you need to build confidence at the keyboard, in one friendly place.</p><Link to="/about" className="home-text-link">Learn More About Us <ArrowRight size={16} /></Link></div>
+        <ul className="home-wins">{wins.map((item) => <li key={item}><Check size={17} /> <span>{item}</span></li>)}</ul>
+        <div className="home-workspace-card"><div className="home-workspace-top"><span><i /><i /><i /></span><span>TYPEOYE WORKSPACE</span><MousePointer2 size={17} /></div><div className="home-workspace-body"><span className="home-workspace-icon"><Keyboard size={25} /></span><small>YOUR NEXT SESSION</small><strong>Type Better<br /><em>Achieve More</em></strong><div className="home-workspace-line"><span /></div><span className="home-workspace-hint">A little practice goes a long way.</span></div><div className="home-workspace-chips"><span>Test</span><span>Learn</span><span>Practice</span></div></div>
       </section>
-    </>
+
+      <section className="home-achievements" aria-labelledby="home-achievements-title">
+        <div className="home-achievement-badge"><Trophy size={31} /></div>
+        <div className="home-achievement-copy"><span className="home-section-kicker">MAKE EVERY SESSION COUNT</span><h2 id="home-achievements-title">Unlock Achievements &amp; Reach New Levels!</h2><p>Take on typing challenges, earn badges, and see your progress build as you practise.</p></div>
+        <div className="home-achievement-icons" aria-hidden="true"><span><Award /></span><span><Medal /></span><span><Zap /></span><span><Target /></span></div>
+        <Link to="/progress/achievements" className="home-achievement-button">View Achievements <ArrowRight size={16} /></Link>
+      </section>
+
+      <section className="home-lower home-section" aria-label="More about Typeoye">
+        <article className="home-info-card">
+          <span className="home-info-icon"><HelpCircle size={22} /></span><span className="home-section-kicker">A GOOD PLACE TO BEGIN</span><h2>Small practice. Real progress.</h2><p>Choose a test, focus on one skill, or follow a lesson at your own pace. Your next step is always easy to find.</p><Link to="/how-it-works" className="home-text-link">How Typeoye works <ArrowRight size={16} /></Link>
+          <div className="home-info-visual" aria-hidden="true"><span><Keyboard /></span><i /><span><Zap /></span><i /><span><Trophy /></span></div>
+        </article>
+        <div className="home-faq-card"><span className="home-section-kicker">QUICK ANSWERS</span><h2>Frequently Asked Questions</h2><div className="home-faq-list">{faqItems.map((item, index) => <div className="home-faq-item" key={item.q}><button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{item.q}</span><ChevronDown size={17} className={openFaq === index ? 'is-open' : ''} /></button>{openFaq === index && <p>{item.a}</p>}</div>)}</div><Link to="/faq" className="home-text-link">See all FAQs <ArrowRight size={16} /></Link></div>
+        <article className="home-journey-card"><span className="home-journey-icon"><Rocket size={23} /></span><span className="home-section-kicker">YOUR NEXT STEP</span><h2>Ready to start your typing journey?</h2><p>Try a free test and find your starting point. No account needed.</p><Link to="/test" className="home-button home-button-primary">Take a Typing Test <ArrowRight size={17} /></Link><span className="home-journey-note"><ShieldCheck size={14} /> Free to start · Results shown instantly</span></article>
+      </section>
+    </main>
   );
 }

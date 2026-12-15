@@ -96,7 +96,7 @@ export function Navbar() {
     : barLinks.slice(gamesIndex + 1);
 
   return (
-    <header className="sticky top-0 z-40">
+    <header className="navbar-sticky sticky top-0 z-50">
       <div className="navbar-gradient relative flex items-center h-16 px-4 sm:px-6">
         {/* Decorative layer — self-clipped so popovers can escape the bar */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[inherit]" aria-hidden="true">

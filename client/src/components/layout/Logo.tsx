@@ -6,6 +6,9 @@ interface LogoProps {
   size?: number;
   /** Horizontal gap between the mark and the wordmark, in pixels (default 5). */
   gap?: number;
+  wordmarkSize?: number;
+  brandColors?: boolean;
+  markSrc?: string;
 }
 
 /**
@@ -17,7 +20,7 @@ interface LogoProps {
  * "Type":     white       #FFFFFF  bold
  * "oye":      lavender    #C7B8FF
  */
-export function Logo({ size = 33, gap = 5 }: LogoProps) {
+export function Logo({ size = 33, gap = 5, wordmarkSize, brandColors = false, markSrc = typeoyeLogo }: LogoProps) {
   // Render in rem so the mark and gap scale with the app's fluid root
   // font-size (identical below 1280px, scales up on wide monitors).
   const toRem = (px: number) => `${px / 16}rem`;
@@ -26,16 +29,16 @@ export function Logo({ size = 33, gap = 5 }: LogoProps) {
     <span className="flex items-center select-none" style={{ gap: toRem(gap) }}>
       {/* Transparent logo mark — height-based so the aspect ratio is preserved */}
       <img
-        src={typeoyeLogo}
+        src={markSrc}
         alt="Typeoye"
         className="flex-shrink-0"
-        style={{ height: toRem(size), width: 'auto', filter: 'drop-shadow(0 1px 2px rgba(10, 20, 60, 0.4))' }}
+        style={{ height: toRem(size), width: 'auto', objectFit: 'contain', filter: markSrc === typeoyeLogo && !brandColors ? 'drop-shadow(0 1px 2px rgba(10, 20, 60, 0.4))' : undefined }}
       />
 
       {/* Wordmark */}
-      <span className="text-lg font-bold leading-none">
-        <span style={{ color: '#ffffff' }}>Type</span>
-        <span className="logo-wordmark-oye" style={{ color: '#C7B8FF' }}>oye</span>
+      <span className={`${wordmarkSize ? '' : 'text-lg'} font-bold leading-none`} style={wordmarkSize ? { fontSize: `${wordmarkSize}px` } : undefined}>
+        <span style={{ color: brandColors ? '#000000' : '#ffffff' }}>Type</span>
+        <span className={`logo-wordmark-oye${brandColors ? ' logo-wordmark-brand' : ''}`} style={{ color: brandColors ? '#1760FD' : '#C7B8FF' }}>oye</span>
       </span>
     </span>
   );
