@@ -3,17 +3,20 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import TypingRace from '../components/games/TypingRace';
 import FallingWords from '../components/games/FallingWords';
+import FallingWordsUrdu from '../components/games/FallingWordsUrdu';
 import SuddenDeath from '../components/games/SuddenDeath';
 import GameErrorBoundary from '../components/games/GameErrorBoundary';
 import { gamesService } from '../services/games.service';
 import { useAuthStore } from '../store/authStore';
 import type { GameResult, GameType } from '../types';
 import { useSeo } from '../hooks/useSeo';
-import { Gamepad2, CloudLightning, Zap, LogIn, ArrowRight, Trophy, Play, Clock, Star, Sparkles, TrendingUp, Target, Flame, Swords, type LucideIcon } from 'lucide-react';
+import { Gamepad2, CloudLightning, Languages, Zap, LogIn, ArrowRight, Trophy, Play, Clock, Star, Sparkles, TrendingUp, Target, Flame, Swords, type LucideIcon } from 'lucide-react';
 
 /* ── Game metadata ──────────────────────────────────────────────────────── */
 
-type GameKey = GameType;
+// fallingWordsUrdu is client-only for now (no backend score saving yet),
+// so it extends the server GameType locally instead of joining it.
+type GameKey = GameType | 'fallingWordsUrdu';
 
 interface GameCardData {
   key: GameKey;
@@ -50,6 +53,16 @@ const GAMES: GameCardData[] = [
     category: 'accuracy',
   },
   {
+    key: 'fallingWordsUrdu',
+    title: 'Falling Words Urdu',
+    description: 'Type falling Urdu words before they reach the danger line. گرتے ہوئے اردو الفاظ ٹائپ کریں۔',
+    icon: Languages,
+    color: '#059669',
+    bg: 'rgba(5, 150, 105, 0.1)',
+    difficulty: 'Medium',
+    category: 'accuracy',
+  },
+  {
     key: 'suddenDeath',
     title: 'Sudden Death Sprint',
     description: 'One mistake ends it — unless you\'ve earned a shield. How long can you last?',
@@ -78,6 +91,7 @@ const CATEGORIES = [
 const GAME_COMPONENTS: Record<GameKey, React.FC<{ onBack?: () => void }>> = {
   typingRace: TypingRace,
   fallingWords: FallingWords,
+  fallingWordsUrdu: FallingWordsUrdu,
   suddenDeath: SuddenDeath,
 };
 
@@ -116,7 +130,7 @@ export default function Games() {
 
   useEffect(() => {
     const play = searchParams.get('play');
-    if (isAuthenticated && play && (play === 'typingRace' || play === 'fallingWords' || play === 'suddenDeath')) {
+    if (isAuthenticated && play && (play === 'typingRace' || play === 'fallingWords' || play === 'fallingWordsUrdu' || play === 'suddenDeath')) {
       setActive(play);
     }
   }, [isAuthenticated, searchParams]);
@@ -127,6 +141,7 @@ export default function Games() {
     const stats: Record<GameKey, { best: number; count: number; lastPlayed: string | null }> = {
       typingRace: { best: 0, count: 0, lastPlayed: null },
       fallingWords: { best: 0, count: 0, lastPlayed: null },
+      fallingWordsUrdu: { best: 0, count: 0, lastPlayed: null },
       suddenDeath: { best: 0, count: 0, lastPlayed: null },
     };
     allResults.forEach((r) => {
