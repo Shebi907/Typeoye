@@ -14,18 +14,18 @@ import { sendSuccess, sendError } from '../utils/response';
  *  Scoped by course language so English and Urdu trends never mix. */
 async function wpmTrend(
   userId: unknown,
-  language: 'en' | 'ur' = 'en'
+  language: 'en' | 'ur' = 'en',
+  range: string = '30D'
 ): Promise<{ date: string; value: number; max: number; count: number }[]> {
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  const days = range === '7D' ? 7 : range === '90D' ? 90 : range === 'All' ? null : 30;
+  const since = days === null ? null : new Date();
+  if (since && days !== null) since.setDate(since.getDate() - days);
+  const match: Record<string, unknown> = { userId, language };
+  if (since) match.createdAt = { $gte: since };
 
   const results = await TypingResult.aggregate([
     {
-      $match: {
-        userId,
-        language,
-        createdAt: { $gte: thirtyDaysAgo },
-      },
+      $match: match,
     },
     {
       $group: {
@@ -51,7 +51,9 @@ async function wpmTrend(
 export async function getWpmTrend(req: Request, res: Response): Promise<void> {
   try {
     const language: 'en' | 'ur' = req.query['language'] === 'ur' ? 'ur' : 'en';
-    const trend = await wpmTrend(req.user!._id, language);
+    const requestedRange = typeof req.query['range'] === 'string' ? req.query['range'] : '30D';
+    const range = ['7D', '30D', '90D', 'All'].includes(requestedRange) ? requestedRange : '30D';
+    const trend = await wpmTrend(req.user!._id, language, range);
     sendSuccess(res, { trend });
   } catch (err) {
     console.error('getWpmTrend error:', err);
@@ -63,17 +65,16 @@ export async function getAccuracyTrend(req: Request, res: Response): Promise<voi
   try {
     const user = req.user!;
     const language: 'en' | 'ur' = req.query['language'] === 'ur' ? 'ur' : 'en';
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const requestedRange = typeof req.query['range'] === 'string' ? req.query['range'] : '30D';
+    const range = ['7D', '30D', '90D', 'All'].includes(requestedRange) ? requestedRange : '30D';
+    const days = range === '7D' ? 7 : range === '90D' ? 90 : range === 'All' ? null : 30;
+    const since = days === null ? null : new Date();
+    if (since && days !== null) since.setDate(since.getDate() - days);
+    const match: Record<string, unknown> = { userId: user._id, language };
+    if (since) match.createdAt = { $gte: since };
 
     const results = await TypingResult.aggregate([
-      {
-        $match: {
-          userId: user._id,
-          language,
-          createdAt: { $gte: thirtyDaysAgo },
-        },
-      },
+      { $match: match },
       {
         $group: {
           _id: {
@@ -172,7 +173,7 @@ export async function getProgress(req: Request, res: Response): Promise<void> {
     const language: 'en' | 'ur' = res.locals['language'] === 'ur' ? 'ur' : 'en';
     const uid = user._id;
 
-    const [modeStats, learnRows, totalLessons, recentSessions, recentLessons, trend, streakDoc, typingTotals, activeDates] = await Promise.all([
+    const [modeStats, learnRows, totalLessons, recentSessions, recentLessons, trend, typingTotals, activeDates] = await Promise.all([
       TypingResult.aggregate([
         { $match: { userId: uid, language, mode: { $in: ['test', 'practice'] } } },
         {
@@ -229,7 +230,6 @@ export async function getProgress(req: Request, res: Response): Promise<void> {
         { $limit: 10 },
       ]),
       wpmTrend(uid, language),
-      Streak.findOne({ userId: uid }),
       TypingResult.aggregate([
         { $match: { userId: uid, language, mode: { $in: ['test', 'practice'] } } },
         {
@@ -299,20 +299,9 @@ export async function getProgress(req: Request, res: Response): Promise<void> {
 
     const totalsRow = typingTotals[0];
 
-    // Urdu streak is derived from Urdu activity only; English keeps using the
-    // shared Streak document (unchanged behaviour).
+    // Each dashboard derives its streak from activity in that course only.
     const scopedActive = new Set(activeDates.map((d) => d.date));
-    const streak = language === 'en'
-      ? {
-          current: streakDoc?.currentStreak ?? 0,
-          longest: streakDoc?.longestStreak ?? 0,
-          lastActiveDate: streakDoc?.lastActiveDate ?? null,
-          activeDates: (streakDoc?.streakHistory ?? []).map((h) => {
-            const d = new Date(h.date);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          }),
-        }
-      : buildScopedStreak(scopedActive);
+    const streak = buildScopedStreak(scopedActive);
 
     sendSuccess(res, {
       modes,

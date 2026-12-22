@@ -175,7 +175,7 @@ export default function Contact() {
               href={`mailto:${SUPPORT_EMAIL}`}
             >
               <span className="text-sm font-semibold" style={{ color: 'var(--color-accent-text)' }}>
-                {SUPPORT_EMAIL}
+                {SUPPORT_EMAIL.split('@')[0]}@<wbr />{SUPPORT_EMAIL.split('@')[1]}
               </span>
             </ContactItem>
 

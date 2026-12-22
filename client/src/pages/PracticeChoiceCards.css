@@ -1,0 +1,179 @@
+/* Shared polish for the English and Urdu practice category cards. */
+.practice-option-card,
+.up-option-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 7.6rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 12%, var(--color-border));
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(108, 146, 255, .09), transparent 46%),
+    linear-gradient(145deg, var(--color-card), color-mix(in srgb, var(--color-card) 95%, #edf3ff));
+  box-shadow: 0 5px 14px -12px rgba(31, 58, 112, .42), 0 1px 2px rgba(35, 57, 95, .05);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+.practice-option-card::before,
+.up-option-card::before {
+  position: absolute;
+  z-index: -1;
+  top: -2.7rem;
+  right: -2.5rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  border: 1px solid rgba(94, 131, 225, .1);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(126, 159, 235, .09), transparent 68%);
+  content: '';
+  pointer-events: none;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.practice-option-card:hover,
+.up-option-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(75, 115, 220, .42);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(108, 146, 255, .15), transparent 48%),
+    linear-gradient(145deg, var(--color-card), color-mix(in srgb, var(--color-card) 91%, #e5edff));
+  box-shadow: 0 15px 30px -19px rgba(43, 83, 173, .48), 0 4px 10px -8px rgba(35, 57, 95, .25);
+}
+
+.practice-option-card:hover::before,
+.up-option-card:hover::before { transform: scale(1.16); }
+
+.practice-option-card:focus-visible,
+.up-option-card:focus-visible {
+  outline: 3px solid rgba(67, 97, 238, .35);
+  outline-offset: 3px;
+}
+
+.practice-option-icon,
+.up-option-icon {
+  width: 3.15rem;
+  height: 3.15rem;
+  flex-basis: 3.15rem;
+  border: 1px solid rgba(70, 102, 180, .1);
+  border-radius: 1rem;
+  box-shadow: inset 0 1px rgba(255,255,255,.62), 0 4px 9px -7px rgba(25, 51, 105, .5);
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.practice-option-card:hover .practice-option-icon,
+.up-option-card:hover .up-option-icon {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: inset 0 1px rgba(255,255,255,.68), 0 7px 13px -8px rgba(25, 51, 105, .48);
+}
+
+.practice-option-copy,
+.up-option-copy { position: relative; z-index: 1; }
+.practice-option-title-row strong { font-size: 1.03rem; letter-spacing: -.015em; }
+.practice-option-description { max-width: 36rem; }
+.up-option-copy > strong,
+.up-quick-title > strong { font-size: 1.08rem; }
+.practice-option-arrow,
+.up-option-arrow { position: relative; z-index: 1; }
+
+/* Keep the final item aligned with the grid while retaining equal card sizes. */
+.practice-card-grid > .practice-option-card:last-child:nth-child(odd),
+.up-card-grid > .up-option-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 1rem) / 2);
+}
+
+.practice-option-card-wide { grid-column: auto; min-height: 7.6rem; }
+.practice-option-card-wide .practice-option-copy { grid-template-columns: minmax(0, 1fr); align-items: start; gap: .35rem; }
+.practice-option-card-wide .practice-option-description { max-width: 36rem; }
+.up-option-quick { grid-column: auto; justify-self: stretch; width: auto; }
+
+.practice-option-card-quick,
+.up-option-quick {
+  border-color: rgba(126, 91, 202, .23);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(151, 116, 230, .15), transparent 48%),
+    linear-gradient(145deg, var(--color-card), color-mix(in srgb, var(--color-card) 94%, #f2edff));
+}
+
+.practice-option-title-row em,
+.up-quick-title em {
+  padding: .24rem .52rem;
+  border-color: rgba(126, 91, 202, .2);
+  background: linear-gradient(135deg, #f6f1ff, #eee8ff);
+  color: #6848ad;
+}
+
+.dark .practice-option-card,
+.dark .up-option-card {
+  border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(94, 121, 224, .13), transparent 48%),
+    linear-gradient(145deg, var(--color-card), color-mix(in srgb, var(--color-card) 91%, #242a48));
+  box-shadow: 0 7px 18px -13px rgba(0, 0, 0, .85), inset 0 1px rgba(255,255,255,.025);
+}
+
+.dark .practice-option-card:hover,
+.dark .up-option-card:hover {
+  border-color: rgba(127, 157, 255, .62);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(104, 132, 239, .2), transparent 48%),
+    linear-gradient(145deg, #202331, #20263a);
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(113, 143, 246, .08);
+}
+
+.dark .practice-option-card::before,
+.dark .up-option-card::before { border-color: rgba(140, 161, 255, .12); }
+.dark .practice-option-icon,
+.dark .up-option-icon { border-color: rgba(190, 202, 255, .14); box-shadow: inset 0 1px rgba(255,255,255,.06); }
+.dark .practice-option-arrow,
+.dark .up-option-arrow { color: #9ca9c5; }
+.dark .practice-option-card:hover .practice-option-arrow,
+.dark .up-option-card:hover .up-option-arrow { color: #aabaff; }
+
+.dark .practice-option-card-quick,
+.dark .up-option-quick {
+  border-color: rgba(171, 137, 240, .34);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(154, 116, 232, .17), transparent 48%),
+    linear-gradient(145deg, #211f30, #202331);
+}
+
+.dark .practice-option-title-row em,
+.dark .up-quick-title em {
+  border-color: rgba(170, 140, 236, .3);
+  background: rgba(130, 93, 207, .2);
+  color: #d2c0ff;
+}
+
+@media (max-width: 700px) {
+  .practice-option-card,
+  .up-option-card,
+  .practice-option-card-wide { min-height: 6.5rem; padding: .95rem 1rem; border-radius: 1.05rem; }
+  .practice-card-grid > .practice-option-card:last-child:nth-child(odd),
+  .up-card-grid > .up-option-card:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: 100%; }
+}
+
+@media (max-width: 390px) {
+  .practice-option-card,
+  .up-option-card,
+  .practice-option-card-wide { gap: .75rem; padding: .82rem; }
+  .practice-option-icon,
+  .up-option-icon { width: 2.8rem; height: 2.8rem; flex-basis: 2.8rem; border-radius: .88rem; }
+  .practice-option-title-row strong { font-size: .96rem; }
+  .up-option-copy > strong,
+  .up-quick-title > strong { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-option-card,
+  .up-option-card,
+  .practice-option-card::before,
+  .up-option-card::before,
+  .practice-option-icon,
+  .up-option-icon,
+  .practice-option-arrow,
+  .up-option-arrow { transition: none; }
+  .practice-option-card:hover,
+  .up-option-card:hover { transform: none; }
+}

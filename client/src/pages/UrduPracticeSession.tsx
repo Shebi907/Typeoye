@@ -80,6 +80,7 @@ export default function UrduPracticeSession() {
   const appending = useRef(false);
 
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const settings = useAuthStore((s) => s.settings);
   // Wall-clock start of the current run (the engine exposes only elapsed secs).
   const runStartRef = useRef<number | null>(null);
 
@@ -118,6 +119,7 @@ export default function UrduPracticeSession() {
     onComplete: () => {},
     extendContent: true,
     mapKey: urduKeyFromEvent,
+    soundEnabled: settings?.soundEnabled ?? false,
   });
 
   // Mobile typing: tapping the text area focuses a hidden capture input so

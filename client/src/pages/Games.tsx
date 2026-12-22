@@ -227,7 +227,7 @@ export default function Games() {
         </div>
 
         {/* ── Category Filters ── */}
-        <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
+        <div className="games-mobile-filters flex gap-2 mb-6 overflow-x-auto pb-1">
           {CATEGORIES.map(({ key, label }) => {
             const isActive = category === key;
             const CatIcon = CATEGORY_ICONS[key] ?? Sparkles;

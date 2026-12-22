@@ -18,8 +18,10 @@ import TypingSession from './models/TypingSession';
 import TypingResult from './models/TypingResult';
 import PracticeSession from './models/PracticeSession';
 import Achievement from './models/Achievement';
+import Notification from './models/Notification';
 import { seedUrduLessons } from './seed/urduLessons';
 import { attachChallengeSocket } from './services/challenge.socket';
+import { startNotificationScheduler } from './services/notification.service';
 
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
@@ -174,6 +176,13 @@ if (require.main === module) {
       } catch (err) {
         console.error('[db] Urdu seeding error:', err);
       }
+
+      try {
+        await Notification.createIndexes();
+      } catch (err) {
+        console.error('[db] Notification indexes error:', err);
+      }
+      startNotificationScheduler();
 
       const PORT = Number(process.env.PORT) || 5000;
       const app = createApp();

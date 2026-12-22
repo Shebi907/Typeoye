@@ -5,6 +5,7 @@ import { lessonService } from '../services/lesson.service';
 import { urduLessonService } from '../services/urduLesson.service';
 import { leaderboardService } from '../services/leaderboard.service';
 import { practiceService } from '../services/practice.service';
+import { useSettingsStore } from './settingsStore';
 
 interface AuthState {
   user: User | null;
@@ -71,6 +72,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setAuth: (user, profile, settings, token) => {
     clearAllServiceCaches();
     localStorage.setItem(TOKEN_KEY, token);
+    useSettingsStore.getState().setTheme(settings.theme);
     set({ user, profile, settings, token, isAuthenticated: true, isLoading: false, isSessionChecked: true });
   },
 
@@ -82,6 +84,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ settings });
     // Apply theme whenever settings change
     applyTheme(settings.theme);
+    useSettingsStore.getState().setTheme(settings.theme);
   },
 
   setLoading: (isLoading) => set({ isLoading }),

@@ -27,6 +27,7 @@ import {
 } from '../services/challengeChat.service';
 import { emitToChallenge } from '../services/challenge.socket';
 import { sendSuccess, sendError } from '../utils/response';
+import { createInAppNotification } from '../services/notification.service';
 
 // One-shot re-check queue: after any submission that does not yet finish the
 // race, we schedule a precise finalization at the authoritative end time (+
@@ -120,6 +121,15 @@ export async function joinChallengeHandler(req: Request, res: Response): Promise
     const user = req.user!;
     const challenge = await loadChallengeOrThrow(req.params['code'] ?? '');
     const updated = await joinChallenge(challenge, user);
+    if (updated.player1.userId.toString() !== user._id.toString()) {
+      await createInAppNotification(updated.player1.userId, {
+        type: 'challenge',
+        title: 'A player joined your typing challenge',
+        message: `${user.username} joined challenge ${updated.code}.`,
+        href: `/challenge/${updated.code}`,
+        dedupeKey: `challenge:${updated.code}:joined`,
+      }).catch((error) => console.error('[notifications] challenge join notification error:', error));
+    }
     emitToChallenge(updated.code, 'challenge:state', { challenge: toPublic(updated, user._id.toString()) });
     sendSuccess(res, { challenge: toPublic(updated, user._id.toString()) });
   } catch (err) {
@@ -185,6 +195,14 @@ export async function resultsHandler(req: Request, res: Response): Promise<void>
     const { challenge: updated, final } = await submitResults(challenge, user, body.typedWords, body.round);
     const pub = toPublic(updated, user._id.toString());
     if (final) {
+      const participants = [updated.player1, updated.player2].filter((player) => player !== null);
+      await Promise.allSettled(participants.map((player) => createInAppNotification(player!.userId, {
+        type: 'challenge',
+        title: 'Typing challenge completed',
+        message: `Challenge ${updated.code} has finished. See how both players did.`,
+        href: `/challenge/${updated.code}`,
+        dedupeKey: `challenge:${updated.code}:round:${updated.round}:complete:${player!.userId.toString()}`,
+      })));
       emitToChallenge(updated.code, 'challenge:results', { challenge: pub });
     } else if (updated.status === 'RUNNING') {
       // Not final yet: ensure the race still resolves at the authoritative

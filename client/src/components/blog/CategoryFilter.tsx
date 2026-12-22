@@ -20,7 +20,7 @@ export function CategoryFilter({ active, onSelect, sort, onSortChange, count }: 
   return (
     <div className="card mb-8 flex flex-col gap-3 rounded-2xl px-4 py-3 md:px-5 xl:flex-row xl:items-center xl:justify-between xl:gap-5">
       {/* Category pills — horizontally scrollable on small screens */}
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-0">
+      <div className="mobile-wrap-pills no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-0">
         {CATEGORIES.map((category) => {
           const isActive = category === active;
           return (

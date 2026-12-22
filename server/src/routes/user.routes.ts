@@ -3,6 +3,10 @@ import { z } from 'zod';
 import {
   getProfile,
   getMyProfile,
+  updateMyProfile,
+  getMyNotifications,
+  markMyNotificationRead,
+  markAllMyNotificationsRead,
   updateSettings,
   getAchievements,
   updateAvatar,
@@ -15,6 +19,7 @@ import {
   changePasswordSchema,
   setPasswordSchema,
   setSecurityQuestionSchema,
+  updateMyProfileSchema,
 } from '../controllers/user.controller';
 import { authenticate } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
@@ -25,6 +30,10 @@ const router = Router();
 const avatarSchema = z.object({ dataUrl: z.string().min(1, 'Image data is required') });
 
 router.get('/me/profile', authenticate, getMyProfile);
+router.patch('/me/profile', authenticate, validate(updateMyProfileSchema), updateMyProfile);
+router.get('/me/notifications', authenticate, getMyNotifications);
+router.patch('/me/notifications/read-all', authenticate, markAllMyNotificationsRead);
+router.patch('/me/notifications/:notificationId/read', authenticate, markMyNotificationRead);
 router.get('/:id/profile', getProfile);
 router.patch('/settings', authenticate, validate(updateSettingsSchema), updateSettings);
 router.get('/me/achievements', authenticate, getAchievements);

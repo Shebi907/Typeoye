@@ -1,71 +1,140 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Gamepad2, GraduationCap, Heart, LineChart, Play, Target } from 'lucide-react';
+import {
+  ArrowRight, Award, BookOpen, Briefcase, Check, ChevronRight, Gamepad2,
+  GraduationCap, Languages, LineChart, Laptop, Lightbulb, Sparkles, Target,
+  Timer, Trophy, UserRound, Users,
+} from 'lucide-react';
+import { Logo } from '../components/layout/Logo';
 import { useSeo } from '../hooks/useSeo';
+import './AboutUs.css';
 
-const STATS = [
-  { value: '16', label: 'English guided lessons' },
-  { value: '100%', label: 'Free, always' },
-  { value: '0', label: 'Sign-up required to start' },
-];
-
-const DIFFERENTIATORS = [
+const FEATURES = [
   {
-    title: 'Structured English typing lessons',
-    description:
-      'Sixteen lessons in four stages — Foundation, Building Blocks, Flow & Rhythm, and Advanced — take you from the home row to numbers, symbols, and professional text in a sensible order.',
-    icon: GraduationCap,
-    color: '#4F46E5',
-    bg: 'rgba(79, 70, 229, 0.1)',
+    title: 'Typing tests',
+    description: 'Check your words per minute and accuracy in timed English and Urdu typing tests.',
+    icon: Timer,
+    to: '/test',
+    tone: 'blue',
+    visual: 'test',
   },
   {
-    title: 'Learn and practise Urdu typing',
-    description:
-      'Use Urdu Learn, Urdu typing tests, and focused practice to build speed and accuracy with the phonetic keyboard. Work through guided lessons and grow more confident typing Urdu online.',
-    icon: GraduationCap,
-    color: '#0F9F91',
-    bg: 'rgba(20, 184, 166, 0.12)',
-  },
-  {
-    title: 'Practice that targets your actual gaps',
-    description:
-      'Practise English or Urdu with focused exercises, from characters and words to sentences and longer passages. Choose the available drills and difficulty that fit what you want to work on.',
+    title: 'Focused practice',
+    description: 'Work through character, word, sentence, and longer-text drills at your own pace.',
     icon: Target,
-    color: '#22C55E',
-    bg: 'rgba(34, 197, 94, 0.1)',
+    to: '/practice',
+    tone: 'green',
+    visual: 'practice',
   },
   {
-    title: 'Typing tests and useful feedback',
-    description:
-      'Take English or Urdu typing tests to check your speed and accuracy. Session results and weak-key feedback help you see where to focus next.',
-    icon: LineChart,
-    color: '#0EA5E9',
-    bg: 'rgba(14, 165, 233, 0.12)',
+    title: 'Guided lessons',
+    description: 'Build touch-typing skills with a 16-lesson English course or dedicated Urdu lessons.',
+    icon: GraduationCap,
+    to: '/lessons',
+    tone: 'purple',
+    visual: 'learn',
   },
   {
-    title: 'Live one-on-one typing challenges',
-    description:
-      'Create a challenge and invite another player with a code or shareable link. Race in real time, compare speed and accuracy, and make practice more interactive.',
+    title: 'Typing games',
+    description: 'Make practice more interactive with Typing Race, Falling Words, and Sudden Death Sprint.',
     icon: Gamepad2,
-    color: '#F5A623',
-    bg: 'rgba(245, 166, 35, 0.12)',
+    to: '/games',
+    tone: 'orange',
+    visual: 'games',
   },
   {
-    title: 'Progress, achievements, and milestones',
-    description:
-      'Signed-in users can follow their English and Urdu progress separately and earn achievements. English typing milestones can also qualify for a downloadable certificate.',
+    title: 'Live typing challenges',
+    description: 'Invite another player with a challenge code or shared link and compare speed and accuracy in real time.',
+    icon: Users,
+    to: '/challenge',
+    tone: 'blue',
+    visual: 'challenge',
+  },
+  {
+    title: 'Progress tracking',
+    description: 'Signed-in learners can review English and Urdu progress separately over time.',
     icon: LineChart,
-    color: '#7C3AED',
-    bg: 'rgba(124, 58, 237, 0.1)',
+    to: '/progress',
+    tone: 'cyan',
+    visual: 'progress',
+  },
+  {
+    title: 'Achievements',
+    description: 'See the milestones you have reached as you practise and build your typing skills.',
+    icon: Trophy,
+    to: '/progress/achievements',
+    tone: 'gold',
+    visual: 'achievements',
+  },
+  {
+    title: 'Typing certificates',
+    description: 'Eligible English test results can earn a downloadable certificate that records your typing achievement.',
+    icon: Award,
+    to: '/certificate',
+    tone: 'purple',
+    visual: 'certificate',
+  },
+  {
+    title: 'English and Urdu',
+    description: 'Learn, practise, and take typing tests in both languages, with progress kept distinct.',
+    icon: Languages,
+    to: '/urdu-typing-test',
+    tone: 'rose',
+    visual: 'languages',
   },
 ];
 
-const STEPS = [
-  { title: 'Take a real test', body: 'A timed test from one to ten minutes gives you an honest WPM and accuracy number.' },
-  { title: 'Find your weak spots', body: 'Every result shows the weak keys behind your errors, so you know what to practice.' },
-  { title: 'Learn in either language', body: 'Follow English or Urdu guided lessons, then practise the keys and patterns you want to improve.' },
-  { title: 'Track your progress', body: 'Sign in to review your English and Urdu progress and achievements separately over time.' },
-  { title: 'Reach typing milestones', body: 'Build your English typing skills and work toward an eligible downloadable certificate.' },
+const BENEFITS = [
+  {
+    title: 'Practise at your own pace',
+    description: 'Start as a guest, choose a session that suits you, and return to practice whenever you are ready.',
+    icon: Laptop,
+  },
+  {
+    title: 'Know what to work on',
+    description: 'Typing test results include speed and accuracy feedback, with weak-key details to guide your next drill.',
+    icon: Target,
+  },
+  {
+    title: 'Learn step by step',
+    description: 'A guided English course introduces keyboard skills in stages, alongside a dedicated Urdu learning path.',
+    icon: BookOpen,
+  },
+  {
+    title: 'See progress over time',
+    description: 'Create a free account to save your results and follow English and Urdu progress separately.',
+    icon: LineChart,
+  },
 ];
+
+const AUDIENCES = [
+  { title: 'Students', description: 'Build typing confidence for assignments, research, and everyday computer work.', icon: GraduationCap },
+  { title: 'Job seekers', description: 'Practise timed typing and get familiar with speed and accuracy assessments.', icon: Briefcase },
+  { title: 'Working professionals', description: 'Use short drills to develop more consistent typing habits for daily tasks.', icon: UserRound },
+  { title: 'Curious learners', description: 'Explore English or Urdu typing with lessons, tests, practice, and games.', icon: Lightbulb },
+];
+
+const KEY_ROWS = [
+  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+  ['Z', 'X', 'C', 'V', 'B', 'N', 'M'],
+];
+
+function FeaturePreview({ type }: { type: string }) {
+  if (type === 'test') return <div className="feature-preview-metrics"><span>Speed</span><i /><span>Accuracy</span><i /></div>;
+  if (type === 'practice') return <div className="feature-preview-keys"><span>A</span><span>S</span><span className="is-home">D</span><span className="is-home">F</span><span>J</span><span>K</span></div>;
+  if (type === 'learn') return <div className="feature-preview-lessons"><span>01</span><i /><span>02</span><i /><span>03</span></div>;
+  if (type === 'games') return <div className="feature-preview-race"><span><i /><b /></span><span><i /><b /></span><span><i /><b /></span></div>;
+  if (type === 'challenge') return <div className="feature-preview-challenge"><span><Users size={15} /></span><b>VS</b><span><Users size={15} /></span></div>;
+  if (type === 'progress') return <div className="feature-preview-progress"><span>EN</span><svg viewBox="0 0 100 34" role="presentation"><path d="M2 28 L22 22 L37 25 L55 13 L70 17 L96 4" /></svg><span>اردو</span></div>;
+  if (type === 'achievements') return <div className="feature-preview-award"><span><Trophy size={22} /></span><i /><i /><i /></div>;
+  if (type === 'certificate') return <div className="feature-preview-certificate"><FileBadgeIcon /><span><b>Typeoye</b><i /><i /></span><small>PDF</small></div>;
+  return <div className="feature-preview-languages"><span>EN</span><b>+</b><span dir="rtl" lang="ur">اردو</span></div>;
+}
+
+function FileBadgeIcon() {
+  return <Award size={19} aria-hidden="true" />;
+}
 
 export default function AboutUs() {
   useSeo({
@@ -76,207 +145,153 @@ export default function AboutUs() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
-      {/* Hero */}
-      <section className="mx-auto max-w-3xl py-6 text-center sm:py-10">
-        <div
-          className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-white"
-          style={{
-            background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)',
-            boxShadow: '0 8px 20px -6px rgba(67, 97, 238, 0.5)',
-          }}
-        >
-          <Heart size={26} strokeWidth={2} />
-        </div>
-        <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--color-text-primary)' }}>
-          About Typeoye
-        </h1>
-        <p className="readable-text mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-text-secondary)] sm:text-lg">
-          Typeoye helps people improve English and Urdu typing through online typing practice, guided learning,
-          and typing tests. Build speed and accuracy, track your progress, and practise in a way that suits you.
-        </p>
-      </section>
-
-      {/* Stats row */}
-      <section className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3" data-testid="about-stats">
-        {STATS.map((stat) => (
-          <div key={stat.label} className="card flex flex-col items-center py-7 text-center" data-testid="about-stat">
-            <span
-              className="bg-clip-text text-4xl font-extrabold tracking-tight sm:text-5xl"
-              style={{ background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}
-            >
-              {stat.value}
-            </span>
-            <span className="mt-2 text-sm font-semibold" style={{ color: 'var(--color-text-secondary)' }}>
-              {stat.label}
-            </span>
-          </div>
-        ))}
-      </section>
-
-      {/* What Typeoye is */}
-      <section className="mx-auto mt-14 max-w-5xl" data-testid="about-intro">
-        <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: 'var(--color-text-primary)' }}>
-          What Typeoye is
-        </h2>
-        <div className="readable-text mx-auto mt-6 flex max-w-3xl flex-col gap-5 text-base leading-relaxed text-[var(--color-text-secondary)]">
-<p>
-            Typeoye is an online typing practice platform for both English and Urdu. English Learn offers
-            sixteen guided lessons, while Urdu Learn gives learners a dedicated path to practise Urdu typing
-            with a phonetic keyboard. Typing tests in both languages help you assess speed and accuracy, and
-            focused practice exercises give you a place to build those skills at your own pace.
-          </p>
-          <p>
-            For a more interactive way to practise, create a live one-on-one Typing Challenge and invite
-            another player with a challenge code or shared link. Signed-in users can review English and Urdu
-            progress and achievements separately, and eligible English typing results can earn a downloadable
-            certificate. Typeoye is for learners, students, job seekers, and anyone who wants to type with
-            greater confidence.
-          </p>
-        </div>
-      </section>
-
-      {/* Founder */}
-      <section className="mx-auto mt-14 max-w-5xl" data-testid="about-founder">
-        <div className="card overflow-hidden p-6 sm:p-9">
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[auto_1fr] sm:gap-8">
-            <div
-              className="flex h-20 w-20 items-center justify-center rounded-2xl text-2xl font-extrabold text-white sm:h-24 sm:w-24 sm:text-3xl"
-              style={{ background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)' }}
-              aria-hidden="true"
-            >
-              SA
+    <main className="about-page">
+      <div className="about-shell">
+        <section className="about-hero" aria-labelledby="about-title">
+          <div className="about-hero-copy">
+            <div className="about-kicker"><Sparkles size={14} /> A place to build typing confidence</div>
+            <h1 id="about-title">About Typeoye</h1>
+            <p>Typeoye helps people improve English and Urdu typing through practical tests, guided learning, and focused practice. Build speed and accuracy, follow your progress, and learn at a pace that works for you.</p>
+            <div className="about-hero-tags" aria-label="Platform highlights">
+              <span><Languages size={15} /> English &amp; Urdu</span>
+              <span><BookOpen size={15} /> 16 guided English lessons</span>
+              <span><Check size={15} /> Start without an account</span>
             </div>
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#4361EE] dark:text-[#A5B4FF]">
-                Meet the Founder
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: 'var(--color-text-primary)' }}>
-                Shahzaib Akbar
-              </h2>
-              <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--color-text-secondary)' }}>
-                Founder of Typeoye
-              </p>
-              <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                Shahzaib Akbar created and continues to develop Typeoye around a simple idea: everyone should
-                have an accessible way to build better typing skills. Typeoye was made to help people improve
-                their speed, accuracy, and confidence through free online tools and learning resources. Its
-                typing tests, practice exercises, guided lessons, and other typing tools are designed to make
-                it easier to learn, practise, and keep making progress at your own pace.
-              </p>
+            <div className="about-hero-actions">
+              <Link to="/test" className="about-button about-button-primary">Take a typing test <ArrowRight size={17} /></Link>
+              <Link to="/practice" className="about-button about-button-secondary">Explore practice</Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Why we built this */}
-      <section
-        className="mx-auto mt-14 max-w-5xl rounded-[1.5rem] bg-[#F5F6FC] px-5 py-12 sm:px-10 sm:py-14 dark:border dark:border-[#333340] dark:bg-[#1C1E2E]"
-        data-testid="about-why"
-      >
-        <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl text-[#17171F] dark:text-white">
-          Why Typeoye exists
-        </h2>
-        <div className="readable-text mx-auto mt-6 flex max-w-3xl flex-col gap-5 text-base leading-relaxed text-[#3A3A46] dark:text-[#9294B0]">
-          <p>
-            Most of us were never actually taught to type. School handed us a keyboard and told us to get on with
-            it, so we invented our own habits — hunting for keys, typing with two fingers, never looking at the
-            screen long enough to build real muscle memory. The usual tools don’t fix that. Free typing sites bury
-            the practice under ads and pop-ups; premium courses lock even basic lessons behind a subscription.
-          </p>
-          <p>
-            Typeoye exists to be a useful, ad-free place to practise both English and Urdu typing. Our goal is
-            to give people clear ways to learn, test their skills, and build confidence, with progress and
-            achievements kept distinct for each language.
-          </p>
-        </div>
-      </section>
-
-      {/* What makes us different */}
-      <section className="mx-auto mt-14 max-w-5xl">
-        <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: 'var(--color-text-primary)' }}>
-          What makes Typeoye different
-        </h2>
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2" data-testid="about-values">
-          {DIFFERENTIATORS.map((value) => {
-            const Icon = value.icon;
-            return (
-              <div key={value.title} className="card flex flex-col p-5 sm:p-6" data-testid="about-value">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ backgroundColor: value.bg, color: value.color }}>
-                  <Icon size={24} strokeWidth={1.8} />
-                </span>
-                <h3 className="mt-4 text-lg font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                  {value.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                  {value.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="mx-auto mt-14 max-w-5xl" data-testid="about-how">
-        <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl" style={{ color: 'var(--color-text-primary)' }}>
-          How it works
-        </h2>
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {STEPS.map((step, i) => (
-            <div key={step.title} className="card flex flex-col p-5" data-testid="about-step">
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold text-white"
-                style={{ background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)' }}
-              >
-                {i + 1}
-              </span>
-              <h3 className="mt-3 text-sm font-bold leading-tight" style={{ color: 'var(--color-text-primary)' }}>
-                {step.title}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                {step.body}
-              </p>
+          <div className="about-hero-visual" aria-label="Typeoye helps learners practise typing">
+            <div className="about-visual-glow" />
+            <div className="about-brand-card"><Logo size={30} wordmarkSize={18} brandColors /></div>
+            <div className="about-keyboard" aria-hidden="true">
+              <div className="about-keyboard-top"><span /><span /><span /></div>
+              {KEY_ROWS.map((row, rowIndex) => (
+                <div className={`about-key-row about-key-row-${rowIndex + 1}`} key={row.join('')}>
+                  {row.map((key, index) => <span className={key === 'F' || key === 'J' ? 'about-key about-key-home' : 'about-key'} key={key} style={{ '--key-index': index } as CSSProperties}>{key}</span>)}
+                </div>
+              ))}
+              <div className="about-spacebar" />
             </div>
-          ))}
-        </div>
-        <p className="readable-text mx-auto mt-6 max-w-3xl text-center text-base leading-relaxed text-[var(--color-text-secondary)]">
-          It’s a simple loop on purpose: test, find the gap, practice, repeat — with no subscription and
-          nothing to buy.
-        </p>
-      </section>
+            <div className="about-float-card about-float-speed"><span><Target size={17} /></span><strong>Speed + accuracy</strong><small>Track each session</small></div>
+            <div className="about-float-card about-float-learn"><span><GraduationCap size={17} /></span><strong>Learn by doing</strong></div>
+            <div className="about-visual-dots" aria-hidden="true">•••</div>
+          </div>
+        </section>
 
-      {/* Bottom CTA */}
-      <section
-        className="mt-14 rounded-[1.5rem] bg-[#EEF0FF] px-6 py-10 text-center sm:px-10 sm:py-12 dark:border dark:border-[#333340] dark:bg-[#1C1E2E]"
-        data-testid="about-cta"
-      >
-        <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl text-[#17171F] dark:text-white">
-          Ready to improve your English or Urdu typing?
-        </h2>
-        <p className="readable-text mx-auto mt-3 max-w-xl text-base leading-relaxed text-[#3A3A46] dark:text-[#9294B0]">
-          Start with a typing test or explore a guided lesson, then keep practising at your own pace.
-        </p>
-        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link
-            to="/test"
-            data-testid="about-cta-button"
-            className="inline-flex items-center gap-2 rounded-xl px-8 py-3.5 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98]"
-            style={{
-              background: 'linear-gradient(135deg, #4361EE 0%, #7C3AED 100%)',
-              boxShadow: '0 10px 26px -8px rgba(67, 97, 238, 0.55)',
-            }}
-          >
-            Take a Typing Test <ArrowRight size={18} />
-          </Link>
-          <Link
-            to="/lessons"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#4361EE]/30 bg-white/70 px-8 py-3.5 text-base font-bold text-[#4361EE] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.98] dark:bg-transparent dark:text-[#A5B4FF] dark:hover:bg-white/5"
-          >
-            <Play size={16} /> Explore the Lessons
-          </Link>
-        </div>
-      </section>
+        <section className="about-story-section" aria-labelledby="about-story-title">
+          <div className="about-section-heading">
+            <span className="about-section-eyebrow">Our Story</span>
+            <h2 id="about-story-title">Typing is a skill people can build</h2>
+            <p>Typeoye was created to make that learning process easier to start and easier to continue.</p>
+          </div>
+          <div className="about-story-grid">
+            <article className="about-story-main">
+              <span className="about-story-mark"><Lightbulb size={22} /></span>
+              <h3>Why Typeoye exists</h3>
+              <p>Many people learn to use a keyboard without being shown how to type comfortably. They develop habits by trial and error, such as searching for keys or looking down instead of building familiarity through regular practice.</p>
+              <p>Typeoye brings tests, structured lessons, focused exercises, and games together in one place. Learners can start with a quick session, understand what to practise next, and keep building confidence over time.</p>
+              <div className="about-story-callout"><span>Our approach</span><strong>Test a skill. Find a focus. Practise. Repeat.</strong></div>
+            </article>
+            <aside className="about-story-side">
+              <div className="about-story-side-icon"><Languages size={21} /></div>
+              <span className="about-side-label">Built for two languages</span>
+              <h3>English and Urdu typing, side by side.</h3>
+              <p>Typeoye offers English and Urdu tests, lessons, and practice. Signed-in learners can follow each language’s progress separately.</p>
+              <div className="about-language-pills"><span>English</span><span dir="rtl" lang="ur">اردو</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="about-purpose-grid" aria-label="Mission and vision">
+          <article className="about-purpose-card about-mission-card">
+            <span className="about-purpose-icon"><Target size={22} /></span>
+            <span className="about-section-eyebrow">Our Mission</span>
+            <h2>Make useful typing practice easy to access.</h2>
+            <p>Give learners practical ways to assess their typing, practise specific skills, and learn English or Urdu with clear next steps.</p>
+          </article>
+          <article className="about-purpose-card about-vision-card">
+            <span className="about-purpose-icon"><Sparkles size={22} /></span>
+            <span className="about-section-eyebrow">Our Vision</span>
+            <h2>Help more people feel capable at the keyboard.</h2>
+            <p>Support steady improvement through an approachable platform that brings learning, practice, and feedback together.</p>
+          </article>
+        </section>
+
+        <section className="about-features-section" aria-labelledby="about-features-title">
+          <div className="about-section-heading about-feature-heading">
+            <span className="about-section-eyebrow">What Typeoye Offers</span>
+            <h2 id="about-features-title">Tools for Every Step of Practice</h2>
+            <p>From your first speed check to steady practice and progress, Typeoye brings useful typing tools together for every stage of your learning journey.</p>
+          </div>
+          <div className="about-feature-grid">
+            {FEATURES.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <Link to={feature.to} className={`about-feature-card tone-${feature.tone}`} key={feature.title}>
+                  <span className="about-feature-visual" aria-hidden="true">
+                    <span className="about-feature-icon"><Icon size={29} strokeWidth={1.8} /></span>
+                    <FeaturePreview type={feature.visual} />
+                    <span className="about-feature-arrow"><ArrowRight size={16} /></span>
+                  </span>
+                  <span className="about-feature-copy">
+                    <strong>{feature.title}</strong>
+                    <span className="about-feature-description">{feature.description}</span>
+                    <span className="about-feature-link">Explore this tool <ChevronRight size={14} /></span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="about-benefits-section" aria-labelledby="about-benefits-title">
+          <div className="about-benefits-intro">
+            <span className="about-section-eyebrow">Why Choose Typeoye?</span>
+            <h2>Make each practice session count.</h2>
+            <p>Typing improves with consistent, intentional practice. Typeoye gives you ways to check your skills and decide where to focus next.</p>
+            <Link to="/how-it-works" className="about-text-link">See how it works <ArrowRight size={15} /></Link>
+          </div>
+          <div className="about-benefit-list">
+            {BENEFITS.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return <article className="about-benefit" key={benefit.title}><span className="about-benefit-number">0{index + 1}</span><span className="about-benefit-icon"><Icon size={19} /></span><div><h3>{benefit.title}</h3><p>{benefit.description}</p></div></article>;
+            })}
+          </div>
+        </section>
+
+        <section className="about-founder-section" aria-labelledby="about-founder-title">
+          <div className="about-founder-art" aria-hidden="true"><div className="about-founder-avatar">SA</div><span className="about-founder-orbit about-founder-orbit-one" /><span className="about-founder-orbit about-founder-orbit-two" /><span className="about-founder-spark"><Sparkles size={17} /></span></div>
+          <div className="about-founder-copy">
+            <span className="about-section-eyebrow">Meet the Founder</span>
+            <h2 id="about-founder-title">Shahzaib Akbar</h2>
+            <span className="about-founder-role">Founder of Typeoye</span>
+            <p>Shahzaib Akbar created and continues to develop Typeoye around a simple idea: everyone should have an accessible way to build better typing skills. The platform brings free online tests, practice exercises, guided lessons, and other typing tools together to help people learn, practise, and keep making progress at their own pace.</p>
+          </div>
+        </section>
+
+        <section className="about-audience-section" aria-labelledby="about-audience-title">
+          <div className="about-section-heading">
+            <span className="about-section-eyebrow">Who Can Use Typeoye?</span>
+            <h2 id="about-audience-title">A useful place to practise, wherever you’re starting.</h2>
+            <p>Typeoye is designed for anyone who wants to become more comfortable typing.</p>
+          </div>
+          <div className="about-audience-grid">
+            {AUDIENCES.map((audience) => {
+              const Icon = audience.icon;
+              return <article className="about-audience-card" key={audience.title}><span><Icon size={20} /></span><h3>{audience.title}</h3><p>{audience.description}</p></article>;
+            })}
+          </div>
+        </section>
+
+        <section className="about-cta" aria-labelledby="about-cta-title">
+          <div className="about-cta-decoration" aria-hidden="true"><span /><span /><span /></div>
+          <div className="about-cta-content"><span className="about-cta-kicker"><Award size={15} /> Your next keystroke is a start</span><h2 id="about-cta-title">Start Improving Your Typing Skills Today</h2><p>Take a short typing test or choose a practice session and build from there.</p><div className="about-cta-actions"><Link to="/test" className="about-button about-button-light">Take a Typing Test <ArrowRight size={17} /></Link><Link to="/practice" className="about-button about-button-outline">Start Practising</Link></div></div>
+          <div className="about-cta-mark" aria-hidden="true"><Logo size={44} wordmarkSize={25} /></div>
+        </section>
+      </div>
     </main>
   );
 }

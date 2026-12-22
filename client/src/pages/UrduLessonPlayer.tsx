@@ -30,7 +30,7 @@ import type { CourseLesson, EngineResult, Exercise, Lesson, LessonProgress } fro
 export default function UrduLessonPlayer() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, settings } = useAuthStore();
   const cached = urduLessonService.getLessonCached(id);
   const [lesson, setLesson] = useState<Lesson | null>(cached?.lesson || null);
   const [exercises, setExercises] = useState<Exercise[]>(cached?.exercises || []);
@@ -188,6 +188,7 @@ export default function UrduLessonPlayer() {
     onComplete,
     extendContent: false,
     mapKey: (event: KeyboardEvent) => urduKeyFromEvent(event, { urduNumerals: true }),
+    soundEnabled: settings?.soundEnabled ?? false,
   });
 
   // Mobile typing: tapping the text area focuses a hidden capture input so

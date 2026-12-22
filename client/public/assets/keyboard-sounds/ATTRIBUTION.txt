@@ -1,0 +1,5 @@
+Sound pack: SteelSeries Apex 3 TKL / “Thocky Keyboard”
+Creator: Nqdv
+Source: https://mechvibes.com/sound-packs/thocky-keyboard
+License: CC0 (public domain dedication; attribution is not required)
+Files: audio.ogg and config.json are the source recording and its per-key sample timing map.

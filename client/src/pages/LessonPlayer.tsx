@@ -165,7 +165,7 @@ export default function LessonPlayer() {
     }
   }, [lesson, currentExercise, isAuthenticated]);
 
-  const engine = useTypingEngine({ text: currentExercise?.content ?? '', durationSeconds: 999999, onComplete, extendContent: false });
+  const engine = useTypingEngine({ text: currentExercise?.content ?? '', durationSeconds: 999999, onComplete, extendContent: false, soundEnabled: settings?.soundEnabled ?? false });
 
   // Mobile typing: tapping the text area focuses a hidden capture input so
   // the phone keyboard opens; its characters reach the engine via pressKey.

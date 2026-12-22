@@ -139,6 +139,7 @@ export default function PracticeSession() {
     durationSeconds: exercise?.duration ?? duration,
     onComplete,
     extendContent: true,
+    soundEnabled: settings?.soundEnabled ?? false,
   });
 
   // Mobile typing: tapping the text area focuses a hidden capture input so

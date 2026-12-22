@@ -11,6 +11,7 @@ import { XP_VALUES, awardXp } from '../services/gamification.service';
 import { getVariantsFor } from '../services/lessonContent.service';
 import { sendSuccess, sendError } from '../utils/response';
 import type { LessonLanguage } from '../models/Lesson';
+import { createInAppNotification, notifyVerifiedSession } from '../services/notification.service';
 
 type CourseLanguage = LessonLanguage;
 
@@ -183,6 +184,15 @@ export async function completeExercise(req: Request, res: Response): Promise<voi
     // language an Urdu lesson could unlock an English achievement.
     const achievementLanguage: 'en' | 'ur' = res.locals['language'] === 'ur' ? 'ur' : 'en';
     const newAchievements = await checkAndAwardAchievements(req.user!._id, achievementLanguage);
+    const notificationEvents: Promise<unknown>[] = [notifyVerifiedSession(req.user!._id, achievementLanguage, stats.wpm, newAchievements)];
+    if (justCompleted) notificationEvents.push(createInAppNotification(req.user!._id, {
+      type: 'milestone',
+      title: 'Lesson completed',
+      message: `You completed ${lesson.title}. Keep building your progress.`,
+      href: achievementLanguage === 'ur' ? '/progress/urdu/learn' : '/progress/learn',
+      dedupeKey: `lesson-completed:${achievementLanguage}:${lesson._id.toString()}`,
+    }));
+    await Promise.allSettled(notificationEvents);
     const achievementBonus = newAchievements.reduce((sum, a) => sum + a.xpReward, 0);
     xpEarned += achievementBonus;
 

@@ -7,9 +7,10 @@ import LessonProgress from '../models/LessonProgress';
 import PlatformSetting from '../models/PlatformSetting';
 import { deriveCurrentLearnLevel } from '../services/session.service';
 import { sendSuccess, sendError } from '../utils/response';
+import { leaderboardRange, rankLeaderboardRows, selectLeaderboardRows, type LeaderboardPeriod } from '../services/leaderboard.rules';
 
 const PERIODS = ['global', 'daily', 'weekly', 'monthly'] as const;
-export type LeaderboardPeriod = (typeof PERIODS)[number];
+export type { LeaderboardPeriod } from '../services/leaderboard.rules';
 
 const DEFAULT_MIN_ACCURACY = 90;
 const DEFAULT_TOP_LIMIT = 50;
@@ -42,22 +43,13 @@ interface RankedEntry {
   createdAt: Date;
 }
 
-function periodSince(period: LeaderboardPeriod): Date | null {
-  if (period === 'global') return null;
-  const days = period === 'daily' ? 1 : period === 'weekly' ? 7 : 30;
-  const since = new Date();
-  since.setHours(0, 0, 0, 0);
-  since.setDate(since.getDate() - days);
-  return since;
-}
-
-function baseMatch(since: Date | null, minAccuracy: number): Record<string, unknown> {
+function baseMatch(range: ReturnType<typeof leaderboardRange>, minAccuracy: number): Record<string, unknown> {
   const match: Record<string, unknown> = {
     userId: { $exists: true, $ne: null },
     accuracy: { $gte: minAccuracy },
     mode: { $in: LEADERBOARD_MODES },
   };
-  if (since) match.createdAt = { $gte: since };
+  if (range) match.createdAt = { $gte: range.start, $lt: range.end };
   return match;
 }
 
@@ -66,10 +58,10 @@ function baseMatch(since: Date | null, minAccuracy: number): Record<string, unkn
  * accuracy). Only signed-in users are ranked - guest activity is never stored
  * and never appears on the leaderboard.
  */
-async function buildRankedEntries(since: Date | null, minAccuracy: number): Promise<RankedEntry[]> {
+async function buildRankedEntries(range: ReturnType<typeof leaderboardRange>, minAccuracy: number): Promise<RankedEntry[]> {
   const rows = await TypingResult.aggregate([
-    { $match: baseMatch(since, minAccuracy) },
-    { $sort: { wpm: -1, createdAt: 1 } },
+    { $match: baseMatch(range, minAccuracy) },
+    { $sort: { wpm: -1, createdAt: 1, _id: 1 } },
     {
       $group: {
         _id: '$userId',
@@ -79,16 +71,9 @@ async function buildRankedEntries(since: Date | null, minAccuracy: number): Prom
         createdAt: { $first: '$createdAt' },
       },
     },
-    { $sort: { wpm: -1, createdAt: 1 } },
   ]);
 
-  return rows.map((row, idx) => ({
-    rank: idx + 1,
-    userId: row.userId,
-    wpm: row.wpm,
-    accuracy: row.accuracy,
-    createdAt: row.createdAt,
-  }));
+  return rankLeaderboardRows(rows);
 }
 
 export async function getLeaderboard(req: Request, res: Response): Promise<void> {
@@ -98,20 +83,20 @@ export async function getLeaderboard(req: Request, res: Response): Promise<void>
     const limit = Math.min(config.topLimit, parseInt(req.query['limit'] as string) || config.topLimit);
 
     if (!PERIODS.includes(rawPeriod as LeaderboardPeriod)) {
-      sendError(res, 'Invalid period. Use global, weekly, or monthly', 400);
+      sendError(res, 'Invalid period. Use global, daily, weekly, or monthly', 400);
       return;
     }
     const period = rawPeriod as LeaderboardPeriod;
-    const since = periodSince(period);
+    const since = leaderboardRange(period);
 
     const ranked = await buildRankedEntries(since, config.minAccuracy);
-    const top = ranked.slice(0, limit);
+    const currentUserId = req.user?._id?.toString();
+    const { top, me: meEntry } = selectLeaderboardRows(ranked, limit, currentUserId);
 
     // Enrich with user info.
     const topIds = top
       .map((e) => e.userId)
       .filter((id): id is NonNullable<typeof id> => id != null);
-    const currentUserId = req.user?._id?.toString();
     const allIds =
       currentUserId && !topIds.some((id) => String(id) === currentUserId)
         ? [...topIds, currentUserId]
@@ -160,7 +145,6 @@ export async function getLeaderboard(req: Request, res: Response): Promise<void>
     // rank, ties and period filtering are always consistent with what is shown.
     let me: Record<string, unknown> | null = null;
     if (currentUserId) {
-      const meEntry = ranked.find((entry) => String(entry.userId) === currentUserId);
       if (meEntry) {
         const myUser = userMap.get(currentUserId);
         const myProfile = profileMap.get(currentUserId);
@@ -176,7 +160,7 @@ export async function getLeaderboard(req: Request, res: Response): Promise<void>
       }
     }
 
-    sendSuccess(res, { leaderboard, period, me });
+    sendSuccess(res, { leaderboard, period, me, minAccuracy: config.minAccuracy, timeZone: 'UTC' });
   } catch (err) {
     console.error('getLeaderboard error:', err);
     sendError(res, 'Failed to fetch leaderboard', 500);

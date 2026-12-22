@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Dumbbell, Target } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Award, BookOpen, Check, ChevronDown, Clock3, FileText, Gauge, Keyboard, Lightbulb, MousePointer2, Swords, Target, Trophy, TrendingUp, Zap } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { practiceService } from '../services/practice.service';
 import { useAuthStore } from '../store/authStore';
 import { PRACTICE_TYPES } from '../data/practiceTypes';
 import type { PracticeRecommendation } from '../types';
 import { useSeo } from '../hooks/useSeo';
-
-/* ── Helpers used by the recommended-session band ───────────────────────── */
+import './Practice.css';
+import './PracticeChoiceCards.css';
 
 function formatDuration(seconds: number): string {
   if (seconds < 60) return `${Math.max(1, Math.round(seconds))} sec`;
@@ -22,7 +22,66 @@ const DIFF_LABEL: Record<string, string> = {
   advanced: 'Advanced',
 };
 
-/* ════════════════════════════════════════════════════════════════════════ */
+const practiceExplanations = [
+  ['Character', 'Build confidence with individual letters and the keys you find difficult.'],
+  ['Combination', 'Practise common letter pairs and transitions to make each movement smoother.'],
+  ['Words', 'Develop a steady rhythm with useful, frequently typed words.'],
+  ['Sentences', 'Work on natural spacing, punctuation and a comfortable typing flow.'],
+  ['Paragraphs', 'Build concentration and consistency over longer passages.'],
+  ['Quick Practice', 'Get a focused session shaped by your recent practice performance.'],
+  ['Custom Text', 'Use your own notes or any text you want to practise typing.'],
+];
+
+const tips = [
+  'Learn proper finger placement and return to the home row between reaches.',
+  'Focus on accuracy before speed; clean keystrokes build reliable rhythm.',
+  'Practise regularly in short, focused sessions.',
+  'Keep your eyes on the text instead of looking down at the keyboard.',
+  'Use a comfortable posture with relaxed shoulders and wrists.',
+  'Increase the difficulty gradually as your accuracy becomes consistent.',
+];
+
+const faqs = [
+  { question: 'How can I practice English typing online for free?', answer: 'Choose a drill on this page and start a session. You can practise letters, combinations, words, sentences, paragraphs, or your own text without paying. Signing in lets you save sessions and follow your progress.' },
+  { question: 'Which typing practice should beginners start with?', answer: 'Start with Character or Words at an easy difficulty. These drills let you get comfortable with key positions and build accuracy before moving on to longer sentences and paragraphs.' },
+  { question: 'How can I improve my typing speed?', answer: 'Practise consistently, keep your eyes on the screen, and repeat the key patterns that slow you down. Build accuracy first, then gradually increase your pace.' },
+  { question: 'Why is typing accuracy important?', answer: 'Accurate typing means less time spent correcting mistakes. It also helps you build a steady rhythm that can support faster, more dependable typing.' },
+  { question: 'What is the difference between word and paragraph practice?', answer: 'Word practice focuses on short, common words and rhythm. Paragraph practice uses longer passages to build focus, stamina, spacing, and consistency.' },
+  { question: 'How often should I practice typing?', answer: 'A short session most days is a practical routine. Even 10 focused minutes can help you build familiarity when you keep practising regularly.' },
+  { question: 'Can custom text help improve typing skills?', answer: 'Yes. Custom text lets you practise material that matters to you, such as class notes or work documents, while building accuracy on familiar vocabulary.' },
+];
+
+const relatedPages = [
+  { title: 'English Typing Test', description: 'Check your speed and accuracy with a timed test.', to: '/test', icon: Keyboard },
+  { title: 'English Typing Learn', description: 'Build touch-typing technique with guided lessons.', to: '/lessons', icon: BookOpen },
+  { title: 'Typing Progress', description: 'Review your typing history and performance.', to: '/progress', icon: TrendingUp },
+  { title: 'Typing Resources', description: 'Browse keyboard layouts and typing guides.', to: '/resources/keyboard-layouts', icon: FileText },
+  { title: 'Typing Challenge', description: 'Join a typing challenge and test your skills.', to: '/challenge', icon: Swords },
+  { title: 'Achievements', description: 'See badges earned through your practice.', to: '/progress/achievements', icon: Trophy },
+];
+
+function PracticeIllustration() {
+  return (
+    <div className="practice-hero-art" aria-label="Typing speed dashboard illustration">
+      <div className="practice-art-orbit practice-art-orbit-one" />
+      <div className="practice-art-orbit practice-art-orbit-two" />
+      <div className="practice-art-spark practice-art-spark-one">✦</div>
+      <div className="practice-art-spark practice-art-spark-two">✦</div>
+      <div className="practice-art-laptop">
+        <div className="practice-art-screen">
+          <div className="practice-art-brand"><span className="practice-art-brand-mark"><Keyboard size={15} /></span><span>Typeoye</span></div>
+          <div className="practice-art-screen-title">Type Better,<br /><b>Type Faster</b></div>
+          <div className="practice-art-lines"><i /><i /><i /></div>
+          <div className="practice-art-keyboard"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+        </div>
+        <div className="practice-art-laptop-base"><span /></div>
+      </div>
+      <div className="practice-art-gauge"><span className="practice-gauge-icon"><Gauge size={18} /></span><span><small>Typing speed</small><b>Getting faster</b></span><span className="practice-gauge-ring"><i /></span></div>
+      <div className="practice-art-wpm"><span><TrendingUp size={15} /></span><small>YOUR PRACTICE</small><strong>WPM</strong><div><i /><i /><i /><i /><i /><i /><i /></div></div>
+      <div className="practice-art-trophy"><Trophy size={21} /></div>
+    </div>
+  );
+}
 
 export default function Practice() {
   useSeo({
@@ -37,200 +96,123 @@ export default function Practice() {
   useEffect(() => {
     if (!isAuthenticated) return;
     practiceService.getOverview()
-      .then(({ recommendation: r }) => {
-        setRecommendation(r);
-      })
+      .then(({ recommendation: nextRecommendation }) => setRecommendation(nextRecommendation))
       .catch(() => undefined);
   }, [isAuthenticated]);
 
-  const recommendedType = recommendation ? PRACTICE_TYPES.find((t) => t.slug === recommendation.type) : undefined;
+  const recommendedType = recommendation ? PRACTICE_TYPES.find((type) => type.slug === recommendation.type) : undefined;
 
   return (
-    <PageWrapper title="Free Typing Practice" description="Improve your typing speed, typing accuracy, and touch typing skills with focused practice." icon={Target} dotGrid fullWidth descriptionAlignLeft className="py-10">
-      <div className="max-w-[106.25rem] mx-auto w-full">
-
-        {/* ── Practice modes ───────────────────────────────────────────── */}
-        <section className="mb-8">
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(67, 97, 238, 0.14), rgba(139, 92, 246, 0.14))', color: 'var(--color-accent)' }}>
-              <Dumbbell size={17} />
+    <PageWrapper noHeader fullWidth manageTitle={false} className="practice-page-wrap">
+      <div className="practice-page">
+        <div className="practice-shell">
+          <section className="practice-hero" aria-labelledby="practice-page-title">
+            <div className="practice-hero-copy">
+              <span className="practice-eyebrow"><Keyboard size={15} /> Typeoye Practice</span>
+              <h1 id="practice-page-title">Free English Typing Practice Online</h1>
+              <p>Improve your typing speed, accuracy and touch typing skills with focused English typing exercises.</p>
+              <button className="practice-primary-button" onClick={() => navigate('/practice/character')}>
+                Start Practicing Now <ArrowRight size={17} />
+              </button>
+              <div className="practice-hero-note"><Check size={15} /> Free focused drills for every skill level</div>
             </div>
-            <div>
-              <h2 className="text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>Choose your drill</h2>
-              <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>Pick a skill to focus on, repeat it freely, or let recent performance guide the session.</p>
-            </div>
-          </div>
+            <PracticeIllustration />
+          </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {PRACTICE_TYPES.map(({ key, slug, label, desc, icon: Icon, badge }) => {
-              return (
+          <section className="practice-choose" aria-labelledby="practice-options-title">
+            <div className="practice-section-heading">
+              <span className="practice-section-icon"><Target size={19} /></span>
+              <span className="practice-section-kicker">Find your focus</span>
+              <h2 id="practice-options-title">Choose Your Practice</h2>
+              <p>Select a practice type below to start improving your typing skills.</p>
+            </div>
+            <div className="practice-card-grid">
+              {PRACTICE_TYPES.map(({ key, slug, label, desc, icon: Icon }) => (
                 <button
                   key={key}
+                  type="button"
                   onClick={() => navigate(`/practice/${slug}`)}
-                  className="tt-practice-card group relative flex items-center gap-3 p-4 rounded-xl text-left border border-[var(--color-border)]"
+                  className={`practice-option-card${slug === 'custom' ? ' practice-option-card-wide' : ''}${slug === 'quick' ? ' practice-option-card-quick' : ''}`}
                 >
-                  <span
-                    className="flex items-center justify-center rounded-lg shrink-0 transition-all duration-200 ease-out group-hover:bg-[linear-gradient(135deg,#4F46E5,#7C6EF2)]"
-                    style={{ width: '2.5rem', height: '2.5rem', backgroundColor: 'var(--color-accent-light)' }}
-                  >
-                    <Icon size={18} className="transition-colors duration-200 text-[var(--color-accent-text)] group-hover:text-white" />
+                  <span className={`practice-option-icon practice-option-icon-${slug}`}><Icon size={21} /></span>
+                  <span className="practice-option-copy">
+                    <span className="practice-option-title-row"><strong>{label}</strong>{slug === 'quick' && <em>RECOMMENDED</em>}</span>
+                    <span className="practice-option-description">{desc.replace(/\.$/, '')}.</span>
                   </span>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-semibold leading-tight transition-colors duration-200 text-[var(--color-text-primary)] group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FF]">{label}</p>
-                      {badge && (
-                        <span
-                          className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[0.5625rem] font-bold uppercase tracking-wide ${
-                            badge === 'Smart'
-                              ? 'bg-[#dbeafe] text-[#2563eb] dark:bg-blue-950 dark:text-blue-200'
-                              : 'bg-[#ede9fe] text-[#7c3aed] dark:bg-purple-950 dark:text-purple-200'
-                          }`}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[0.6875rem] mt-0.5 leading-snug" style={{ color: 'var(--color-text-secondary)' }}>{desc}</p>
-                  </div>
-                  <ArrowRight
-                    size={15}
-                    className="shrink-0 transition-all duration-200 text-[var(--color-text-muted)] group-hover:text-[#4F46E5] dark:group-hover:text-[#A5B4FF] group-hover:translate-x-[0.1875rem]"
-                  />
+                  <ArrowRight className="practice-option-arrow" size={19} />
                 </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── Recommended session / continue practicing ────────────────── */}
-        {isAuthenticated && recommendation && recommendedType && (
-          <section
-            className="rounded-2xl p-5 sm:p-6 relative overflow-hidden"
-            style={{ border: '1px solid rgba(67, 97, 238, 0.25)', boxShadow: '0 16px 36px -18px rgba(67, 97, 238, 0.55)' }}
-            data-testid="recommended-session"
-          >
-            <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[inherit]" aria-hidden="true">
-              <span className="navbar-gradient-circle w-48 h-48 -right-16 -top-24" />
-              <span className="navbar-gradient-circle w-36 h-36 -left-12 -bottom-20" style={{ opacity: 0.5 }} />
-            </div>
-            <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center flex-none"
-                style={{ background: 'linear-gradient(135deg, #4361EE, #8B5CF6)', color: '#fff', boxShadow: '0 8px 18px -8px rgba(99, 102, 241, 0.8)' }}
-              >
-                <recommendedType.icon size={22} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[0.625rem] font-bold uppercase tracking-widest" style={{ color: '#A5B4FF' }}>Continue practicing</p>
-                <h3 className="text-lg font-extrabold text-white mt-0.5">
-                  {recommendedType.label}
-                </h3>
-                <p className="text-sm text-white/80 mt-0.5">
-                  {DIFF_LABEL[recommendation.difficulty] ?? 'Adaptive'} · {formatDuration(recommendation.duration)}
-                  {recommendation.focusKeys.length > 0 && (
-                    <span className="ml-1">· focus {recommendation.focusKeys.slice(0, 4).map((k) => k.toUpperCase()).join(' ')}</span>
-                  )}
-                </p>
-              </div>
-              <button
-                onClick={() => navigate(`/practice/${recommendation.type}`)}
-                className="flex-none btn px-5 py-2.5 rounded-full text-sm font-bold"
-                style={{ background: 'linear-gradient(135deg, #4361EE, #8B5CF6)', color: '#fff', boxShadow: '0 6px 18px rgba(67, 97, 238, 0.4)' }}
-              >
-                Start practice <ArrowRight size={15} className="inline-block ml-1" />
-              </button>
+              ))}
             </div>
           </section>
-        )}
 
-        {/* ── Visible guide content (AdSense content-depth preview) ─────── */}
-        <section
-          className="mt-8 sm:mt-10 rounded-3xl border bg-[var(--color-card)] px-5 sm:px-6 py-6"
-          style={{ borderColor: 'var(--color-border)', boxShadow: '0 10px 28px -20px rgba(23, 23, 31, 0.28)' }}
-        >
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>
-            Guide
-          </p>
-          <h2 className="mt-1 text-lg sm:text-xl font-bold" style={{ color: 'var(--color-text-primary)' }}>
-            Why typing practice works — and how to do it properly
-          </h2>
-          <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
-            <p>
-              A typing test tells you where you stand; practice is what actually moves the number. Every
-              drill on this page is built around one idea — deliberate repetition. When you type the same
-              keys, pairs and words again and again with your full attention on them, your fingers learn
-              the keyboard map until finding a key no longer requires thought or a glance down. That is
-              when speed rises on its own: not because you are trying to type faster, but because the
-              pauses between keystrokes disappear.
-            </p>
-            <p>
-              <strong>Accuracy before speed.</strong> The most common mistake beginners make is rushing.
-              Fast, sloppy typing trains sloppy habits, and every error costs more time to fix than it
-              saved. Work at a pace where you can type a full drill with very few mistakes, even if that
-              feels slow at first. Once a drill feels easy at high accuracy, your pace will climb
-              naturally — and it will stay climbed, because it is built on correct movements rather than
-              lucky ones.
-            </p>
-            <p>
-              <strong>Short, regular sessions beat long, rare ones.</strong> Ten to fifteen focused
-              minutes a day will improve your typing more than a single exhausting hour once a week.
-              Typing is a motor skill, like playing an instrument: your hands consolidate what they
-              practised between sessions, so daily contact with the keyboard matters more than session
-              length. Pick one drill, repeat it two or three times, note the keys that caused your
-              errors, and stop while you are still typing well.
-            </p>
-            <p>
-              <strong>How a good practice session runs.</strong> Start with the drill that targets your
-              weakest area — Character for individual problem keys, Combination for awkward letter pairs,
-              Words and Sentences for rhythm, Paragraphs for stamina. Set a duration you can complete
-              with full focus, type it through, then read your results honestly: your words per minute
-              matter, but your accuracy and your repeated error keys tell you what to practise next.
-              Signing in saves every session, so your history builds into a clear picture of your
-              progress over days and weeks.
-            </p>
-            <p>
-              <strong>Practice, test, or lessons — which do you need?</strong> If you have never learned
-              where the keys are, begin with the Learn course, which teaches finger placement step by
-              step. If you already type but want to get faster and cleaner, you are in the right place:
-              practice is the training ground. And when you want an official measure of where you stand,
-              take a timed typing test. Most people improve fastest by mixing all three — lessons for
-              technique, practice for training, and a weekly test to prove the training is working.
-            </p>
+          {isAuthenticated && recommendation && recommendedType && (
+            <section className="practice-recommendation" data-testid="recommended-session" aria-label="Recommended practice session">
+              <span className="practice-recommendation-icon"><Zap size={22} /></span>
+              <div className="practice-recommendation-copy">
+                <span>Picked for your recent practice</span>
+                <h2>{recommendedType.label}</h2>
+                <p>{DIFF_LABEL[recommendation.difficulty] ?? 'Adaptive'} <i>·</i> {formatDuration(recommendation.duration)}{recommendation.focusKeys.length > 0 && <> <i>·</i> Focus: {recommendation.focusKeys.slice(0, 4).map((key) => key.toUpperCase()).join(' ')}</>}</p>
+              </div>
+              <button type="button" onClick={() => navigate(`/practice/${recommendation.type}`)} className="practice-recommendation-button">Continue <ArrowRight size={16} /></button>
+            </section>
+          )}
+
+          <div className="practice-info-grid">
+            <section className="practice-info-card practice-why-card">
+              <div className="practice-info-heading"><span className="practice-info-icon practice-info-icon-blue"><Trophy size={19} /></span><span><small>Build a lasting skill</small><h2>Why Practice English Typing?</h2></span></div>
+              <p>Focused typing practice helps your fingers learn familiar key movements, so you can spend less attention searching for letters and more on what you want to say. With regular sessions, you can improve speed, make fewer mistakes, feel more confident at the keyboard, and get everyday writing done more comfortably.</p>
+              <div className="practice-target-art" aria-hidden="true"><span className="practice-target-ring practice-target-ring-one" /><span className="practice-target-ring practice-target-ring-two" /><span className="practice-target-ring practice-target-ring-three" /><Target size={28} /><span className="practice-target-trophy"><Award size={20} /></span></div>
+              <div className="practice-benefit-pills"><span><Check size={14} /> Better accuracy</span><span><Check size={14} /> Steadier rhythm</span><span><Check size={14} /> More confidence</span></div>
+            </section>
+
+            <section className="practice-info-card">
+              <div className="practice-info-heading"><span className="practice-info-icon practice-info-icon-violet"><Keyboard size={19} /></span><span><small>Seven ways to train</small><h2>Different Types of Typing Practice</h2></span></div>
+              <ul className="practice-explanation-list">
+                {practiceExplanations.map(([title, description]) => <li key={title}><span><Check size={14} /></span><p><strong>{title}</strong>{description}</p></li>)}
+              </ul>
+            </section>
+
+            <section className="practice-info-card">
+              <div className="practice-info-heading"><span className="practice-info-icon practice-info-icon-sky"><Lightbulb size={19} /></span><span><small>Small habits, steady gains</small><h2>Tips to Improve English Typing Speed</h2></span></div>
+              <ul className="practice-tips-list">
+                {tips.map((tip, index) => <li key={tip}><span>{String(index + 1).padStart(2, '0')}</span><p>{tip}</p></li>)}
+              </ul>
+              <div className="practice-hands-art" aria-label="Illustration of a keyboard and hands"><div className="practice-hands-spark practice-hands-spark-one">✦</div><div className="practice-hand-shape practice-hand-left"><i /><i /><i /><i /><b /></div><div className="practice-hand-shape practice-hand-right"><i /><i /><i /><i /><b /></div><div className="practice-mini-keyboard">{Array.from({ length: 21 }, (_, index) => <i key={index} />)}</div><MousePointer2 size={19} className="practice-hand-pointer" /></div>
+            </section>
+
+            <section className="practice-info-card practice-speed-card">
+              <div className="practice-info-heading"><span className="practice-info-icon practice-info-icon-green"><Gauge size={19} /></span><span><small>Read your results</small><h2>Speed and Accuracy Explained</h2></span></div>
+              <p><strong>WPM</strong> means words per minute. It is a simple way to describe how quickly you type during a practice session.</p>
+              <p><strong>Accuracy</strong> is the share of your typed characters that match the practice text. It helps show how cleanly you are typing.</p>
+              <p>Both measures matter: a comfortable pace with good accuracy gives you a dependable foundation to build on.</p>
+              <div className="practice-accuracy-visual"><div className="practice-accuracy-ring"><span><Check size={20} /><small>accuracy</small></span></div><div className="practice-accuracy-caption"><span><TrendingUp size={17} /> Progress you can build</span><p>Keep a steady pace. Precision comes first.</p><div><i /><i /><i /><i /><i /><i /><i /></div></div></div>
+            </section>
           </div>
 
-          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
-            Five habits that make practice count
-          </h3>
-          <ul className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed list-disc pl-5" style={{ color: 'var(--color-text-secondary)' }}>
-            <li>Keep your fingers on the home row — A S D F and J K L ; — and return them there after every key.</li>
-            <li>Look at the screen, not the keyboard; the bumps on F and J exist so your hands can find home by touch.</li>
-            <li>Sit with your back supported, feet flat, and wrists floating rather than resting on the desk edge.</li>
-            <li>Repeat the same drill until it feels smooth before moving on — repetition is where the learning happens.</li>
-            <li>Track accuracy alongside speed, and celebrate small gains: two extra correct words per minute is real progress.</li>
-          </ul>
+          <section className="practice-faq" aria-labelledby="practice-faq-title">
+            <div className="practice-faq-heading"><span><Clock3 size={17} /> Helpful answers</span><h2 id="practice-faq-title">Frequently Asked Questions</h2><p>Quick guidance to help you make the most of every practice session.</p></div>
+            <div className="practice-faq-grid">
+              {faqs.map(({ question, answer }) => <details className="practice-faq-item" key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>)}
+            </div>
+          </section>
 
-          <h3 className="mt-6 text-base font-bold" style={{ color: 'var(--color-text-primary)' }}>
-            Practice questions, answered
-          </h3>
-          <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed [&_strong]:text-[var(--color-text-primary)]" style={{ color: 'var(--color-text-secondary)' }}>
-            <p>
-              <strong>How long should I practise each day?</strong> Ten to fifteen minutes of focused
-              practice a day is enough for steady progress. Two shorter sessions are better than one long
-              one, and consistency over weeks matters far more than any single session.
-            </p>
-            <p>
-              <strong>Which drill should a beginner start with?</strong> Start with Character and Words
-              at the beginner difficulty. They build clean key habits without overwhelming you, and you
-              can move to Sentences and Paragraphs as your accuracy settles.
-            </p>
-            <p>
-              <strong>Is typing practice free here?</strong> Yes — every drill on this page is free, with
-              or without an account. Creating a free account simply saves your results so you can track
-              your speed and accuracy over time.
-            </p>
-          </div>
-        </section>
-
+          <section className="practice-related" aria-labelledby="practice-related-title">
+            <div className="practice-related-heading">
+              <span>Keep building your skills</span>
+              <h2 id="practice-related-title">Explore More on Typeoye</h2>
+              <p>Discover more tools and resources to improve your English typing skills.</p>
+            </div>
+            <div className="practice-related-grid">
+              {relatedPages.map(({ title, description, to, icon: Icon }, index) => (
+                <Link className={`practice-related-card practice-related-card-${index + 1}`} to={to} key={to} title={title}>
+                  <span className="practice-related-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.9} /></span>
+                  <span className="practice-related-copy"><strong>{title}</strong><span>{description}</span></span>
+                  <span className="practice-related-action"><span>Explore</span><ArrowRight className="practice-related-arrow" size={16} aria-hidden="true" /></span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </PageWrapper>
   );

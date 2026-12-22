@@ -6,6 +6,7 @@ import path from 'path';
 import User from '../models/User';
 import Profile from '../models/Profile';
 import Settings from '../models/Settings';
+import Notification from '../models/Notification';
 import { getUserAchievements } from '../services/achievement.service';
 import { getProfileStats } from '../services/session.service';
 import { syncProfileLevel } from '../services/gamification.service';
@@ -23,12 +24,28 @@ export const updateSettingsSchema = z.object({
   wordCount: z.number().min(10).max(100).optional(),
   includeNumbers: z.boolean().optional(),
   includePunctuation: z.boolean().optional(),
+  defaultLanguage: z.enum(['en', 'ur']).optional(),
+  typingFeedbackEnabled: z.boolean().optional(),
+  notifications: z.object({
+    achievements: z.boolean().optional(),
+    dailyPracticeReminder: z.boolean().optional(),
+    streakReminder: z.boolean().optional(),
+    progressMilestones: z.boolean().optional(),
+    challengeUpdates: z.boolean().optional(),
+    reminderTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
+    timezone: z.string().min(1).max(64).optional(),
+  }).partial().optional(),
 });
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
-  newPassword: z.string().min(8, 'New password must be at least 8 characters'),
+  newPassword: strongPassword,
 });
+
+export const updateMyProfileSchema = z.object({
+  displayName: z.string().trim().min(1).max(50).optional(),
+  bio: z.string().trim().max(300).optional(),
+}).refine((value) => Object.keys(value).length > 0, 'Provide at least one profile field');
 
 export const setPasswordSchema = z.object({
   newPassword: strongPassword,
@@ -120,9 +137,15 @@ export async function updateSettings(req: Request, res: Response): Promise<void>
     const user = req.user!;
     const updates = req.body as z.infer<typeof updateSettingsSchema>;
 
+    const set: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(updates)) {
+      if (key === 'notifications' && value && typeof value === 'object') {
+        for (const [preference, setting] of Object.entries(value)) set[`notifications.${preference}`] = setting;
+      } else set[key] = value;
+    }
     const settings = await Settings.findOneAndUpdate(
       { userId: user._id },
-      { $set: updates },
+      { $set: set, $setOnInsert: { userId: user._id } },
       { new: true, upsert: true }
     );
 
@@ -130,6 +153,58 @@ export async function updateSettings(req: Request, res: Response): Promise<void>
   } catch (err) {
     console.error('updateSettings error:', err);
     sendError(res, 'Failed to update settings', 500);
+  }
+}
+
+export async function updateMyProfile(req: Request, res: Response): Promise<void> {
+  try {
+    const updates = req.body as z.infer<typeof updateMyProfileSchema>;
+    const profile = await Profile.findOneAndUpdate(
+      { userId: req.user!._id },
+      { $set: updates },
+      { new: true, runValidators: true }
+    );
+    if (!profile) { sendError(res, 'Profile not found', 404); return; }
+    sendSuccess(res, { profile });
+  } catch (err) {
+    console.error('updateMyProfile error:', err);
+    sendError(res, 'Failed to update profile', 500);
+  }
+}
+
+export async function getMyNotifications(req: Request, res: Response): Promise<void> {
+  try {
+    const notifications = await Notification.find({ userId: req.user!._id }).sort({ createdAt: -1 }).limit(30).lean();
+    const unreadCount = await Notification.countDocuments({ userId: req.user!._id, readAt: null });
+    sendSuccess(res, { notifications, unreadCount });
+  } catch (err) {
+    console.error('getMyNotifications error:', err);
+    sendError(res, 'Failed to load notifications', 500);
+  }
+}
+
+export async function markMyNotificationRead(req: Request, res: Response): Promise<void> {
+  try {
+    const notification = await Notification.findOneAndUpdate(
+      { _id: req.params['notificationId'], userId: req.user!._id, readAt: null },
+      { $set: { readAt: new Date() } },
+      { new: true }
+    );
+    if (!notification) { sendError(res, 'Notification not found', 404); return; }
+    sendSuccess(res, { notification });
+  } catch (err) {
+    console.error('markMyNotificationRead error:', err);
+    sendError(res, 'Failed to update notification', 500);
+  }
+}
+
+export async function markAllMyNotificationsRead(req: Request, res: Response): Promise<void> {
+  try {
+    await Notification.updateMany({ userId: req.user!._id, readAt: null }, { $set: { readAt: new Date() } });
+    sendSuccess(res, { ok: true });
+  } catch (err) {
+    console.error('markAllMyNotificationsRead error:', err);
+    sendError(res, 'Failed to update notifications', 500);
   }
 }
 

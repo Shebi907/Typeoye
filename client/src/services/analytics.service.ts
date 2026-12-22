@@ -9,6 +9,7 @@ let progressCache: ProgressData | null = null;
 let accuracyTrendCache: AnalyticsTrend[] | null = null;
 let urduProgressCache: ProgressData | null = null;
 let urduAccuracyTrendCache: AnalyticsTrend[] | null = null;
+type ProgressTrendRange = '7D' | '30D' | '90D' | 'All';
 
 export const analyticsService = {
   clearCache(): void {
@@ -22,6 +23,18 @@ export const analyticsService = {
   getUrduProgressCached(): ProgressData | null { return urduProgressCache; },
   getUrduAccuracyTrendCached(): AnalyticsTrend[] | null { return urduAccuracyTrendCache; },
   async getWpmTrend(): Promise<AnalyticsTrend[]> { const { data } = await api.get('/analytics/wpm-trend'); return (data.data as { trend: AnalyticsTrend[] }).trend; },
+  async getProgressTrend(language: 'en' | 'ur', range: ProgressTrendRange): Promise<{ wpm: AnalyticsTrend[]; accuracy: AnalyticsTrend[] }> {
+    const query = new URLSearchParams({ range });
+    if (language === 'ur') query.set('language', 'ur');
+    const [wpmResponse, accuracyResponse] = await Promise.all([
+      api.get(`/analytics/wpm-trend?${query.toString()}`),
+      api.get(`/analytics/accuracy-trend?${query.toString()}`),
+    ]);
+    return {
+      wpm: (wpmResponse.data.data as { trend: AnalyticsTrend[] }).trend,
+      accuracy: (accuracyResponse.data.data as { trend: AnalyticsTrend[] }).trend,
+    };
+  },
   async getAccuracyTrend(): Promise<AnalyticsTrend[]> {
     if (accuracyTrendCache) return accuracyTrendCache;
     const { data } = await api.get('/analytics/accuracy-trend');

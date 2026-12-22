@@ -34,6 +34,27 @@ export interface Settings {
   wordCount: number;
   includeNumbers: boolean;
   includePunctuation: boolean;
+  defaultLanguage: 'en' | 'ur';
+  typingFeedbackEnabled: boolean;
+  notifications: {
+    achievements: boolean;
+    dailyPracticeReminder: boolean;
+    streakReminder: boolean;
+    progressMilestones: boolean;
+    challengeUpdates: boolean;
+    reminderTime: string;
+    timezone: string;
+  };
+}
+
+export interface InAppNotification {
+  _id: string;
+  type: 'achievement' | 'dailyPracticeReminder' | 'streakReminder' | 'milestone' | 'challenge';
+  title: string;
+  message: string;
+  href?: string;
+  readAt: string | null;
+  createdAt: string;
 }
 
 export type LessonLanguage = 'en' | 'ur';
@@ -215,6 +236,8 @@ export interface LeaderboardResponse {
   leaderboard: LeaderboardEntry[];
   period: LeaderboardPeriod;
   me: Omit<LeaderboardEntry, 'isMe'> | null;
+  minAccuracy: number;
+  timeZone: 'UTC';
 }
 
 export type GameType = 'typingRace' | 'fallingWords' | 'suddenDeath';

@@ -1,18 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  ShieldCheck, ScrollText, Calendar, ChevronDown, Sparkles, User, Award,
-  Copyright, CloudOff, Ban, Mail, FileText, Lock, Info,
+  ShieldCheck, ScrollText, CalendarDays, ChevronDown, Sparkles, User, Award,
+  Copyright, CloudOff, Ban, Mail, FileText, Lock, Info, ArrowRight,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { SUPPORT_EMAIL } from '../config';
 import { useSeo } from '../hooks/useSeo';
+import './Terms.css';
 
 type SectionId =
   | 'service-description'
   | 'account-responsibilities'
   | 'certificate-and-leaderboard'
   | 'intellectual-property'
-  | 'service-availability-and-advertising'
+  | 'service-availability-and-disclaimers'
   | 'account-termination-and-changes'
   | 'contact-us';
 
@@ -179,10 +181,10 @@ const SECTIONS: TermsSection[] = [
     ),
   },
   {
-    id: 'service-availability-and-advertising',
+    id: 'service-availability-and-disclaimers',
     number: '05',
-    title: 'Service Availability & Advertising',
-    preview: 'How the service is provided and how advertising works.',
+    title: 'Service Availability & Disclaimers',
+    preview: 'How the service is provided and the limits of its availability.',
     icon: CloudOff,
     content: (
       <>
@@ -194,15 +196,6 @@ const SECTIONS: TermsSection[] = [
           including no guarantee of uninterrupted availability or error-free results. We work to keep the
           service running, but it may be unavailable from time to time for maintenance or technical
           issues, and we are not liable for interruptions or lost data.
-        </p>
-        <p className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-          Advertising
-        </p>
-        <p>
-          Typeoye has a Google AdSense account linked to this domain. As of the date of these terms, the
-          site does not display advertisements. If and when advertisements are shown, they are served by
-          Google AdSense, which may use its own cookies and similar technologies as described in our
-          Privacy Policy. We are not responsible for the content of third-party ads.
         </p>
       </>
     ),
@@ -261,18 +254,6 @@ const SECTIONS: TermsSection[] = [
 
 const TERMS_LAST_UPDATED = 'September 18, 2026';
 
-function HeroBadge({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
-  return (
-    <span
-      className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8125rem] font-semibold"
-      style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-    >
-      <Icon size={15} strokeWidth={2.2} />
-      {label} <span style={{ color: 'var(--color-text-secondary)' }}>{value}</span>
-    </span>
-  );
-}
-
 export default function Terms() {
   useSeo({
     title: 'Terms and Conditions | Typeoye',
@@ -281,7 +262,6 @@ export default function Terms() {
     canonicalPath: '/terms',
   });
   const lastUpdated = TERMS_LAST_UPDATED;
-  const [open, setOpen] = useState<SectionId | null>('service-description');
   const [activeId, setActiveId] = useState<SectionId>('service-description');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -289,14 +269,14 @@ export default function Terms() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const id = entry.target.id as SectionId;
-            if (SECTIONS.some((s) => s.id === id)) setActiveId(id);
-          }
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (current && SECTIONS.some((section) => section.id === current.target.id)) {
+          setActiveId(current.target.id as SectionId);
         }
       },
-      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      { rootMargin: '-90px 0px -70px 0px', threshold: 0 }
     );
     SECTIONS.forEach((s) => {
       const el = sectionRefs.current[s.id];
@@ -305,337 +285,105 @@ export default function Terms() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (id: SectionId) => {
-    const el = sectionRefs.current[id];
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 88;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-    setOpen(id);
+  const handleNavClick = (id: SectionId) => {
+    setActiveId(id);
     setMobileNavOpen(false);
   };
 
-  const toggle = (id: SectionId) => {
-    setOpen((cur) => (cur === id ? null : id));
-  };
-
   return (
-    <PageWrapper noHeader>
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{
-            background:
-              'radial-gradient(600px 320px at 12% -10%, rgba(67,97,238,0.10), transparent 60%), radial-gradient(520px 300px at 95% 0%, rgba(139,92,246,0.12), transparent 60%)',
-          }}
-        />
-        <div className="relative mx-auto max-w-[106.25rem] px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
-            {/* Left — copy */}
-            <div>
-              <span
-                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
-                style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-              >
-                <ScrollText size={14} style={{ color: 'var(--color-accent-text)' }} />
-                Legal &amp; Agreement
-              </span>
-              <h1
-                className="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight"
-                style={{ color: 'var(--color-text-primary)' }}
-              >
-                Terms and Conditions
-              </h1>
-              <span
-                className="mt-3 block h-1 w-16 rounded-full"
-                style={{ background: 'linear-gradient(90deg, #4361EE, #8B5CF6)' }}
-                aria-hidden="true"
-              />
-              <p className="readable-text mt-5 max-w-xl text-base sm:text-lg leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                Please read these terms before using Typeoye. They describe what the service offers,
-                the rules for using it, and how certificates and leaderboard rankings work. By accessing
-                or using Typeoye, you agree to these terms.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <HeroBadge icon={Calendar} label="Last updated:" value={lastUpdated} />
-                <HeroBadge icon={ShieldCheck} label="Effective date:" value={lastUpdated} />
-              </div>
-            </div>
-
-            {/* Right — illustration */}
-            <div className="relative flex items-center justify-center py-6 lg:py-2">
-              <div
-                className="relative flex items-center justify-center"
-                style={{
-                  width: 'min(300px, 80vw)',
-                  aspectRatio: '1 / 1',
-                  background:
-                    'radial-gradient(circle at 30% 25%, rgba(99,102,241,0.18), transparent 55%), radial-gradient(circle at 75% 75%, rgba(139,92,246,0.20), transparent 55%)',
-                }}
-                aria-hidden="true"
-              >
-                {/* Floating deco icons */}
-                <span
-                  className="absolute left-2 top-8 flex h-12 w-12 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <FileText size={22} />
-                </span>
-                <span
-                  className="absolute right-0 top-16 flex h-11 w-11 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <Lock size={20} />
-                </span>
-                <span
-                  className="absolute bottom-6 left-8 flex h-11 w-11 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <Info size={20} />
-                </span>
-                {/* Main document */}
-                <div
-                  className="relative flex items-center justify-center rounded-[2rem]"
-                  style={{
-                    width: 'min(190px, 52vw)',
-                    aspectRatio: '1 / 1',
-                    background:
-                      'linear-gradient(150deg, rgba(67,97,238,0.92), rgba(99,102,241,0.92) 45%, rgba(139,92,246,0.92))',
-                    boxShadow:
-                      '0 25px 60px -18px rgba(67,97,238,0.6), 0 0 0 12px rgba(139,92,246,0.08), 0 0 0 26px rgba(67,97,238,0.05)',
-                  }}
-                >
-                  <ScrollText size={72} strokeWidth={1.6} style={{ color: '#ffffff' }} />
-                  <span
-                    className="absolute flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm"
-                    style={{ bottom: '1.125rem' }}
-                  >
-                    <ShieldCheck size={26} style={{ color: '#ffffff' }} />
-                  </span>
-                </div>
-              </div>
-            </div>
+    <PageWrapper noHeader fullWidth manageTitle={false} className="terms-page">
+      <div className="tc-shell">
+        <header className="tc-hero">
+          <div className="tc-hero-copy">
+            <span className="tc-eyebrow"><ScrollText size={14} /> Terms of Service</span>
+            <h1>Terms &amp; Conditions</h1>
+            <p>Please read these terms carefully to understand the rules and conditions for using Typeoye.</p>
+            <div className="tc-updated"><CalendarDays size={16} /><span>Last updated</span><strong>{lastUpdated}</strong></div>
           </div>
+          <div className="tc-hero-art" aria-hidden="true">
+            <div className="tc-art-orbit tc-art-orbit-one" />
+            <div className="tc-art-orbit tc-art-orbit-two" />
+            <span className="tc-art-float tc-art-float-file"><FileText size={22} /></span>
+            <span className="tc-art-float tc-art-float-lock"><Lock size={19} /></span>
+            <div className="tc-art-document"><ScrollText size={72} strokeWidth={1.5} /><span><ShieldCheck size={25} /></span></div>
+          </div>
+        </header>
+
+        <div className="tc-mobile-nav">
+          <button type="button" className="tc-mobile-toggle" onClick={() => setMobileNavOpen((value) => !value)} aria-expanded={mobileNavOpen} aria-controls="tc-mobile-links">
+            <span><ScrollText size={18} /> Terms Guide</span>
+            <ChevronDown size={18} className={mobileNavOpen ? 'is-open' : ''} />
+          </button>
+          {mobileNavOpen && (
+            <nav className="tc-mobile-links" id="tc-mobile-links" aria-label="Terms sections">
+              {SECTIONS.map((section) => (
+                <a key={section.id} href={`#${section.id}`} className={activeId === section.id ? 'is-active' : ''} onClick={() => handleNavClick(section.id)}>
+                  <span>{section.number}</span>{section.title}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
-      </section>
 
-      {/* ── MAIN CONTENT ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-[106.25rem] px-4 sm:px-6 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-10">
-          {/* LEFT SIDEBAR */}
-          <aside>
-            {/* Mobile dropdown */}
-            <div className="lg:hidden mb-5">
-              <button
-                type="button"
-                onClick={() => setMobileNavOpen((v) => !v)}
-                className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left font-bold"
-                style={{
-                  backgroundColor: 'var(--color-card)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: '0 8px 24px -14px rgba(23,23,31,0.25)',
-                  color: 'var(--color-text-primary)',
-                }}
-                aria-expanded={mobileNavOpen}
-              >
-                <span>On this page</span>
-                <ChevronDown
-                  size={18}
-                  style={{ color: 'var(--color-accent-text)', transform: mobileNavOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }}
-                />
-              </button>
-              {mobileNavOpen && (
-                <div
-                  className="mt-2 overflow-hidden rounded-2xl"
-                  style={{ backgroundColor: 'var(--color-card)', border: '1px solid var(--color-border)', boxShadow: '0 18px 40px -18px rgba(23,23,31,0.3)' }}
-                >
-                  {SECTIONS.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => scrollToSection(s.id)}
-                      className="flex w-full items-center gap-2.5 px-5 py-3 text-left text-sm font-medium"
-                      style={{
-                        color: activeId === s.id ? 'var(--color-accent-text)' : 'var(--color-text-secondary)',
-                        backgroundColor: activeId === s.id ? 'var(--color-accent-light)' : 'transparent',
-                      }}
-                    >
-                      <span className="text-xs font-bold tabular-nums">{s.number}</span>
-                      {s.title}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Desktop sticky */}
-            <div className="hidden lg:block lg:sticky lg:top-24 space-y-5">
-              <nav
-                className="rounded-3xl p-5"
-                style={{
-                  backgroundColor: 'var(--color-card)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: '0 12px 32px -18px rgba(23,23,31,0.25)',
-                }}
-                aria-label="On this page"
-              >
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>
-                  On this page
-                </h2>
-                <ul className="space-y-1">
-                  {SECTIONS.map((s) => {
-                    const isActive = activeId === s.id;
-                    return (
-                      <li key={s.id}>
-                        <button
-                          type="button"
-                          onClick={() => scrollToSection(s.id)}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[0.84375rem] font-medium transition-colors"
-                          style={{
-                            color: isActive ? 'var(--color-accent-text)' : 'var(--color-text-secondary)',
-                            backgroundColor: isActive ? 'var(--color-accent-light)' : 'transparent',
-                            borderLeft: `3px solid ${isActive ? 'var(--color-accent)' : 'transparent'}`,
-                          }}
-                        >
-                          <span className="text-[0.6875rem] font-bold tabular-nums">{s.number}</span>
-                          {s.title}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              {/* Supporting card */}
-              <div
-                className="rounded-3xl p-5"
-                style={{
-                  background: 'linear-gradient(150deg, rgba(67,97,238,0.07), rgba(139,92,246,0.10))',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl mb-3"
-                  style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-                >
-                  <Mail size={22} />
-                </span>
-                <h3 className="text-sm font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                  Questions About These Terms?
-                </h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                  If anything in these terms is unclear, or you have questions about your rights and
-                  obligations, you can contact us at{' '}
-                  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold hover:underline" style={{ color: 'var(--color-accent-text)' }}>
-                    {SUPPORT_EMAIL}
-                  </a>
-                  .
-                </p>
+        <div className="tc-layout">
+          <aside className="tc-sidebar">
+            <nav className="tc-guide" aria-label="Terms sections">
+              <div className="tc-guide-heading">
+                <span className="tc-guide-icon"><ScrollText size={23} /></span>
+                <span><strong>Terms Guide</strong><small>Navigate our terms and conditions.</small></span>
               </div>
-            </div>
+              <div className="tc-guide-divider" />
+              <ul>
+                {SECTIONS.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`} className={activeId === section.id ? 'is-active' : ''} aria-current={activeId === section.id ? 'location' : undefined} onClick={() => handleNavClick(section.id)}>
+                        <span className="tc-link-icon"><Icon size={16} /></span><span className="tc-link-number">{section.number}</span><span className="tc-link-title">{section.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="tc-sidebar-note"><span><Info size={16} /></span><p>These terms describe Typeoye’s current services and the rules that apply when you use them.</p></div>
           </aside>
 
-          {/* RIGHT — accordion */}
-          <div className="space-y-4">
-            {SECTIONS.map((s) => {
-              const Icon = s.icon;
-              const isOpen = open === s.id;
-              return (
-                <article
-                  key={s.id}
-                  id={s.id}
-                  ref={(el) => {
-                    sectionRefs.current[s.id] = el;
-                  }}
-                  className="overflow-hidden rounded-3xl transition-shadow"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: `1px solid ${isOpen ? 'rgba(67,97,238,0.35)' : 'var(--color-border)'}`,
-                    boxShadow: isOpen
-                      ? '0 20px 45px -22px rgba(67,97,238,0.35)'
-                      : '0 10px 28px -20px rgba(23,23,31,0.28)',
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(s.id)}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left sm:px-6"
-                    aria-expanded={isOpen}
-                  >
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-                      style={{
-                        backgroundColor: isOpen ? 'var(--color-accent)' : 'var(--color-accent-light)',
-                        color: isOpen ? '#ffffff' : 'var(--color-accent-text)',
-                        transition: 'background-color 0.2s ease, color 0.2s ease',
-                      }}
-                    >
-                      <Icon size={20} />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className="text-xs font-extrabold tabular-nums tracking-wide"
-                          style={{ color: 'var(--color-accent-text)' }}
-                        >
-                          {s.number}
-                        </span>
-                        <h3 className="text-base sm:text-lg font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                          {s.title}
-                        </h3>
-                      </span>
-                      {!isOpen && (
-                        <span className="mt-1 block truncate text-[0.8125rem]" style={{ color: 'var(--color-text-muted)' }}>
-                          {s.preview}
-                        </span>
-                      )}
-                    </span>
-                    <ChevronDown
-                      size={20}
-                      className="shrink-0"
-                      style={{
-                        color: 'var(--color-accent-text)',
-                        transform: isOpen ? 'rotate(180deg)' : 'none',
-                        transition: 'transform 0.25s ease',
-                      }}
-                    />
-                  </button>
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-out"
-                    style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div
-                        className="px-5 pb-6 sm:px-6 text-[0.9375rem] leading-relaxed [&_p+p]:mt-3 [&_ul+p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1.5"
-                        style={{ color: 'var(--color-text-secondary)' }}
-                      >
-                        {s.content}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="tc-content-column">
+            <section className="tc-intro">
+              <span className="tc-intro-icon"><ShieldCheck size={20} /></span>
+              <p>Typeoye is a free typing platform for tests, practice, lessons, games, certificates, and challenges. By accessing or using Typeoye, you agree to these terms. They apply whether or not you create an account.</p>
+            </section>
+
+            <div className="tc-sections">
+              {SECTIONS.map((section) => {
+                const Icon = section.icon;
+                return (
+                  <article className="tc-section" key={section.id} id={section.id} ref={(element) => { sectionRefs.current[section.id] = element; }}>
+                    <header className="tc-section-heading">
+                      <span className="tc-section-icon"><Icon size={19} /></span>
+                      <span><small>Section {section.number}</small><h2>{section.title}</h2></span>
+                    </header>
+                    <div className="tc-section-content">{section.content}</div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <section className="tc-contact-panel">
+              <span className="tc-contact-icon"><Mail size={22} /></span>
+              <div><small>We’re here to help</small><h2>Questions About Our Terms?</h2><p>If you have any questions about these Terms and Conditions, please contact the Typeoye team.</p></div>
+              <Link to="/contact" className="tc-contact-button">Contact Us <ArrowRight size={16} /></Link>
+            </section>
+
+            <nav className="tc-related" aria-label="Related pages">
+              <Link to="/privacy"><span className="tc-related-icon"><ShieldCheck size={17} /></span><span><strong>Privacy Policy</strong><small>How Typeoye handles information.</small></span><ArrowRight size={16} /></Link>
+              <Link to="/about"><span className="tc-related-icon"><Info size={17} /></span><span><strong>About Us</strong><small>Learn more about Typeoye.</small></span><ArrowRight size={16} /></Link>
+              <Link to="/contact"><span className="tc-related-icon"><Mail size={17} /></span><span><strong>Contact Us</strong><small>Get in touch with our team.</small></span><ArrowRight size={16} /></Link>
+            </nav>
           </div>
         </div>
-      </section>
+      </div>
     </PageWrapper>
   );
 }

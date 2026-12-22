@@ -45,7 +45,7 @@ function LearnSkeleton() {
         </div>
         <Skeleton width="132px" height="42px" rounded />
       </div>
-      <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-6">
+      <div className="mobile-wrap-pills flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-6">
         {['all', ...SECTIONS.map((s) => s.category)].map((cat, i) => (
           <Skeleton key={cat} width={i === 0 ? '72px' : '120px'} height="42px" rounded />
         ))}
@@ -184,7 +184,7 @@ export default function UrduLearn() {
           </div>
           <div className="flex-1 w-full min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <h3 className="text-base font-extrabold text-[var(--color-text-primary)] truncate">{lesson.order}. <span dir="rtl" className="font-urdu">{lesson.title}</span>{lesson.titleEn ? <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}> · {lesson.titleEn}</span> : null}</h3>
+              <h3 className="lesson-card-title text-base font-extrabold text-[var(--color-text-primary)] truncate">{lesson.order}. <span dir="rtl" className="font-urdu">{lesson.title}</span>{lesson.titleEn ? <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}> · {lesson.titleEn}</span> : null}</h3>
               <span className="text-[0.625rem] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full text-white flex-shrink-0" style={{ background: GRADIENT }} data-testid="urdu-hero-pill">
                 {pct > 0 ? 'In Progress' : 'Ready'}
               </span>
@@ -214,7 +214,7 @@ export default function UrduLearn() {
           </div>
           <div className="flex-1 w-full min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <h3 className="text-base font-bold text-[var(--color-text-secondary)] truncate">{lesson.order}. <span dir="rtl" className="font-urdu">{lesson.title}</span>{lesson.titleEn ? <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}> · {lesson.titleEn}</span> : null}</h3>
+              <h3 className="lesson-card-title text-base font-bold text-[var(--color-text-secondary)] truncate">{lesson.order}. <span dir="rtl" className="font-urdu">{lesson.title}</span>{lesson.titleEn ? <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}> · {lesson.titleEn}</span> : null}</h3>
               <span className="text-[0.625rem] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[var(--color-border)] text-[var(--color-text-muted)] flex-shrink-0" data-testid="urdu-locked-pill">Locked</span>
             </div>
             <p className="text-sm text-[var(--color-text-muted)] line-clamp-1">{lesson.description}</p>
@@ -364,7 +364,7 @@ export default function UrduLearn() {
         )}
 
         {/* Category navigation */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 sm:mb-8 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="mobile-wrap-pills flex items-center gap-2 overflow-x-auto pb-2 mb-6 sm:mb-8 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             onClick={() => setActiveCategory('all')}
             className={cn(

@@ -1,13 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  Shield, Lock, Calendar, ChevronDown, Info, Database, Sparkles, Globe2,
-  Cookie, UserCheck, Users, Mail, User, FileText,
+  Shield, Lock, CalendarDays, ChevronDown, Info, Database, Sparkles, Globe2,
+  Cookie, UserCheck, Users, Mail, User, FileText, ArrowRight,
 } from 'lucide-react';
 import { PageWrapper } from '../components/layout/PageWrapper';
 import { SUPPORT_EMAIL } from '../config';
 import { useSeo } from '../hooks/useSeo';
+import './Privacy.css';
 
 type SectionId =
+  | 'introduction'
   | 'information-we-collect'
   | 'how-we-use-your-information'
   | 'third-party-services'
@@ -141,9 +144,8 @@ const SECTIONS: PrivacySection[] = [
           </li>
         </ul>
         <p>
-          We never sell your personal information. Typeoye displays no third-party ads today and runs no
-          cross-site tracking, so there is nothing sold through advertising. We do not make automated
-          decisions about you beyond the ranking, gamification, and certificate features you use.
+          We never sell your personal information. We do not make automated decisions about you beyond
+          the ranking, gamification, and certificate features you use.
         </p>
       </>
     ),
@@ -151,8 +153,8 @@ const SECTIONS: PrivacySection[] = [
   {
     id: 'third-party-services',
     number: '03',
-    title: 'Third-Party Services and Advertising',
-    preview: 'The only outside services we use, and our honest stance on advertising.',
+    title: 'Third-Party Services',
+    preview: 'The outside services used to provide sign-in, fonts, hosting, and storage.',
     icon: Globe2,
     content: (
       <>
@@ -175,33 +177,6 @@ const SECTIONS: PrivacySection[] = [
           request (including your IP address and the referring page). Google&apos;s handling of that
           request is governed by Google&apos;s own privacy policy.
         </p>
-        <h4>Advertising (Google AdSense)</h4>
-        <p>
-          Typeoye has a Google AdSense account linked to this domain. As of the date of this policy, the
-          site does not display advertisements — no ad scripts are loaded anywhere in the app. If we begin
-          showing ads in the future, Google — as AdSense&apos;s provider — may use cookies or similar
-          technologies to serve and personalize ads and to measure how they perform.
-        </p>
-        <ul>
-          <li>
-            How Google uses data when you visit sites that partner with Google:{' '}
-            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
-              policies.google.com/technologies/partner-sites
-            </a>
-          </li>
-          <li>
-            How Google uses cookies in advertising:{' '}
-            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
-              policies.google.com/technologies/ads
-            </a>
-          </li>
-          <li>
-            You can control personalized ads from Google at any time:{' '}
-            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style={LINK_STYLE}>
-              adssettings.google.com
-            </a>
-          </li>
-        </ul>
         <h4>Analytics</h4>
         <p>
           Typeoye does not run Google Analytics or any other third-party analytics, tracking, or
@@ -235,10 +210,6 @@ const SECTIONS: PrivacySection[] = [
           <li>
             <strong>Google services</strong> — as described above, Google Sign-In and Google Fonts may
             place Google cookies or make requests to Google when you use them.
-          </li>
-          <li>
-            <strong>Advertising</strong> — if advertising is enabled in the future, Google AdSense may use
-            cookies or similar technologies to serve personalized ads and measure performance.
           </li>
         </ul>
         <p>
@@ -312,10 +283,6 @@ const SECTIONS: PrivacySection[] = [
             email address, and typing scores — and do not knowingly collect anything more from children.
           </li>
           <li>
-            We do not run advertisements or third-party trackers today, so there is no behavioural
-            profiling of any user, including children.
-          </li>
-          <li>
             Because creating an account requires an email address, we recommend that parents or guardians
             help children set up and manage their accounts.
           </li>
@@ -358,17 +325,11 @@ const SECTIONS: PrivacySection[] = [
 
 const PRIVACY_POLICY_DATE = 'September 18, 2026';
 
-function HeroBadge({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
-  return (
-    <span
-      className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.8125rem] font-semibold"
-      style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-    >
-      <Icon size={15} strokeWidth={2.2} />
-      {label} <span style={{ color: 'var(--color-text-secondary)' }}>{value}</span>
-    </span>
-  );
-}
+const TOC_ITEMS: { id: SectionId; number: string; title: string; icon: React.ElementType }[] = [
+  { id: 'introduction', number: '00', title: 'Introduction', icon: FileText },
+  ...SECTIONS.slice(0, 3).map(({ id, number, title, icon }) => ({ id, number, title, icon })),
+  ...SECTIONS.slice(3).map(({ id, number, title, icon }) => ({ id, number, title: id === 'cookies' ? 'Cookies and Tracking' : title, icon })),
+];
 
 export default function Privacy() {
   useSeo({
@@ -378,8 +339,7 @@ export default function Privacy() {
     canonicalPath: '/privacy',
   });
   const lastUpdated = PRIVACY_POLICY_DATE;
-  const [open, setOpen] = useState<SectionId | null>('information-we-collect');
-  const [activeId, setActiveId] = useState<SectionId>('information-we-collect');
+  const [activeId, setActiveId] = useState<SectionId>('introduction');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -387,346 +347,124 @@ export default function Privacy() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const id = entry.target.id as SectionId;
-            if (SECTIONS.some((s) => s.id === id)) setActiveId(id);
+          if (entry.isIntersecting && TOC_ITEMS.some((item) => item.id === entry.target.id)) {
+            setActiveId(entry.target.id as SectionId);
           }
         }
       },
       { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
     );
-    SECTIONS.forEach((s) => {
-      const el = sectionRefs.current[s.id];
-      if (el) observer.observe(el);
+    TOC_ITEMS.forEach(({ id }) => {
+      const element = sectionRefs.current[id] ?? document.getElementById(id);
+      if (element) observer.observe(element);
     });
     return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (id: SectionId) => {
-    const el = sectionRefs.current[id];
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 88;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+    const element = sectionRefs.current[id] ?? document.getElementById(id);
+    if (element) {
+      const top = element.getBoundingClientRect().top + window.pageYOffset - 104;
+      window.scrollTo({ top, behavior: 'smooth' });
     }
-    setOpen(id);
+    setActiveId(id);
     setMobileNavOpen(false);
   };
 
-  const toggle = (id: SectionId) => {
-    setOpen((cur) => (cur === id ? null : id));
-  };
+  const activeTitle = TOC_ITEMS.find((item) => item.id === activeId)?.title ?? 'On this page';
+  const tocLink = (item: (typeof TOC_ITEMS)[number], compact = false) => (
+    <a
+      key={item.id}
+      href={`#${item.id}`}
+      className={`pp-toc-link${activeId === item.id ? ' is-active' : ''}${compact ? ' is-compact' : ''}`}
+      aria-current={activeId === item.id ? 'location' : undefined}
+      onClick={(event) => { event.preventDefault(); scrollToSection(item.id); }}
+    >
+      <span className="pp-toc-icon"><item.icon size={15} aria-hidden="true" /></span>
+      <span>{item.title}</span>
+    </a>
+  );
 
   return (
-    <PageWrapper noHeader>
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{
-            background:
-              'radial-gradient(600px 320px at 12% -10%, rgba(67,97,238,0.10), transparent 60%), radial-gradient(520px 300px at 95% 0%, rgba(139,92,246,0.12), transparent 60%)',
-          }}
-        />
-        <div className="relative mx-auto max-w-[106.25rem] px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-center">
-            {/* Left — copy */}
-            <div>
-              <span
-                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
-                style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-              >
-                <Shield size={14} style={{ color: 'var(--color-accent-text)' }} />
-                Trust &amp; Transparency
-              </span>
-              <h1
-                className="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight"
-                style={{ color: 'var(--color-text-primary)' }}
-              >
-                Privacy Policy
-              </h1>
-              <span
-                className="mt-3 block h-1 w-16 rounded-full"
-                style={{ background: 'linear-gradient(90deg, #4361EE, #8B5CF6)' }}
-                aria-hidden="true"
-              />
-              <p className="readable-text mt-5 max-w-xl text-base sm:text-lg leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                This policy explains what information Typeoye collects, why we collect it, and how you can
-                control it. It is written in plain language and describes how the service actually works —
-                including that guest use is never saved.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <HeroBadge icon={Calendar} label="Last updated:" value={lastUpdated} />
-                <HeroBadge icon={Shield} label="Effective date:" value={lastUpdated} />
-              </div>
-            </div>
-
-            {/* Right — illustration */}
-            <div className="relative flex items-center justify-center py-6 lg:py-2">
-              <div
-                className="relative flex items-center justify-center"
-                style={{
-                  width: 'min(300px, 80vw)',
-                  aspectRatio: '1 / 1',
-                  background:
-                    'radial-gradient(circle at 30% 25%, rgba(99,102,241,0.18), transparent 55%), radial-gradient(circle at 75% 75%, rgba(139,92,246,0.20), transparent 55%)',
-                }}
-                aria-hidden="true"
-              >
-                {/* Floating deco icons */}
-                <span
-                  className="absolute left-2 top-8 flex h-12 w-12 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <FileText size={22} />
-                </span>
-                <span
-                  className="absolute right-0 top-16 flex h-11 w-11 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <User size={20} />
-                </span>
-                <span
-                  className="absolute bottom-6 left-8 flex h-11 w-11 items-center justify-center rounded-2xl"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: '1px solid var(--color-border)',
-                    boxShadow: '0 12px 30px -12px rgba(67,97,238,0.35)',
-                    color: 'var(--color-accent-text)',
-                  }}
-                >
-                  <Info size={20} />
-                </span>
-                {/* Main shield */}
-                <div
-                  className="relative flex items-center justify-center rounded-[2rem]"
-                  style={{
-                    width: 'min(190px, 52vw)',
-                    aspectRatio: '1 / 1',
-                    background:
-                      'linear-gradient(150deg, rgba(67,97,238,0.92), rgba(99,102,241,0.92) 45%, rgba(139,92,246,0.92))',
-                    boxShadow:
-                      '0 25px 60px -18px rgba(67,97,238,0.6), 0 0 0 12px rgba(139,92,246,0.08), 0 0 0 26px rgba(67,97,238,0.05)',
-                  }}
-                >
-                  <span className="flex flex-col items-center justify-center text-white">
-                    <Shield size={72} strokeWidth={1.6} />
-                    <span className="absolute flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
-                      <Lock size={26} style={{ color: '#ffffff' }} />
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </div>
+    <PageWrapper noHeader fullWidth className="privacy-page">
+      <div className="pp-shell">
+        <header className="pp-hero">
+          <div className="pp-hero-copy">
+            <span className="pp-eyebrow"><Shield size={14} aria-hidden="true" /> YOUR PRIVACY MATTERS</span>
+            <h1>Privacy Policy</h1>
+            <span className="pp-title-accent" aria-hidden="true" />
+            <p>Learn how Typeoye collects, uses and protects your information when you use our typing tools and services.</p>
+            <div className="pp-updated"><CalendarDays size={15} aria-hidden="true" /><span>Last updated</span><strong>{lastUpdated}</strong></div>
           </div>
-        </div>
-      </section>
+          <div className="pp-hero-art" aria-hidden="true">
+            <span className="pp-orbit pp-orbit-one" />
+            <span className="pp-orbit pp-orbit-two" />
+            <span className="pp-float pp-float-file"><FileText size={19} /></span>
+            <span className="pp-float pp-float-user"><User size={18} /></span>
+            <span className="pp-shield"><Shield size={83} strokeWidth={1.45} /><Lock className="pp-lock" size={26} /></span>
+            <span className="pp-float pp-float-info"><Info size={18} /></span>
+          </div>
+        </header>
 
-      {/* ── MAIN CONTENT ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-[106.25rem] px-4 sm:px-6 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-10">
-          {/* LEFT SIDEBAR */}
-          <aside>
-            {/* Mobile dropdown */}
-            <div className="lg:hidden mb-5">
-              <button
-                type="button"
-                onClick={() => setMobileNavOpen((v) => !v)}
-                className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left font-bold"
-                style={{
-                  backgroundColor: 'var(--color-card)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: '0 8px 24px -14px rgba(23,23,31,0.25)',
-                  color: 'var(--color-text-primary)',
-                }}
-                aria-expanded={mobileNavOpen}
-              >
-                <span>On this page</span>
-                <ChevronDown
-                  size={18}
-                  style={{ color: 'var(--color-accent-text)', transform: mobileNavOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }}
-                />
+        <div className="pp-layout">
+          <aside className="pp-sidebar" aria-label="Privacy policy navigation">
+            <div className="pp-mobile-toc">
+              <button type="button" className="pp-mobile-toc-trigger" aria-expanded={mobileNavOpen} aria-controls="pp-mobile-toc-list" onClick={() => setMobileNavOpen((value) => !value)}>
+                <span><small>PRIVACY GUIDE</small><strong>{activeTitle}</strong></span>
+                <ChevronDown size={18} className={mobileNavOpen ? 'is-open' : ''} aria-hidden="true" />
               </button>
-              {mobileNavOpen && (
-                <div
-                  className="mt-2 overflow-hidden rounded-2xl"
-                  style={{ backgroundColor: 'var(--color-card)', border: '1px solid var(--color-border)', boxShadow: '0 18px 40px -18px rgba(23,23,31,0.3)' }}
-                >
-                  {SECTIONS.map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => scrollToSection(s.id)}
-                      className="flex w-full items-center gap-2.5 px-5 py-3 text-left text-sm font-medium"
-                      style={{
-                        color: activeId === s.id ? 'var(--color-accent-text)' : 'var(--color-text-secondary)',
-                        backgroundColor: activeId === s.id ? 'var(--color-accent-light)' : 'transparent',
-                      }}
-                    >
-                      <span className="text-xs font-bold tabular-nums">{s.number}</span>
-                      {s.title}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {mobileNavOpen && <nav id="pp-mobile-toc-list" className="pp-mobile-toc-list" aria-label="On this page">{TOC_ITEMS.map((item) => tocLink(item, true))}</nav>}
             </div>
-
-            {/* Desktop sticky */}
-            <div className="hidden lg:block lg:sticky lg:top-24 space-y-5">
-              <nav
-                className="rounded-3xl p-5"
-                style={{
-                  backgroundColor: 'var(--color-card)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: '0 12px 32px -18px rgba(23,23,31,0.25)',
-                }}
-                aria-label="On this page"
-              >
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>
-                  On this page
-                </h2>
-                <ul className="space-y-1">
-                  {SECTIONS.map((s) => {
-                    const isActive = activeId === s.id;
-                    return (
-                      <li key={s.id}>
-                        <button
-                          type="button"
-                          onClick={() => scrollToSection(s.id)}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[0.84375rem] font-medium transition-colors"
-                          style={{
-                            color: isActive ? 'var(--color-accent-text)' : 'var(--color-text-secondary)',
-                            backgroundColor: isActive ? 'var(--color-accent-light)' : 'transparent',
-                            borderLeft: `3px solid ${isActive ? 'var(--color-accent)' : 'transparent'}`,
-                          }}
-                        >
-                          <span className="text-[0.6875rem] font-bold tabular-nums">{s.number}</span>
-                          {s.title}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              {/* Your Privacy Matters */}
-              <div
-                className="rounded-3xl p-5"
-                style={{
-                  background: 'linear-gradient(150deg, rgba(67,97,238,0.07), rgba(139,92,246,0.10))',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <span
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl mb-3"
-                  style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent-text)' }}
-                >
-                  <Shield size={22} />
-                </span>
-                <h3 className="text-sm font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                  Your Privacy Matters
-                </h3>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                  Typeoye is committed to protecting your personal information and being transparent about how we use it.
-                </p>
-              </div>
+            <nav className="pp-desktop-toc" aria-label="Privacy Guide">
+              <div className="pp-toc-heading"><span className="pp-toc-heading-icon"><Shield size={23} /></span><div><strong>Privacy Guide</strong><small>Explore our privacy practices and policies.</small></div></div>
+              <div className="pp-toc-links">{TOC_ITEMS.map((item) => tocLink(item))}</div>
+            </nav>
+            <div className="pp-sidebar-panels">
+              <section className="pp-commitment-card"><span className="pp-sidebar-panel-icon"><Shield size={16} /></span><div><strong>Privacy Commitment</strong><p>Our policy says Typeoye does not sell personal information, and guest typing sessions are not saved to our servers.</p></div></section>
+              <section className="pp-help-card"><span className="pp-sidebar-panel-icon"><Mail size={16} /></span><div><strong>Need Help?</strong><p>Have questions about your privacy?</p><Link to="/contact">Contact Support <ArrowRight size={13} /></Link></div></section>
             </div>
           </aside>
 
-          {/* RIGHT — accordion */}
-          <div className="space-y-4">
-            {SECTIONS.map((s) => {
-              const Icon = s.icon;
-              const isOpen = open === s.id;
-              return (
-                <article
-                  key={s.id}
-                  id={s.id}
-                  ref={(el) => {
-                    sectionRefs.current[s.id] = el;
-                  }}
-                  className="overflow-hidden rounded-3xl transition-shadow"
-                  style={{
-                    backgroundColor: 'var(--color-card)',
-                    border: `1px solid ${isOpen ? 'rgba(67,97,238,0.35)' : 'var(--color-border)'}`,
-                    boxShadow: isOpen
-                      ? '0 20px 45px -22px rgba(67,97,238,0.35)'
-                      : '0 10px 28px -20px rgba(23,23,31,0.28)',
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(s.id)}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left sm:px-6"
-                    aria-expanded={isOpen}
-                  >
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-                      style={{
-                        backgroundColor: isOpen ? 'var(--color-accent)' : 'var(--color-accent-light)',
-                        color: isOpen ? '#ffffff' : 'var(--color-accent-text)',
-                        transition: 'background-color 0.2s ease, color 0.2s ease',
-                      }}
+          <div className="pp-main-column">
+            <section className="pp-policy-card" aria-label="Privacy Policy content">
+              <div id="introduction" ref={(element) => { sectionRefs.current.introduction = element; }} className="pp-policy-intro"><span className="pp-intro-icon"><Shield size={18} /></span><div><span className="pp-section-number">INTRODUCTION</span><p>This policy describes the information Typeoye handles and the choices available to you. The sections below reflect the services and data practices described in the current policy.</p></div></div>
+              <div className="pp-policy-sections">
+                {SECTIONS.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <article
+                      key={section.id}
+                      id={section.id}
+                      ref={(element) => { sectionRefs.current[section.id] = element; }}
+                      className="pp-section"
                     >
-                      <Icon size={20} />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className="text-xs font-extrabold tabular-nums tracking-wide"
-                          style={{ color: 'var(--color-accent-text)' }}
-                        >
-                          {s.number}
-                        </span>
-                        <h3 className="text-base sm:text-lg font-bold" style={{ color: 'var(--color-text-primary)' }}>
-                          {s.title}
-                        </h3>
-                      </span>
-                      {!isOpen && (
-                        <span className="mt-1 block truncate text-[0.8125rem]" style={{ color: 'var(--color-text-muted)' }}>
-                          {s.preview}
-                        </span>
-                      )}
-                    </span>
-                    <ChevronDown
-                      size={20}
-                      className="shrink-0"
-                      style={{
-                        color: 'var(--color-accent-text)',
-                        transform: isOpen ? 'rotate(180deg)' : 'none',
-                        transition: 'transform 0.25s ease',
-                      }}
-                    />
-                  </button>
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-out"
-                    style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div
-                        className="px-5 pb-6 sm:px-6 text-[0.9375rem] leading-relaxed [&_h4]:mt-5 [&_h4]:mb-1 [&_h4]:text-[0.8125rem] [&_h4]:font-bold [&_h4]:uppercase [&_h4]:tracking-wide [&_h4]:text-[var(--color-text-primary)] [&_ul]:mt-2 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5 [&_ul]:list-disc [&_p+p]:mt-3 [&_ul+p]:mt-3"
-                        style={{ color: 'var(--color-text-secondary)' }}
-                      >
-                        {s.content}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+                      <header className="pp-section-heading">
+                        <span className="pp-section-icon"><Icon size={19} aria-hidden="true" /></span>
+                        <div><span className="pp-section-number">SECTION {section.number}</span><h2>{section.title}</h2></div>
+                      </header>
+                      <div className="pp-section-content">{section.content}</div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="pp-contact-card" aria-labelledby="pp-contact-title">
+              <span className="pp-contact-icon"><Mail size={21} aria-hidden="true" /></span>
+              <div><h2 id="pp-contact-title">Have Questions About Your Privacy?</h2><p>If you have questions or concerns about this Privacy Policy, please contact the Typeoye team.</p></div>
+              <Link to="/contact" className="pp-primary-link">Contact Us <ArrowRight size={16} aria-hidden="true" /></Link>
+            </section>
+
+            <section className="pp-related" aria-labelledby="pp-related-title">
+              <div className="pp-related-heading"><span>MORE INFORMATION</span><h2 id="pp-related-title">Related Policies</h2></div>
+              <div className="pp-related-grid">
+                <Link to="/terms" className="pp-related-link"><span className="pp-related-icon"><FileText size={17} /></span><span><strong>Terms and Conditions</strong><small>Read the rules for using Typeoye.</small></span><ArrowRight size={16} /></Link>
+                <Link to="/contact" className="pp-related-link"><span className="pp-related-icon"><Mail size={17} /></span><span><strong>Contact Us</strong><small>Get in touch with our support team.</small></span><ArrowRight size={16} /></Link>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
+      </div>
     </PageWrapper>
   );
 }

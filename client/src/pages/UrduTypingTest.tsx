@@ -67,6 +67,7 @@ export default function UrduTypingTest() {
   const [shiftHeld, setShiftHeld] = useState(false);
 
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const settings = useAuthStore((s) => s.settings);
   // Wall-clock start of the current run, captured on the first keystroke. The
   // engine only exposes elapsed seconds, so we track the real start here to send
   // an accurate startTime/endTime to the server.
@@ -126,6 +127,7 @@ export default function UrduTypingTest() {
     onComplete: handleComplete,
     extendContent: true,
     mapKey: urduKeyFromEvent,
+    soundEnabled: settings?.soundEnabled ?? false,
   });
 
   // Mobile typing: tapping the text area focuses a hidden capture input so

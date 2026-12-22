@@ -4,6 +4,7 @@ import GameResult from '../models/GameResult';
 import { sessionSchema } from './typing.controller';
 import { processVerifiedTypingSession } from '../services/session.service';
 import { sendSuccess, sendError } from '../utils/response';
+import { notifyVerifiedSession } from '../services/notification.service';
 
 const GAME_TYPES = ['typingRace', 'fallingWords', 'suddenDeath'] as const;
 
@@ -43,6 +44,7 @@ export async function completeGame(req: Request, res: Response): Promise<void> {
         winner: body.winner,
         opponentWpm: body.opponentWpm,
       });
+      await notifyVerifiedSession(user._id, body.language === 'ur' ? 'ur' : 'en', processed.result.wpm, processed.newAchievements);
 
       sendSuccess(res, {
         result: processed.result,

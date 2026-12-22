@@ -1,9 +1,8 @@
 ﻿import React, { useLayoutEffect, useEffect, useState } from 'react';
 import { NavDropdown } from './NavDropdown';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Sun, Monitor, LogOut, User, ShieldCheck, Menu, X, Lock, Settings } from 'lucide-react';
+import { Sun, Monitor, LogOut, ShieldCheck, Menu, X, Lock, Settings } from 'lucide-react';
 import { Logo } from './Logo';
-import { ProgressDropdown } from './ProgressDropdown';
 import { GamesDropdown } from './GamesDropdown';
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
@@ -86,8 +85,8 @@ export function Navbar() {
   const barLinks = gamesDropdownEnabled ? links.filter((l) => l.to !== '/games') : links;
   const gamesIndex = Math.max(0, barLinks.findIndex((l) => l.to === '/games'));
   // Split at Games: links before it (Home…Games / Home…Learn) and links after
-  // it (Leaderboard, Certificate). The Progress dropdown renders between them
-  // for signed-in users.
+  // it (Leaderboard, Certificate). Progress is rendered as a separate direct
+  // link for signed-in users.
   const beforeGames = gamesDropdownEnabled
     ? barLinks.filter((l) => l.to !== '/leaderboard' && l.to !== '/certificate')
     : barLinks.slice(0, gamesIndex + 1);
@@ -149,8 +148,25 @@ export function Navbar() {
 
           <NavDropdown label="Resources" options={RESOURCE_PAGE_LINKS} />
 
-          {/* Progress dropdown — signed-in users only, right after Games */}
-          {isAuthenticated && <ProgressDropdown />}
+          {isAuthenticated && (
+            <NavLink
+              to="/progress"
+              onMouseEnter={(event) => preloadRoute(event.currentTarget.pathname)}
+              onFocus={(event) => preloadRoute(event.currentTarget.pathname)}
+              className={({ isActive }) => `relative px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-200 navbar-link${isActive ? ' navbar-link-active' : ''}`}
+              style={({ isActive }) => ({
+                color: isActive ? '#1B2340' : '#ffffff',
+                backgroundColor: isActive ? '#ffffff' : 'transparent',
+                fontWeight: isActive ? 800 : 600,
+                border: isActive ? '1px solid rgba(27, 35, 64, 0.12)' : '1px solid transparent',
+                boxShadow: isActive
+                  ? '0 2px 6px rgba(27, 35, 64, 0.25), 0 6px 18px rgba(15, 23, 42, 0.18)'
+                  : 'none',
+              })}
+            >
+              Progress
+            </NavLink>
+          )}
 
           {afterGames.map(({ to, label }) => {
             const isCertMode = to === '/test' && location.search.includes('cert=1');
@@ -229,13 +245,6 @@ export function Navbar() {
                     data-testid="profile-dropdown"
                     className="navbar-dropdown absolute right-0 top-full mt-2 w-52 card p-1.5 z-50 shadow-xl border border-[var(--color-border)]"
                   >
-                    <Link
-                      to={`/profile/${user?._id}`}
-                      onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors hover:bg-[var(--color-accent-light)]"
-                    >
-                      <User size={15} style={{ color: 'var(--color-accent-text)' }} /> My Profile
-                    </Link>
                     {user?.role === 'admin' && (
                       <Link
                         to="/admin"
@@ -386,7 +395,7 @@ export function Navbar() {
                     to="/progress"
                     className={`navbar-mobile-link${location.pathname === '/progress' ? ' navbar-mobile-link-active' : ''}`}
                   >
-                    My Progress
+                    Progress
                     <span aria-hidden="true">›</span>
                   </Link>
                   <Link

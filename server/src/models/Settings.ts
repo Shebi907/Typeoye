@@ -11,7 +11,28 @@ export interface ISettings extends Document {
   wordCount: number;
   includeNumbers: boolean;
   includePunctuation: boolean;
+  defaultLanguage: 'en' | 'ur';
+  typingFeedbackEnabled: boolean;
+  notifications: {
+    achievements: boolean;
+    dailyPracticeReminder: boolean;
+    streakReminder: boolean;
+    progressMilestones: boolean;
+    challengeUpdates: boolean;
+    reminderTime: string;
+    timezone: string;
+  };
 }
+
+const notificationPreferencesSchema = new Schema({
+  achievements: { type: Boolean, default: true },
+  dailyPracticeReminder: { type: Boolean, default: false },
+  streakReminder: { type: Boolean, default: true },
+  progressMilestones: { type: Boolean, default: true },
+  challengeUpdates: { type: Boolean, default: true },
+  reminderTime: { type: String, default: '19:00', match: /^([01]\d|2[0-3]):[0-5]\d$/ },
+  timezone: { type: String, default: 'UTC', maxlength: 64 },
+}, { _id: false });
 
 const settingsSchema = new Schema<ISettings>(
   {
@@ -25,6 +46,9 @@ const settingsSchema = new Schema<ISettings>(
     wordCount: { type: Number, default: 25, min: 10, max: 100 },
     includeNumbers: { type: Boolean, default: false },
     includePunctuation: { type: Boolean, default: false },
+    defaultLanguage: { type: String, enum: ['en', 'ur'], default: 'en' },
+    typingFeedbackEnabled: { type: Boolean, default: true },
+    notifications: { type: notificationPreferencesSchema, default: () => ({}) },
   },
   { timestamps: true }
 );

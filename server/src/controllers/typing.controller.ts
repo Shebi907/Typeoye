@@ -4,6 +4,7 @@ import TypingResult from '../models/TypingResult';
 import { processVerifiedTypingSession } from '../services/session.service';
 import { sendSuccess, sendError } from '../utils/response';
 import TestParagraph from '../models/TestParagraph';
+import { notifyVerifiedSession } from '../services/notification.service';
 
 export const sessionSchema = z.object({
   mode: z.enum(['test', 'practice', 'lesson', 'game']),
@@ -75,6 +76,8 @@ if (durationSeconds <= 0) {
       levelTitle,
       xpBreakdown,
     } = await processVerifiedTypingSession(user._id, body, startTime, endTime);
+
+    await notifyVerifiedSession(user._id, body.language === 'ur' ? 'ur' : 'en', result.wpm, newAchievements);
 
     sendSuccess(res, {
       result,

@@ -1177,9 +1177,9 @@ html, body, #root {
 @media (max-width: 480px) {
   .landing-cta,
   .landing-cta-ghost {
-    white-space: normal;
-    padding: 12px 20px;
-    font-size: 0.9rem;
+    white-space: nowrap;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
     width: 100%;
   }
 }
@@ -1190,6 +1190,96 @@ html, body, #root {
     padding: 14px 14px;
     min-height: 120px;
     border-radius: 12px;
+  }
+
+  /* Compact the common mobile type scale so headers and controls use less
+     vertical space while body copy remains at its normal size. */
+  .text-4xl {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+    line-height: 1.12;
+  }
+
+  .text-3xl {
+    font-size: clamp(1.6rem, 6vw, 1.9rem);
+    line-height: 1.16;
+  }
+
+  .text-2xl {
+    font-size: clamp(1.35rem, 5.8vw, 1.55rem);
+    line-height: 1.25;
+  }
+
+  .text-xl {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: 1.1rem;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .navbar-mobile-link {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  /* Show every short filter choice without a clipped horizontal strip. */
+  .mobile-wrap-pills {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .mobile-wrap-pills > button {
+    max-width: 100%;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+    line-height: 1.1rem;
+  }
+
+  .games-mobile-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .games-mobile-filters > button {
+    min-width: 0;
+    justify-content: center;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .mobile-wrap-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: 0 0.3rem;
+  }
+
+  .mobile-wrap-tabs > button {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .lesson-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    text-overflow: clip;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.3;
   }
 }
 
